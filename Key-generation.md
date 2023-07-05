@@ -34,7 +34,7 @@ There are many methods of airgapped key generation, some rather straightforward 
 1. Reboot the trusted computer to TailsOS using the flash drive.
 1. Create a persistent, encrypted volume on your USB flash drive.
 1. Run `smcli wallet create` to create a new wallet file with a single, random keypair. It will create a new, encrypted wallet file in JSON format with a filename like `$HOME/.spacemesh/wallet_2023–03–29T09–27–45.074Z.json`. It will also output a new, random mnemonic.
-1. **Store your mnemonic safely. It's the only way to restore access to your account if you lose the wallet file and the private key that it contains.**
+1. **Store your mnemonic safely. It's the only way to restore access to your account if you lose the wallet file and the private key that it contains. If you lose this information, there's nothing that Spacemesh or anyone else can do to help you access your funds later.**
 1. Run `smcli wallet read <filename>` to read the pubkey from the wallet file. Write down the pubkey that it generates. It should look something like this: `"publicKey”:"a02a48fabc8b3c818702ca2968be3acf2deecad5341386bea83bd1695ce7ade5"`.
 1. Move the wallet file to the encrypted volume you created.
 1. Once again, **securely back up your wallet file and save your mnemonic!**
@@ -45,3 +45,19 @@ Note that it's possible to accomplish more or less the same thing with, e.g., a 
 - https://danten.io/gnupg-master-key-on-airgapped-tails-os/
 
 ### Hardware wallet
+
+Spacemesh also supports use of a [Ledger hardware wallet](https://www.ledger.com/) to generate keys. The Ledger wallet is itself an airgapped device and your private keys never leave the device (signing occurs on the device itself), so for most users this will be the simplest and most secure option. Follow these steps to generate a pubkey using a Ledger device.
+
+Note that the Spacemesh Ledger app has not yet been approved by Ledger or added to the Ledger app store (Ledger Live); there's an [ongoing effort](https://github.com/spacemeshos/pm/issues/231) to this effect. As a result the only way to do this today is through a process known as sideloading where you manually load the app onto your Ledger device, bypassing Ledger Live. Please note that sideloading is completely safe: a sideloaded app can still only access the built-in device functions that Ledger makes available, and private keys can still never leave the device. However, to be safe we do recommend using a separate Ledger device for this process, to minimize the chance of disrupting other apps or keys on the device.
+
+Sideloading is a rather technical process that requires running a few commands from the command line. Anyone can do it, but if you don't feel comfortable with this process then we recommend generating your account using Smapp instead, as outlined above.
+
+Here are the steps:
+
+1. Acquire a Ledger Nano S or NanoS+ device. The Ledger Nano X doesn't allow sideloading. Please make sure that you acquire the device from a known, trusted source to avoid [supply chain attacks](https://docs.keys.casa/wealth-security-protocol/threat-overview/supply-chain-attack) (these can and do [actually happen](https://www.kaspersky.com/blog/fake-trezor-hardware-crypto-wallet/48155/)).
+1. **Don't use a Ledger device that has existing keys or accounts on it.** We recommend using a separate device for the sideloading process. If you have multiple Ledger devices, physically mark the device you'll use for this process to prevent mixups. You may use an existing Ledger device if necessary but **ensure that your mnemonic is backed up** so that you can always restore it if necessary.
+1. Plug in the device and unlock it. Use the Ledger Live software to update the device firmware if necessary.
+1. Follow [these instructions](https://github.com/spacemeshos/app-spacemesh#load) in the `app-spacemesh` repository to build and sideload the app onto your device.
+1. Ensure that you can open the Spacemesh app on the device and do so.
+1. Download or build `smcli` as outlined above.
+1. Run `smcli wallet create --ledger`. This will use the Ledger device to generate the keypair. See the [`smcli` README](https://github.com/spacemeshos/smcli#hardware-wallet-support) for more information on this process.
