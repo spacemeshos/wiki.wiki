@@ -52,6 +52,8 @@ Note that the Spacemesh Ledger app has not yet been approved by Ledger or added 
 
 Sideloading is a rather technical process that requires running a few commands from the command line. Anyone can do it, but if you don't feel comfortable with this process then we recommend generating your account using Smapp instead, as outlined above.
 
+Note that, unlike the process outlined above, _this process does not need to be performed on an airgapped system_ since, as mentioned, the private key data never leave the Ledger device.
+
 Here are the steps:
 
 1. Acquire a Ledger Nano S or NanoS+ device. The Ledger Nano X doesn't allow sideloading. Please make sure that you acquire the device from a known, trusted source to avoid [supply chain attacks](https://docs.keys.casa/wealth-security-protocol/threat-overview/supply-chain-attack) (these can and do [actually happen](https://www.kaspersky.com/blog/fake-trezor-hardware-crypto-wallet/48155/)).
