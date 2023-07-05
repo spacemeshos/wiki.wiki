@@ -24,6 +24,24 @@ While this command can be run on any system (including Windows, macOS, and Linux
 
 ### Airgapped key generation
 
+Airgapping refers to a device that has no Internet connection, and has never had an Internet connection. Performing key generation on an airgapped system minimizes the likelihood of spyware or other forms of malware compromising the key generation or leaking sensitive data.
 
+There are many methods of airgapped key generation, some rather straightforward and some [complex and bordering on paranoid](https://spectrum.ieee.org/the-crazy-security-behind-the-birth-of-zcash). The full details are beyond the scope of this document but, for most users, we recommend the use of [TailsOS](https://tails.boum.org/) as follows:
+
+1. Acquire a trusted computer, ideally a brand new, off-the-shelf system.
+1. On the trusted computer, download and install TailsOS on a USB flash drive (again, ideally a brand new device).
+1. Download the Linux version of `smcli` onto the same flash drive.
+1. Reboot the trusted computer to TailsOS using the flash drive.
+1. Create a persistent, encrypted volume on your USB flash drive.
+1. Run `smcli wallet create` to create a new wallet file with a single, random keypair. It will create a new, encrypted wallet file in JSON format with a filename like `$HOME/.spacemesh/wallet_2023–03–29T09–27–45.074Z.json`. It will also output a new, random mnemonic.
+1. **Store your mnemonic safely. It's the only way to restore access to your account if you lose the wallet file and the private key that it contains.**
+1. Run `smcli wallet read <filename>` to read the pubkey from the wallet file. Write down the pubkey that it generates. It should look something like this: `"publicKey”:"a02a48fabc8b3c818702ca2968be3acf2deecad5341386bea83bd1695ce7ade5"`.
+1. Move the wallet file to the encrypted volume you created.
+1. Once again, **securely back up your wallet file and save your mnemonic!**
+
+Note that it's possible to accomplish more or less the same thing with, e.g., a Ubuntu Live USB. For more information see:
+
+- https://agstakingco.gitbook.io/eth-2-0-key-generation-ubuntu-live-usb/
+- https://danten.io/gnupg-master-key-on-airgapped-tails-os/
 
 ### Hardware wallet
