@@ -4,17 +4,7 @@ Each user-controlled Spacemesh account is associated with one or more keypairs. 
 
 # Generating keypairs
 
-There are currently three supported ways of generating keypairs and addresses.
-
-## Smapp
-
-The simplest and fastest way to generate a new Spacemesh account is using [Smapp](https://github.com/spacemeshos/smapp/), the Spacemesh frontend and wallet app. When you run Smapp for the first time it'll create a new wallet with a random mnemonic. The [[wallet file]] is a JSON file encrypted using a password that you'll have to enter every time you open or unlock Smapp.
-
-On the WALLET screen in Smapp, you should see a "Main Account" with an address that begins `stest1...` (on the testnet) or `sm1...` (on mainnet). Click the "copy" icon next to this address to copy your full account address.
-
-While Smapp doesn't currently allow you to directly export your pubkey, you can access it by first exporting your [[wallet file]] (under "BACKUP YOUR WALLET") or mnemonic ("12 WORDS BACKUP"), then opening the same wallet or mnemonic using `smcli` (see next section). Note that, for vesting vaults, we need the public key, not just the wallet address (see FAQ section, below).
-
-NOTE: Mainnet accounts and testnet accounts are interchangeable. The same mnemonic or Ed25519 keypair will produce the same account on either network, although the HRP (human-readable portion) at the beginning of the address (`sm1`/`stest1`) will differ.
+There are several ways of generating keypairs and addresses.
 
 ## `smcli`
 
@@ -63,6 +53,10 @@ Here are the steps:
 1. Ensure that you can open the Spacemesh app on the device and do so.
 1. Download or build `smcli` as outlined above.
 1. Run `smcli wallet create --ledger`. This will use the Ledger device to generate the keypair. See the [`smcli` README](https://github.com/spacemeshos/smcli#hardware-wallet-support) for more information on this process.
+
+## Smapp
+
+It's possible to use the [Smapp](https://github.com/spacemeshos/smapp/) application to generate addresses, but Smapp doesn't currently allow export of the account public key. Since we require the public key for the genesis ledger (see next item, below), we don't recommend using Smapp for key generation.
 
 # FAQ
 
