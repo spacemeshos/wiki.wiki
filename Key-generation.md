@@ -12,7 +12,7 @@ The simplest and fastest way to generate a new Spacemesh account is using [Smapp
 
 On the WALLET screen in Smapp, you should see a "Main Account" with an address that begins `stest1...` (on the testnet) or `sm1...` (on mainnet). Click the "copy" icon next to this address to copy your full account address.
 
-While Smapp doesn't currently allow you to directly export your pubkey, you can access it by first exporting your [[wallet file]] (under "BACKUP YOUR WALLET") or mnemonic ("12 WORDS BACKUP"), then opening the same wallet or mnemonic using `smcli` (see next section).
+While Smapp doesn't currently allow you to directly export your pubkey, you can access it by first exporting your [[wallet file]] (under "BACKUP YOUR WALLET") or mnemonic ("12 WORDS BACKUP"), then opening the same wallet or mnemonic using `smcli` (see next section). Note that, for vesting vaults, we need the public key, not just the wallet address (see FAQ section, below).
 
 NOTE: Mainnet accounts and testnet accounts are interchangeable. The same mnemonic or Ed25519 keypair will produce the same account on either network, although the HRP (human-readable portion) at the beginning of the address (`sm1`/`stest1`) will differ.
 
