@@ -42,7 +42,7 @@ If you'd strongly prefer to use a Ledger device for key generation, please conta
 
 ## Smapp
 
-It's possible to use the [Smapp](https://github.com/spacemeshos/smapp/) application to generate addresses, but Smapp doesn't currently allow export of the account public key. Since we require the public key for the genesis ledger (see next item, below), we don't recommend using Smapp for key generation.
+It's possible to use the Smapp application to generate addresses, but Smapp doesn't currently allow export of the account public key. Since we require the public key for the genesis ledger (see next item, below), we don't recommend using Smapp for key generation. (The genesis version of Smapp will be available three days prior to genesis.)
 
 # FAQ
 
