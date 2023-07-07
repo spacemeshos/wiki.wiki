@@ -8,13 +8,13 @@ There are several ways of generating keypairs and addresses.
 
 ## `smcli`
 
-Advanced users also have the option of generating keypairs and accounts using the [`smcli`](https://github.com/spacemeshos/smcli) command-line wallet tool. That repository's [README](https://github.com/spacemeshos/smcli#readme) contains more detailed instructions, but in brief, to accomplish this download the [latest release](https://github.com/spacemeshos/smcli/releases) (or [build from source](https://github.com/spacemeshos/smcli#building) if you prefer) and run `smcli wallet create`.
+We recommend generating keypairs and accounts using the [`smcli`](https://github.com/spacemeshos/smcli) command-line wallet tool. That repository's [README](https://github.com/spacemeshos/smcli#readme) contains more detailed instructions, but in brief, to accomplish this download the [latest release](https://github.com/spacemeshos/smcli/releases) (or [build from source](https://github.com/spacemeshos/smcli#building) if you prefer) and run `smcli wallet create`.
 
 While this command can be run on any system (including Windows, macOS, and Linux), for accounts that need higher security, we recommend one of the following two methods.
 
 ### Airgapped key generation
 
-Airgapping refers to a device that has no Internet connection, and has never had an Internet connection. Performing key generation on an airgapped system minimizes the likelihood of spyware or other forms of malware compromising the key generation or leaking sensitive data.
+Airgapping refers to a device that isn't connected to the Internet. Performing key generation on an airgapped system minimizes the likelihood of spyware or other forms of malware compromising the key generation or leaking sensitive data.
 
 There are many methods of airgapped key generation, some rather straightforward and some [complex and bordering on paranoid](https://spectrum.ieee.org/the-crazy-security-behind-the-birth-of-zcash). The full details are beyond the scope of this document but, for most users, we recommend the use of [TailsOS](https://tails.boum.org/) as follows:
 
@@ -36,23 +36,9 @@ Note that it's possible to accomplish more or less the same thing with, e.g., a 
 
 ### Hardware wallet
 
-Spacemesh also supports use of a [Ledger hardware wallet](https://www.ledger.com/) to generate keys. The Ledger wallet is itself an airgapped device and your private keys never leave the device (signing occurs on the device itself), so for most users this will be the simplest and most secure option. Follow these steps to generate a pubkey using a Ledger device.
+Spacemesh also supports use of a [Ledger hardware wallet](https://www.ledger.com/) to generate keys. However, the Spacemesh [Ledger wallet app](https://github.com/spacemeshos/app-spacemesh) isn't yet available in the Ledger Live app store. Therefore, generating keys using a Ledger device today requires a fairly technical process to "sideload" the app onto a device manually.
 
-Note that the Spacemesh Ledger app has not yet been approved by Ledger or added to the Ledger app store (Ledger Live); there's an [ongoing effort](https://github.com/spacemeshos/pm/issues/231) to this effect. As a result the only way to do this today is through a process known as sideloading where you manually load the app onto your Ledger device, bypassing Ledger Live. Please note that sideloading is completely safe: a sideloaded app can still only access the built-in device functions that Ledger makes available, and private keys can still never leave the device. However, to be safe we do recommend using a separate Ledger device for this process, to minimize the chance of disrupting other apps or keys on the device.
-
-Sideloading is a rather technical process that requires running a few commands from the command line. Anyone can do it, but if you don't feel comfortable with this process then we recommend generating your account using Smapp instead, as outlined above.
-
-Note that, unlike the process outlined above, _this process does not need to be performed on an airgapped system_ since, as mentioned, the private key data never leave the Ledger device.
-
-Here are the steps:
-
-1. Acquire a Ledger Nano S or NanoS+ device. The Ledger Nano X doesn't allow sideloading. Please make sure that you acquire the device from a known, trusted source to avoid [supply chain attacks](https://docs.keys.casa/wealth-security-protocol/threat-overview/supply-chain-attack) (these can and do [actually happen](https://www.kaspersky.com/blog/fake-trezor-hardware-crypto-wallet/48155/)).
-1. **Don't use a Ledger device that has existing keys or accounts on it.** We recommend using a separate device for the sideloading process. If you have multiple Ledger devices, physically mark the device you'll use for this process to prevent mixups. You may use an existing Ledger device if necessary but **ensure that your mnemonic is backed up** so that you can always restore it if necessary.
-1. Plug in the device and unlock it. Use the Ledger Live software to update the device firmware if necessary.
-1. Follow [these instructions](https://github.com/spacemeshos/app-spacemesh#load) in the `app-spacemesh` repository to build and sideload the app onto your device.
-1. Ensure that you can open the Spacemesh app on the device and do so.
-1. Download or build `smcli` as outlined above.
-1. Run `smcli wallet create --ledger`. This will use the Ledger device to generate the keypair. See the [`smcli` README](https://github.com/spacemeshos/smcli#hardware-wallet-support) for more information on this process.
+If you'd strongly prefer to use a Ledger device for key generation, please contact us for details. Please note that **sideloading only works on the Ledger Nano S and Nano S+ devices (and not on the Nano X device).**
 
 ## Smapp
 
