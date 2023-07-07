@@ -14,7 +14,7 @@ On the WALLET screen in Smapp, you should see a "Main Account" with an address t
 
 While Smapp doesn't currently allow you to directly export your pubkey, you can access it by first exporting your [[wallet file]] (under "BACKUP YOUR WALLET") or mnemonic ("12 WORDS BACKUP"), then opening the same wallet or mnemonic using `smcli` (see next section).
 
-NOTE: Mainnet accounts and testnet accounts are interchangeable. The same mnemonic or Ed25519 keypair will produce the same account on either network, although the HRP (human-readable portion) at the beginning of the address (`sm1`/`stest1`) will differ. **(LANE: I need to double check this.)**
+NOTE: Mainnet accounts and testnet accounts are interchangeable. The same mnemonic or Ed25519 keypair will produce the same account on either network, although the HRP (human-readable portion) at the beginning of the address (`sm1`/`stest1`) will differ.
 
 ## `smcli`
 
@@ -63,3 +63,9 @@ Here are the steps:
 1. Ensure that you can open the Spacemesh app on the device and do so.
 1. Download or build `smcli` as outlined above.
 1. Run `smcli wallet create --ledger`. This will use the Ledger device to generate the keypair. See the [`smcli` README](https://github.com/spacemeshos/smcli#hardware-wallet-support) for more information on this process.
+
+# FAQ
+
+## Why do you need my public key? Why not just a wallet address?
+
+There are actually multiple accounts associated with [[vesting vaults]]: the vault itself, which contains the coins, and a single-sig or multi-sig wallet that's used to access it. In order to generate _both_ of these, we need the public key(s) you'd like associated with your vault.
