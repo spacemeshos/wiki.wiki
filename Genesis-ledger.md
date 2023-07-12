@@ -1,6 +1,6 @@
 Here are the contents of the Spacemesh genesis ledger. Each of these genesis accounts is a [[vesting vault]], and vesting is enforced in-protocol. The funds in each vault are subject to a one year cliff and then vest each layer for the remaining three years.
 
-|VaultAddress                                    |VestingAddress                                  |AmountTotalSmidge|
+|VaultAddress                                    |OwnerAddress                                    |AmountTotalSmidge|
 |------------------------------------------------|------------------------------------------------|-----------------|
 |sm1qqqqqq96ajwllyxr9mypa7yls9mtgyn556ekdjslp28h2|sm1qqqqqqpdvm9pwx07d99ajgnuj8rp250u90xt4jczwd873|1943200000000000 |
 |sm1qqqqqqyp8ueuuh2dgrc2g6ps4xvueyjpky6rfaqnxdy97|sm1qqqqqqx4shtr69586rtnx2j69hvsp9yeen0q8asqv7duy|5867100000000000 |
@@ -8,6 +8,8 @@ Here are the contents of the Spacemesh genesis ledger. Each of these genesis acc
 |sm1qqqqqq80we5pmwztmqgpxu6xasapgn65r4xjczqxu39a2|sm1qqqqqqx35amk872dx5z3le6rzm56qxfm6fea4qsclrtrz|409000000000000  |
 |sm1qqqqqqy6anfdew2sdtvuuaffjy0l7ssu9r8vjsss5c442|sm1qqqqqq8dp9dd27ym74p5e3c0xjyem6079xvfwfsk2hlwh|2045400000000000 |
 |sm1qqqqqqyw9lvmmayckrxlnf8u7850tsjdg8zz6dg956gxg|sm1qqqqqqxg3ymt0zga3h6vexf2d6ak7n94yamck6qfk98m8|270600000000000  |
+|sm1qqqqqq9a8g5act6ewmmmmmux8l570kr6l68htzsq94wg4|sm1qqqqqqygvd32u5g8a6tvccjx38ecmnakw576j0g0dsh9n|4090900000000000 |
+|sm1qqqqqqrgqc65x5q6exujgjs970fvcakd790na3gsr3uu7|sm1qqqqqqqqgh8qhqh3ltv9uq0klm404lwjsf9jdagh7kyj0|333300000000000  |
 |sm1qqqqqqpc4ppx8s4gmdaa5tzg35s6l3v6ujg6hmqz3s4lc|sm1qqqqqq8upt9xtyt5lclxneqmdpaus6j37ma2ecc4fp5qq|859100000000000  |
 |sm1qqqqqq8za0geafhj4avegdwhtaw9fmgjh07s55cufk695|sm1qqqqqqrfa0yrzehxujdn7w400afw2e7pv4na2ac8sya0k|293300000000000  |
 |sm1qqqqqqpf6djx3axy7aag8zhyf84ljsulhfypfxgpw5y0u|sm1qqqqqqz3hlf5mjvt7gcpkxnsxd7fahr3zksl0psds3uwj|1990600000000000 |
@@ -28,4 +30,4 @@ Here are the contents of the Spacemesh genesis ledger. Each of these genesis acc
 |sm1qqqqqqptx3mdg4gm67arv4ykau6nfy6w9v03x9s49wmru|sm1qqqqqqxy58hpd7hqdzt97ce3qlqar2j3wrnh4csu2f0wl|100000000000000  |
 |sm1qqqqqq9fwfymdr7qv0tfc3ppa4q8ara6qm7kwugw9gdme|sm1qqqqqqz85un25dd5gaahjeqgxu46aefq3wsxrpsjttk6u|500000000000000  |
 |sm1qqqqqqy3fc8nvdetan6qjz5cju7h4c60mjyvdlqnlqpxu|sm1qqqqqqzlqnewes9h04ruzfxny982yf7dunz984q09ej4x|15688500000000000|
-|sm1qqqqqq98z9vljp8dmely9m7867q6976ymen2t5gpnex3c|sm1qqqqqqxrmmdvg004rdexerpgvsfka2hyarky79cuv9xep|93280933000000000|
+|sm1qqqqqq8pmkx0kgg6r5u0jjtp7v4ww8amktj7ywqm23n0s|sm1qqqqqqxrmmdvg004rdexerpgvsfka2hyarky79cuv9xep|88856733000000000|
