@@ -2,7 +2,7 @@ Here are the contents of the Spacemesh genesis ledger. Each of these genesis acc
 
 |VaultAddress                                    |OwnerAddress                                    |AmountTotalSmidge|AmountTotalSMH|
 |------------------------------------------------|------------------------------------------------|-----------------|--------------|
-|sm1qqqqqq96ajwllyxr9mypa7yls9mtgyn556ekdjslp28h2|sm1qqqqqqpdvm9pwx07d99ajgnuj8rp250u90xt4jczwd873|1943200000000000 |1943200       |
+|sm1qqqqqqylyl2l0zsmmax0wnutt4dwnrkcwef5eeq3xladz|sm1qqqqqqpdvm9pwx07d99ajgnuj8rp250u90xt4jczwd873|2743200000000000 |2743200       |
 |sm1qqqqqqyp8ueuuh2dgrc2g6ps4xvueyjpky6rfaqnxdy97|sm1qqqqqqx4shtr69586rtnx2j69hvsp9yeen0q8asqv7duy|5867100000000000 |5867100       |
 |sm1qqqqqqzgmt5vv4jgucas8vvrlu4daa4r29cunwqpv0trt|sm1qqqqqqqg5232gg5xytss9z0rwj5pw4k39c9e3ugqt6s9a|1022800000000000 |1022800       |
 |sm1qqqqqq80we5pmwztmqgpxu6xasapgn65r4xjczqxu39a2|sm1qqqqqqx35amk872dx5z3le6rzm56qxfm6fea4qsclrtrz|409000000000000  |409000        |
@@ -22,12 +22,12 @@ Here are the contents of the Spacemesh genesis ledger. Each of these genesis acc
 |sm1qqqqqq8zukfwtggnfq4jaqpv6m8xgtg5ay2ezaqpr2w6y|sm1qqqqqqz8egxnx83k8kehaqpdjmz3dy88xsgawggmcfxnf|2933540000000000 |2933540       |
 |sm1qqqqqqrhftrq9knsetema7dt0qfzgd5a20m9rcczk0gk5|sm1qqqqqqqqyatumnx5e0nqgzt38yq7f5x4vlu5uugeyyst4|2933540000000000 |2933540       |
 |sm1qqqqqqyfq5f522mmrzs4lczhaf30jh4pmqyfrzcg8vrpc|sm1qqqqqqxf6g4xetjunwkfdrlj0ns88zxzkhfd0dg5wrnul|3303792000000000 |3303792       |
-|sm1qqqqqq9qymyz8d7qhnt3prkuppu899vxmmxwc5cv8wcc8|sm1qqqqqqr7pfnc4e9mgwhvnwwl6fg20hu023f27jqss3545|417350000000000  |417350        |
+|sm1qqqqqqx55z5795569fq5kym3gw2h6zp6ajeh46c5wtrzf|sm1qqqqqqr7pfnc4e9mgwhvnwwl6fg20hu023f27jqss3545|455300000000000  |455300        |
 |sm1qqqqqqyvet26gqsxjt6w50nnp80jvajr3n25xzsdpxn65|sm1qqqqqqxm7vhlzs8uxse3tjypnma2pkre60fuawclhkryu|831250000000000  |831250        |
-|sm1qqqqqq8k5g63tqjafgv7jsnwh4cdsn4tjksc6rgd96d6s|sm1qqqqqqzfwf2rpa2lldz7whtkkqtrhxag2z8p5fg3rph44|800000000000000  |800000        |
 |sm1qqqqqqzgqpjxdw77aw74f8mz540rykda4x2jgjgaca7z5|sm1qqqqqq9ww5yvweyvpnz8lfmavarn9wgjwtphvrslej2hk|184375000000000  |184375        |
 |sm1qqqqqq9s5l9tc87wspycr68dfagmzxplzdn7zlcymnkup|sm1qqqqqq9mcx6ekgn95gh86pwcvcfyhekzkkfawsqpm2uud|15000000000000   |15000         |
 |sm1qqqqqqptx3mdg4gm67arv4ykau6nfy6w9v03x9s49wmru|sm1qqqqqqxy58hpd7hqdzt97ce3qlqar2j3wrnh4csu2f0wl|100000000000000  |100000        |
 |sm1qqqqqq9fwfymdr7qv0tfc3ppa4q8ara6qm7kwugw9gdme|sm1qqqqqqz85un25dd5gaahjeqgxu46aefq3wsxrpsjttk6u|500000000000000  |500000        |
 |sm1qqqqqqy3fc8nvdetan6qjz5cju7h4c60mjyvdlqnlqpxu|sm1qqqqqqzlqnewes9h04ruzfxny982yf7dunz984q09ej4x|15688500000000000|15688500      |
-|sm1qqqqqq8pmkx0kgg6r5u0jjtp7v4ww8amktj7ywqm23n0s|sm1qqqqqqxrmmdvg004rdexerpgvsfka2hyarky79cuv9xep|88856733000000000|88856733      |
+|sm1qqqqqqrt64knhuxu3kzq50ak04nrkk9yf2zxprshmvkcy|sm1qqqqqqq3cm4jp52rth2wa0uzkhld0y3tkflx4ugszce2a|88818783000000000|88818783      |
+
