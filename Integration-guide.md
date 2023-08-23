@@ -14,6 +14,8 @@ This document explains how to integrate Spacemesh into existing infrastructure, 
   - Fetching a Transaction​
   - Estimate Transaction Fee​
   - Broadcast a Transaction​
+- Backup public node
+`grpcurl -plaintext -d '' public.smesh.cloud:9092 spacemesh.v1.NodeService.Status`
 
 # Accounts​
 
@@ -28,6 +30,7 @@ This document explains how to integrate Spacemesh into existing infrastructure, 
 # Multisig guide
 
 # Finality suggestion​
+
 - Number of Block Confirmations to Finality​
 
 # Explorer Website
