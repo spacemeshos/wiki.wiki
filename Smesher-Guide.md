@@ -1,10 +1,12 @@
-This guide is a hands on, practical guide to smeshing (mining) on the Spacemesh network. It contains all the information you need to initialize and run one or more smeshers, including local and cloud GPU initialization, serial and in parallel, resource requirements, forecasting rewards, etc. Note that this guide doesn't cover simple smeshing with a single identity using Smapp, since that process is straightforward and [documented elsewhere](https://youtu.be/xwsg7FzuBE0?si=Eing6i_KY7VSE7W4).
+This guide is a hands on, practical guide to smeshing (i.e., mining; note that the two terms are used interchangeably here) on the Spacemesh network. It contains all the information you need to initialize and run one or more smeshers, including local and cloud GPU initialization, serial and in parallel, resource requirements, forecasting rewards, etc. Note that this guide doesn't cover simple smeshing with a single identity using Smapp, since that process is straightforward and [documented elsewhere](https://youtu.be/xwsg7FzuBE0?si=Eing6i_KY7VSE7W4).
 
 # What is Smeshing?
 
 In short, smeshing is mining, i.e., as in Bitcoin and other permissionless, public blockchains, it's the process of dedicating scarce resources to the Spacemesh network in exchange for eligibility to produce proposals and earn rewards. At a high level mining in Spacemesh works like it does in other blockchains: smeshers provably spend scarce resources in order to obtain eligibilities to participate in block production at certain points in time, are rewarded with coins for following the rules of the protocol and contributing to block production, and are punished for violating these rules.
 
 Unlike in other blockchains, however, the scarce resource committed to the protocol is _spacetime_ (as opposed to hashpower, as in proof of work, or staked capital and time value of money, as in proof of stake), and multiple miners participate in the creation of each block.
+
+The rest of this section explains the _theory_ behind smeshing; later sections explain how to smesh in practice.
 
 ## Collaborative block production
 
@@ -42,7 +44,25 @@ We use several terms to describe units of spacetime in Spacemesh. The most impor
 
 Every smesher must commit a minimum of 4 SU, i.e., 4 x 64 GiB = 256 GiB, and storage can only be created in units of SU, i.e., it's possible to allocate exactly 256 GiB (4 SU) or 320 GiB (5 SU) but not 300 GiB.
 
+## PoST Initialization
+
+Before they can start mining or become eligible for rewards smeshers must first initialize their storage space. This is a costly, one-time process that generates PoST data files (sometimes called "plot files") that are tied to a smesher's identity and therefore cannot be shared or used by another smesher. Once the files are created, the smesher just needs to keep them accessible so they can be used to generate proofs of spacetime every epoch. If the files are ever lost or deleted, the smesher would have to regenerate the files from scratch.
+
 ## Proofs of Spacetime
+
+Once the initialization process is complete, the node will automatically generate and regularly broadcast proofs that it still has the complete PoST data. The details are beyond the scope of this document, but in brief, these proofs consist of two components, a **proof of space** and a **proof of elapsed time** and they're bundled together into a message known as an **ATX**. (ATX stands for "activation transaction", but it isn't really a transaction and the name isn't important.)
+
+### Proof of Space
+
+The proof of space (sometimes confusing referred to as a PoST proof, or, "proof of spacetime proof") is a non-interactive proof that allows one party, the smesher, to prove cryptographically that it had access to a the entirety of a particular data structure at one point in time. The process of generating a proof of space therefore must require the miner to read the entire data structure once per epoch. The PoST data that lives in the PoST files is in fact one gigantic tree, and to construct a proof the miner reads each leaf of the tree, perform a single hash operation on the leaf, and find a set of leaves for which the output of the hash operation is below a certain threshold.
+
+Note that there's some complexity and nuance in how this proof is computed; see below for more information on the process.
+
+### Proof of Elapsed Time
+
+In order to serve as a proof of _space and time_, the proof of space needs to be linked to a proof of time. Spacemesh uses a construction called proof of elapsed time (PoET) for this purpose. As with the other sections above, the details of this process are beyond the scope of this document, but in brief the PoET performs a type of cryptographic work that must be done sequentially, i.e., it cannot be parallelized. By proving that it's done a certain amount of work, it can therefore prove that a certain amount of real time has passed: in other words, a _proof of sequential work_ serves as a _proof of elapsed time._
+
+In Spacemesh, the PoET work is not done by individual smeshers. Because it's computationally intensive (it's effectively a form of proof of work), it's done by specialized servers known as **PoET servers.** Many smeshers can rely on a single PoET server to provide them with a proof of elapsed time. By chaining together proofs of space with proofs of elapsed time, a smesher is able to cryptographically prove to the network that they've committed a certain amount of spacetime to the network, thereby asserting its eligibility to participate in consensus and earn rewards.
 
 ## ATXs and Weight
 
