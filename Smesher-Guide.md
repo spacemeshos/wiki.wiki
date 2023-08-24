@@ -2,11 +2,33 @@ This guide is a hands on, practical guide to smeshing (mining) on the Spacemesh 
 
 # What is Smeshing?
 
+In short, smeshing is mining, i.e., as in Bitcoin and other permissionless, public blockchains, it's the process of dedicating scarce resources to the Spacemesh network in exchange for eligibility to produce proposals and earn rewards. At a high level mining in Spacemesh works like it does in other blockchains: smeshers provably spend scarce resources in order to obtain eligibilities to participate in block production at certain points in time, are rewarded with coins for following the rules of the protocol and contributing to block production, and are punished for violating these rules.
+
+Unlike in other blockchains, however, the scarce resource committed to the protocol is _spacetime_ (as opposed to hashpower, as in proof of work, or staked capital and time value of money, as in proof of stake), and multiple miners participate in the creation of each block.
+
+## Collaborative block production
+
+While the details of block production in Spacemesh are beyond the scope of this document, a high level understanding is helpful for smeshers since it's closely related to details like when your node has to be online, and how eligibilities and rewards are calculated.
+
+Every five minutes the Spacemesh network fires a _layer tick._ The timing of this event is calculated locally, which is why it's critical that all Spacemesh nodes have clocks that are synchronized. After the layer tick event, there's a short delay, and then the [[Hare]] consensus process kicks off for the layer that just ticked. The [[active set]] (i.e., the set of all valid ATXs targeting the current epoch that a node is aware of) is sampled and a random committee of eligible, active smeshers is chosen to participate in the next Hare round. This sampling occurs relative to each smesher's **weight** in the current epoch, such that nodes with a greater weight are chosen more often. These nodes broadcast messages containing their opinion, or view, of the valid, ordered set of transactions to be included in this layer, and through several rounds of exchanging messages they eventually reach consensus on the canonical set of transactions for this layer. At the end of a successful Hare instance, all honest participants agree on the set of transactions to be included in the layer, and all honest nodes that observed Hare (but didn't themselves participate) also agree on the same. As a result, all nodes are able to independently construct a block containing these transactions in the canonical order. (This is a somewhat simplified explanation of how the Hare works; further documentation is forthcoming.)
+
+## Spacetime
+
+## Proofs of Spacetime
+
+## ATXs and Weight
+
+## Rewards
+
+## Punishment
+
 # Requirements
 
 # Getting Started
 
 # PoST Initialization
+
+# PoET
 
 # Rewards
 
