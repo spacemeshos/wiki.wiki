@@ -34,7 +34,13 @@ When the layer where it's eligible arrives, after the Hare has finished, the nod
 
 ## Spacetime
 
-As mentioned above, the scarce resource that miners commit to Spacemesh in order to become eligible to create proposals and earn rewards is _spacetime._ As the name implies, spacetime is a two-dimensional resource and its constitution is fairly self-explanatory: it consists of a certain amount of storage _space_ committed 
+As mentioned above, the scarce resource that miners commit to Spacemesh in order to become eligible to create proposals and earn rewards is _spacetime._ As the name implies, spacetime is a two-dimensional resource and its constitution is fairly self-explanatory: it consists of a certain amount of storage _space_ committed for a certain period of time. For instance, 64 GiB committed for one month is 64 GiB-months of spacetime.
+
+### Units
+
+We use several terms to describe units of spacetime in Spacemesh. The most important is a "storage unit", or SU. For mainnet, one SU is set to 64 GiB. Please note that we use [**base-2 units**](https://kb.wisc.edu/researchdata/page.php?id=101840) (MiB, GiB, TiB, etc.), rather than the more familiar base-10 units (MB, GB, TB, etc.) where one GiB = 2^30 bytes = 1,073,741,824 bytes. Therefore one SU = 64 GiB = 68,719,476,736 bytes.
+
+Every smesher must commit a minimum of 4 SU, i.e., 4 x 64 GiB = 256 GiB, and storage can only be created in units of SU, i.e., it's possible to allocate exactly 256 GiB (4 SU) or 320 GiB (5 SU) but not 300 GiB.
 
 ## Proofs of Spacetime
 
