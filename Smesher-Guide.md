@@ -159,13 +159,21 @@ However, this public node is operated altruistically by a community member, not 
 
 ## Smapp
 
-The simplest way to run a Spacemesh node is using [Smapp](https://github.com/spacemeshos/smapp/), the wallet, full node, and miner frontend application. You can simply download and install the [latest release](https://github.com/spacemeshos/smapp/releases) for your platform and be up and running in no time. Smapp will show you visually the network status, its synchronization status, and the status of PoST init and smeshing. Smapp bundles a full go-spacemesh instance under the hood and manages it for you, including upgrades. See [this tutorial video](https://youtu.be/yrBU5kiyl9A?si=4UM9D7xAepYtMMC6) for more information on setting up Smapp.
+The simplest way to run a Spacemesh node is using [Smapp](https://github.com/spacemeshos/smapp/), the wallet, full node, and miner frontend application. You can simply download and install the [latest release](https://github.com/spacemeshos/smapp/releases) for your platform and be up and running in no time. Smapp will automatically download the correct configuration file, and will show you visually the network status, its synchronization status, and the status of PoST init and smeshing. Smapp bundles a full go-spacemesh instance under the hood and manages it for you, including upgrades. See [this tutorial video](https://youtu.be/yrBU5kiyl9A?si=4UM9D7xAepYtMMC6) for more information on setting up Smapp.
 
 Like running go-spacemesh directly from the command line, Smapp also lets you customize your config file and use the node API directly. Running Smapp doesn't provide any greater or lesser functionality than running go-spacemesh directly, but some technical users may prefer working with CLI rather than GUI, may wish to run go-spacemesh as a system service, etc. Users running without a GUI will of course have no choice but to run go-spacemesh directly via CLI.
 
 **TODO:** Include more information on how to modify config with Smapp.
 
 ## CLI
+
+It's possible to run a Spacemesh node entirely from the command line using the [go-spacemesh](https://github.com/spacemeshos/go-spacemesh) full node implementation. You can run a pre-compiled [binary release](https://github.com/spacemeshos/go-spacemesh/releases) for your platform, or you can compile the application yourself.
+
+### Compiling
+
+go-spacemesh has a very limited set of dependencies and requirements, the main one being a Go toolchain. It also requires [Git Large File Storage](https://docs.github.com/en/repositories/working-with-files/managing-large-files/installing-git-large-file-storage). Make sure you have a [recent version of Go](https://go.dev/dl/) installed, clone the [go-spacemesh repository](https://github.com/spacemeshos/go-spacemesh), then run `make install`, which will install the other dependencies for you automatically. Note that this includes a compiled version of the Spacemesh PoST library, but as long as your Go toolchain is set up correctly, this should work out of the box.
+
+For the most up to date information check the [README](https://github.com/spacemeshos/go-spacemesh#readme), [Makefile](https://github.com/spacemeshos/go-spacemesh/blob/develop/Makefile) and [Makefile-libs](https://github.com/spacemeshos/go-spacemesh/blob/develop/Makefile-libs.Inc), and the [release workflow](https://github.com/spacemeshos/go-spacemesh/blob/develop/.github/workflows/release.yml).
 
 ## Config
 
@@ -175,7 +183,7 @@ Like running go-spacemesh directly from the command line, Smapp also lets you cu
 
 The 
 
-
+## Updates
 
 # PoST Initialization
 
