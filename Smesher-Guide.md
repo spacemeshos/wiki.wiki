@@ -110,6 +110,8 @@ However, once a malfeasance proof has been generated and broadcast for that smes
 
 ## Identity Management
 
+## Avoiding Equivocation
+
 ## Moving PoST files
 
 ## Cloud GPU
