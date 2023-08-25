@@ -50,7 +50,7 @@ Before they can start mining or become eligible for rewards smeshers must first 
 
 ## Proofs of Spacetime
 
-Once the initialization process is complete, the node will automatically generate and regularly broadcast proofs that it still has the complete PoST data. The details are beyond the scope of this document, but in brief, these proofs consist of two components, a **proof of space** and a **proof of elapsed time** and they're bundled together into a message known as an **ATX**. (ATX stands for "activation transaction", but it isn't really a transaction and the name isn't important.)
+Once the initialization process is complete, the node will automatically generate and regularly broadcast proofs that it still has the complete PoST data. The details are beyond the scope of this document, but in brief, these proofs consist of two components, a **proof of space** and a **proof of elapsed time** and they're bundled together into a message known as an **ATX**.
 
 ### Proof of Space
 
@@ -64,7 +64,13 @@ In order to serve as a proof of _space and time_, the proof of space needs to be
 
 In Spacemesh, the PoET work is not done by individual smeshers. Because it's computationally intensive (it's effectively a form of proof of work), it's done by specialized servers known as **PoET servers.** Many smeshers can rely on a single PoET server to provide them with a proof of elapsed time. By chaining together proofs of space with proofs of elapsed time, a smesher is able to cryptographically prove to the network that they've committed a certain amount of spacetime to the network, thereby asserting its eligibility to participate in consensus and earn rewards.
 
+In practice PoET doesn't measure real clock time. Rather, the unit of time is referred to as a "tick." A **tick** is an arbitrary but meaningful, minimal unit of time in Spacemesh, and ticks from one PoET server can be compared directly to ticks from another PoET server. A faster server, i.e., one with a faster CPU that is able to run the underlying proof of sequential work hash function faster, will be able to generate more ticks per unit time. Spacemesh operates several public PoET servers on specialized hardware that's fine-tuned to be as fast as possible. It's infeasible to run a faster PoET without a fundamental breakthrough, such as novel hardware.
+
+If someone were to develop and run a faster PoET, it would be visible to the rest of the network in the form of ATXs with a higher tick count. There's currently no in-protocol incentivization to run a PoET server (rewards, fees), but we intend to add this to the protocol in future so that if someone does develop a faster PoET it would be in their interest (i.e., incentive compatible) for them to make it available to the public in exchange for fees.
+
 ## ATXs and Weight
+
+Proofs of space and time, once generated as described above, are bundled into a network object known as an **ATX**. ATX stands for "activation transaction", but it isn't really a transaction and the name isn't important. It's just a data structure that includes all the information required to prove that a given smesher is eligible for rewards for one epoch, along with information on where those rewards are to be paid (the **coinbase** address).
 
 ## Rewards
 
