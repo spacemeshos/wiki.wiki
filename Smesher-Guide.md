@@ -72,7 +72,15 @@ If someone were to develop and run a faster PoET, it would be visible to the res
 
 Proofs of space and time, once generated as described above, are bundled into a network object known as an **ATX**. ATX stands for "activation transaction", but it isn't really a transaction and the name isn't important. It's just a data structure that includes all the information required to prove that a given smesher is eligible for rewards for one epoch, along with information on where those rewards are to be paid (the **coinbase** address).
 
+Each ATX has a fixed weight which is a two-dimensional quantity that's exactly proportional to the miner's proven spacetime: it's calculated as the number of proven storage units multiplied by the tick count from the PoET proof. Subsequent eligibility for rewards is calculated using ATX weight. This means that two smeshers with the same amount of storage (i.e., same number of proven storage units) may end up with ATXs with different weights, resulting in different rewards, if they use proofs from different PoET servers.
+
 ## Rewards
+
+The protocol issues rewards in the form of newly minted coins every layer. The precise details can be found in [economics](https://github.com/spacemeshos/economics/) and are beyond the scope of this document, but in brief, the first few layers issue 477 coins each and this amount decays exponentially over time with a half life of about 30 years. As long as Hare succeeds and a block is successfully produced for a given layer, these coins will be minted, and divided among the eligible smeshers that submitted proposals (as described above) for the layer. If there is no block for a given layer then those coins are effectively burnt, i.e., they will never be minted.
+
+Rewards are divided according to eligibility weight: this is the weight of the smesher's ATX for the current epoch divided by the total epoch weight, divided by the number of eligibilities in the given epoch. If a smesher fails to produce a proposal in an eligible slot, it will forfeit its reward for that layer and its coins will be divided proportionally among the smeshers that did successfully submit proposals for the layer.
+
+Rewards are added to a smesher's coinbase account (the one registered in its ATX) when the block is applied to state, i.e., when the layer has been approved by Hare.
 
 ## Punishment
 
