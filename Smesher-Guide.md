@@ -171,13 +171,28 @@ It's possible to run a Spacemesh node entirely from the command line using the [
 
 ### Compiling
 
-go-spacemesh has a very limited set of dependencies and requirements, the main one being a Go toolchain. It also requires [Git Large File Storage](https://docs.github.com/en/repositories/working-with-files/managing-large-files/installing-git-large-file-storage). Make sure you have a [recent version of Go](https://go.dev/dl/) installed, clone the [go-spacemesh repository](https://github.com/spacemeshos/go-spacemesh), then run `make install`, which will install the other dependencies for you automatically. Note that this includes a compiled version of the Spacemesh PoST library, but as long as your Go toolchain is set up correctly, this should work out of the box.
+go-spacemesh has a very limited set of dependencies and requirements, the main one being a Go toolchain. It also requires `make` and [Git Large File Storage](https://docs.github.com/en/repositories/working-with-files/managing-large-files/installing-git-large-file-storage). Make sure you have a [recent version of Go](https://go.dev/dl/) installed, clone the [go-spacemesh repository](https://github.com/spacemeshos/go-spacemesh), then run `make install`, which will install the other dependencies for you automatically. Note that this includes a compiled version of the Spacemesh PoST library, but as long as your Go toolchain is set up correctly, this should work out of the box.
+
+Assuming you intend to run your node on mainnet, **make certain that you compile using the tag that matches the [latest release](https://github.com/spacemeshos/go-spacemesh/releases)**, e.g.:
+
+```
+> git clone --depth 1 --branch v1.1.1 https://github.com/spacemeshos/go-spacemesh.git
+> make install
+> make build
+```
+
+This builds the `go-spacemesh` binary in the `build/` directory.
 
 For the most up to date information check the [README](https://github.com/spacemeshos/go-spacemesh#readme), [Makefile](https://github.com/spacemeshos/go-spacemesh/blob/develop/Makefile) and [Makefile-libs](https://github.com/spacemeshos/go-spacemesh/blob/develop/Makefile-libs.Inc), and the [release workflow](https://github.com/spacemeshos/go-spacemesh/blob/develop/.github/workflows/release.yml).
 
 ## Config
 
+While Smapp discovers and downloads the correct config file for you, if running using CLI you'll need to do this manually. You can find the current network configuration at [https://discover.spacemesh.io/networks.json](https://discover.spacemesh.io/networks.json). To find the URL for the mainnet config, run:
 
+```
+> curl -s https://discover.spacemesh.io/networks.json | jq '.[0].conf'
+"https://smapp.spacemesh.network/config.mainnet.json"
+```
 
 ## API
 
