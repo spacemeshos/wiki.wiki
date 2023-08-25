@@ -1,4 +1,4 @@
-This guide is a hands on, practical guide to smeshing (i.e., mining; note that the two terms are used interchangeably here) on the Spacemesh network. It contains all the information you need to initialize and run one or more smeshers, including local and cloud GPU initialization, serial and in parallel, resource requirements, forecasting rewards, etc. Note that this guide doesn't cover simple smeshing with a single identity using Smapp, since that process is straightforward and [documented elsewhere](https://youtu.be/xwsg7FzuBE0?si=Eing6i_KY7VSE7W4).
+This guide is a hands on, practical guide to smeshing (i.e., mining; note that the two terms are used interchangeably here) on the Spacemesh network. It contains all the information you need to initialize and run one or more smeshers, including local and cloud GPU initialization, serial and parallel init, resource requirements, forecasting rewards, etc. Note that this guide doesn't cover simple smeshing with a single identity using Smapp, since that process is straightforward and [documented elsewhere](https://youtu.be/xwsg7FzuBE0?si=Eing6i_KY7VSE7W4).
 
 # What is Smeshing?
 
@@ -6,7 +6,7 @@ In short, smeshing is mining, i.e., as in Bitcoin and other permissionless, publ
 
 Unlike in other blockchains, however, the scarce resource committed to the protocol is _spacetime_ (as opposed to hashpower, as in proof of work, or staked capital and time value of money, as in proof of stake), and multiple miners participate in the creation of each block.
 
-The rest of this section explains the _theory_ behind smeshing; later sections explain how to smesh in practice.
+The rest of this section explains the _theory_ behind smeshing; later sections explain how to smesh in practice. While the theory is interesting and relevant, and understanding it will make you a more effective smesher, those who are uninterested may skip directly to [Requirements](#requirements).
 
 ## Collaborative block production
 
