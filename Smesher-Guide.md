@@ -139,7 +139,9 @@ In order to mine one must have a fully synchronized Spacemesh node running. Stri
 
 ## `commitmentAtxId`
 
-The one piece of dynamic data that you need to perform PoST init is the highest `commitmentAtxId`. This is simply the ID of the highest ATX known at the time that PoST initialization begins. The simplest way to get this is to ask your own node, using the API as such:
+The one piece of dynamic data that you need to perform PoST init is the highest `commitmentAtxId`. This is simply the ID of the highest ATX known at the time that PoST initialization begins. It's used to mitigate a certain class of protocol attack; for more information, see [POPS-VRF implementation](https://github.com/spacemeshos/pm/issues/172).
+
+The simplest way to get this is to ask your own node, using the API as such:
 
 ```
 > grpcurl -plaintext 127.0.0.1:9092 spacemesh.v1.ActivationService.Highest | jq -r '.atx.id.id' | base64 -d | xxd -p -c 64
@@ -156,6 +158,12 @@ It's also possible to fetch the data from a public node such as the following:
 However, this public node is operated altruistically by a community member, not by the Spacemesh team. As such as we cannot vouch for its accuracy or reliability. While we plan to operate public nodes in the near future, we don't operate any at present. We therefore strongly encourage you to double-check this information, ideally by running your own node, or alternatively by checking with the community [on Discord](https://chat.spacemesh.io/).
 
 ## Smapp
+
+The simplest way to run a Spacemesh node is using [Smapp](https://github.com/spacemeshos/smapp/), the wallet, full node, and miner frontend application. You can simply download and install the [latest release](https://github.com/spacemeshos/smapp/releases) for your platform and be up and running in no time. Smapp will show you visually the network status, its synchronization status, and the status of PoST init and smeshing. Smapp bundles a full go-spacemesh instance under the hood and manages it for you, including upgrades. See [this tutorial video](https://youtu.be/yrBU5kiyl9A?si=4UM9D7xAepYtMMC6) for more information on setting up Smapp.
+
+Like running go-spacemesh directly from the command line, Smapp also lets you customize your config file and use the node API directly. Running Smapp doesn't provide any greater or lesser functionality than running go-spacemesh directly, but some technical users may prefer working with CLI rather than GUI, may wish to run go-spacemesh as a system service, etc. Users running without a GUI will of course have no choice but to run go-spacemesh directly via CLI.
+
+**TODO:** Include more information on how to modify config with Smapp.
 
 ## CLI
 
