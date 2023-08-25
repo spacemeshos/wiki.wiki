@@ -133,7 +133,45 @@ Now that you have the necessary resources ready, it's time to start smeshing! Th
 - this guide is intended as an advanced smeshing guide, covering cases such as smeshing using CLI, parallel init, cloud GPUs, and transferring and managing multiple identities. In particular it does not cover the baseline case of using Smapp to initialize a single smesher. That process is straightforward and mostly automated in Smapp, and the steps are outlined in this [explainer video](https://youtu.be/xwsg7FzuBE0?si=Eing6i_KY7VSE7W4).
 - the author of this guide uses Linux and CLI commands will be specified as they'd be run on Linux. In most cases, the same commands should work verbatim on other platforms including Windows and macOS with appropriate tweaks (e.g., using the correct platform-specific paths). Contributions containing correct instructions for different platforms are welcome; feel free to [open an issue](https://github.com/spacemeshos/wiki/issues) with a contribution.
 
+# Running a Node
+
+In order to mine one must have a fully synchronized Spacemesh node running. Strictly speaking, running a node is not required during the PoST initialization process, since it relies only upon static data (with one exception, explained in a moment) such as the smesher's identity and the PoST init params (total storage to initialize, max file size, etc.). Most smeshers nevertheless choose to run a full node throughout the init process for several reasons: the node itself can perform the initialization for you, it means you'll have a fully-synchronized node when the init finishes and smeshing begins (with the opportunity to troubleshoot any issues in the interim), and it means you'll have a trustless copy of the highest `commitmentAtxId`.
+
+## `commitmentAtxId`
+
+The one piece of dynamic data that you need to perform PoST init is the highest `commitmentAtxId`. This is simply the ID of the highest ATX known at the time that PoST initialization begins. The simplest way to get this is to ask your own node, using the API as such:
+
+```
+> grpcurl -plaintext 127.0.0.1:9092 spacemesh.v1.ActivationService.Highest | jq -r '.atx.id.id' | base64 -d | xxd -p -c 64
+435fa442517e9c75087de1b06d2a9d12c345505f3cac93ac52b816171ce48308
+```
+
+It's also possible to fetch the data from a public node such as the following:
+
+```
+> grpcurl -plaintext -d '' public.smesh.cloud:9092 spacemesh.v1.ActivationService.Highest | jq -r '.atx.id.id' | base64 -d | xxd -p -c 32
+435fa442517e9c75087de1b06d2a9d12c345505f3cac93ac52b816171ce48308
+```
+
+However, this public node is operated altruistically by a community member, not by the Spacemesh team. As such as we cannot vouch for its accuracy or reliability. While we plan to operate public nodes in the near future, we don't operate any at present. We therefore strongly encourage you to double-check this information, ideally by running your own node, or alternatively by checking with the community [on Discord](https://chat.spacemesh.io/).
+
+## Smapp
+
+## CLI
+
+## Config
+
+
+
+## API
+
+The 
+
+
+
 # PoST Initialization
+
+The hardest and most important part of becoming a smesher is the PoST initialization.
 
 ## Community Crowdsourced Resources
 
