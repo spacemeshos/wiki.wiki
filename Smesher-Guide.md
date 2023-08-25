@@ -108,13 +108,29 @@ By far the biggest resource consumed by a Spacemesh node is bandwidth. A full no
 
 It's important that a node be run on an **unmetered Internet connection** or bandwidth charges will add up quickly.
 
+We have plans to drastically reduce bandwidth consumption via a more efficient Hare protocol and other improvements, but these upgrades aren't finished and aren't scheduled yet.
+
 ## PoST Initialization
 
+PoST init is designed to be done with a GPU. It can be done with a CPU, but it will be orders of magnitude slower. The newer and faster the GPU, the faster the initialization process.
+
+As a benchmark, the minimum PoST data size (64GiB, or 4 storage units) can be initialized in 8-10 hours using a single Nvidia GeForce RTX 4090. The same data would take around 36 hours using a Nvidia GeForce RTX 3060. Initialization time scales linearly, so that initializing 40 SU would take 10x as long as initializing 4 SU.
+
+Note that initialization can be parallelized across multiple systems or multiple GPUs, and it can be performed on one system (including in the cloud) and the resultant data moved to another system (e.g., one without a GPU) for long-term storage and mining. There's more information on this below.
+
 ## Ongoing Mining
+
+Mining on an ongoing basis does _not_ require a GPU.
 
 # Getting Started
 
 # PoST Initialization
+
+## Community Crowdsourced Resources
+
+[Spacemesh Calculator](https://www.spacemeshcalculator.com/)
+
+[Spacemesh Initialization/Proofing Speed Calculator (Unofficial)](https://docs.google.com/spreadsheets/d/1X_E7H9EFdLoEZ8IHwm1ApcnlZ6VtBCWwSMOJIw2rytI/edit#gid=1296576559)
 
 # PoET
 
