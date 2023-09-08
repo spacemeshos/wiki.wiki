@@ -274,7 +274,18 @@ The coinbase account (specified in the config, above, as `smeshing-coinbase`) is
 
 The simplest way to generate a coinbase account is to install and open [Smapp](https://github.com/spacemeshos/smapp/releases); it'll automatically generate a new account the first time it's opened, assuming one doesn't already exist (make sure to backup the recovery mnemonic!).
 
-### Running multiple nodes
+If you prefer you can use the [`smcli` tool](https://github.com/spacemeshos/smcli) to generate and display a new wallet containing one or more accounts from the command line. See the README in that repository for more information on the tool.
+
+Either way, you should now have a Spacemesh-compatible address in bech32 format that starts with `sm1`.
+
+### Multiple nodes
+
+It's possible to run multiple `go-spacemesh` processes on a single system. This is of course subject to the [resource requirements](https://github.com/spacemeshos/wiki/wiki/Smesher-Guide#Requirements) outlined above; in particular, make sure that the system has high enough bandwidth to support many nodes. You'll need to change four sets of parameters to enable this:
+
+1. Node data directory: each node must have its own data directory to store network state. Specify it on the command line using the `-d datadir` flag or in the config in `{"main":{"data-folder":"<node-data-location>"}}`.
+1. Smeshing data directory: each smeshing node must point to a different PoST data directory. Specify in the config using `{"smeshing":{"smeshing-opts":{"smeshing-opts-datadir":"<post-data-location>"}}}`. **See note below about avoiding equivocation!**
+1. Lockfile: each running node must specify a different lockfile. Specify it on the command line using `--filelock` or in the config with `{"main":{"filelock":"<lock-file-location>"}}`, e.g. `/tmp/go-spacemesh-01.lock`.
+1. GRPC API ports: assuming you have GRPC enabled, each running node must use a different set of ports for the public and private GRPC services. Specify them in the config with `{"api":{"grpc-public-listener":"<ip_addr>:<port>","grpc-private-listener":"<ip_addr>:<port>"}}"`. Use `"0.0.0.0"` to listen on all interfaces, or specify an IP address attached to a particular interface.
 
 ## API
 
