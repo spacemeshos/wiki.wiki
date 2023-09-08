@@ -493,7 +493,7 @@ The Spacemesh team regularly releases updates to GUI and CLI node software. Smap
 No such notify or update mechanism is built into `go-spacemesh`, so CLI node operators will need to manually keep their software up to date. Node updates vary in severity and, while it's generally safe to be one or two patch releases behind, this isn't always the case and some bigger updates may need to be installed right away in order to keep one's node online and mining, and in order not to receive rewards. Releases are announced on several channels including:
 
 - [go-spacemesh releases](https://github.com/spacemeshos/go-spacemesh/releases) on GitHub
-- the #announcements channel on the [Spacemesh Discord](https://chat.spacemesh.io)
+- the [#announcements channel](https://discord.com/channels/623195163510046732/691258865861394432) on the Spacemesh Discord
 - the official [Spacemesh Twitter](https://twitter.com/teamspacemesh)
 
 You are strongly encouraged to watch one or more of these channels closely and/or [subscribe to GitHub release notifications](https://docs.github.com/en/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/configuring-notifications#configuring-your-watch-settings-for-an-individual-repository) so that your node is up to date.
