@@ -246,7 +246,9 @@ While Smapp discovers and downloads the correct config file for you, if running 
 "https://smapp.spacemesh.network/config.mainnet.json"
 ```
 
-Most users will want to start with the existing network config file as a template and add customizations to match their local environment and preferences. Assuming you're doing so, you'll want to add something like the following to your config to start smeshing:
+Most users will want to start with the existing network config file as a template and add customizations to match their local environment and preferences. Note that **it's essential you not change existing config parameters unless you know what you're doing.** If you change, e.g., `post` params, `genesis` params, or `main` params, **your node will not be compatible with mainnet.** Your messages will be dropped and your node may be banned by its peers. Certain parameter sections, such as `api`, `p2p`, `logging`, and `smeshing` are safe to change. When in doubt, [ask for help](https://chat.spacemesh.io)!
+
+Assuming you're starting with the default network config file, you'll want to add something like the following to start smeshing:
 
 ```
   "smeshing": {
@@ -264,7 +266,13 @@ Most users will want to start with the existing network config file as a templat
   },
 ```
 
-For more information on choosing the `smeshing-opts` and `smeshing-proving-opts`, see [the postcli README](https://github.com/spacemeshos/post/tree/develop/cmd/postcli) and [the profiler README](https://github.com/spacemeshos/post-rs/blob/main/docs/profiler.md), and the sections below on these topics.
+For more information on choosing the `smeshing-opts` and `smeshing-proving-opts`, see [the postcli README](https://github.com/spacemeshos/post/tree/develop/cmd/postcli) and [the profiler README](https://github.com/spacemeshos/post-rs/blob/main/docs/profiler.md), respectively, and the sections below on these topics.
+
+### Coinbase
+
+The coinbase account (specified in the config, above, as `smeshing-coinbase`) is the account that will receive the rewards from smeshing. The coinbase account is fixed per smesher, per epoch, as the smesher commits to it in an ATX for an entire epoch. However, it can be changed at any time, and the change will take effect in the epoch that the next published ATX targets. Note that many smeshers can also use the same coinbase (although to do so would reduce privacy since those smeshers could be associated via the shared coinbase address), and also that there's no requirement that a smesher even provide a coinbase that they control. In theory the coinbase could be set to someone else's account, or even to a burn account.
+
+The simplest way to generate a coinbase account is to install and open [Smapp](https://github.com/spacemeshos/smapp/releases); it'll automatically generate a new account the first time it's opened, assuming one doesn't already exist (make sure to backup the recovery mnemonic!).
 
 ### Running multiple nodes
 
