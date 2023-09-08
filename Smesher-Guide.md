@@ -488,6 +488,16 @@ The Spacemesh node gRPC API lives in the [api repository](https://github.com/spa
 
 ## Updates
 
+The Spacemesh team regularly releases updates to GUI and CLI node software. Smapp has a feature that monitors new releases and notifies the user when a new release is available, with a one-click update mechanism (Linux users who installed Smapp using the .deb file will need to manually check for and install updates due to [this issue](https://github.com/spacemeshos/smapp/issues/1299)). Note that, at present, go-spacemesh updates are bundled into Smapp updates, though this may change in the future; and go-spacemesh and Smapp use independent version numbering (e.g., Smapp [v1.0.18](https://github.com/spacemeshos/smapp/releases/tag/v1.0.18) bundles go-spacemesh v1.0.19).
+
+No such notify or update mechanism is built into `go-spacemesh`, so CLI node operators will need to manually keep their software up to date. Node updates vary in severity and, while it's generally safe to be one or two patch releases behind, this isn't always the case and some bigger updates may need to be installed right away in order to keep one's node online and mining, and in order not to receive rewards. Releases are announced on several channels including:
+
+- [go-spacemesh releases](https://github.com/spacemeshos/go-spacemesh/releases) on GitHub
+- the #announcements channel on the [Spacemesh Discord](https://chat.spacemesh.io)
+- the official [Spacemesh Twitter](https://twitter.com/teamspacemesh)
+
+You are strongly encouraged to watch one or more of these channels closely and/or [subscribe to GitHub release notifications](https://docs.github.com/en/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/configuring-notifications#configuring-your-watch-settings-for-an-individual-repository) so that your node is up to date.
+
 # PoST Initialization
 
 The hardest and most important part of becoming a smesher is the PoST initialization.
