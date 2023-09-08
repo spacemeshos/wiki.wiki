@@ -315,12 +315,45 @@ Default network config files by default enable all API services:
 
 Note that the public instance runs on the interface/port `0.0.0.0:9092` and the private runs on `127.0.0.1:9093`. `grpc-json-listener` refers to a JSON-based [gRPC-Gateway](https://github.com/grpc-ecosystem/grpc-gateway) that allows clients that don't speak gRPC to communicate with the API using JSON instead, and can in general be turned off.
 
-The easiest way to interact with the API from the command line and from scripts is using the [`grpcurl`](https://github.com/fullstorydev/grpcurl) tool. Common, useful commands for node operators include:
+The easiest way to interact with the API from the command line and from scripts is using the [`grpcurl`](https://github.com/fullstorydev/grpcurl) tool. gRPC is self-documenting via a feature known as [reflection](https://github.com/grpc/grpc/blob/master/doc/server-reflection.md) that lets a client traverse an API, list RPC methods, inputs and outputs, and describe data types, e.g.:
+
+```
+> grpcurl -plaintext localhost:9092 list
+spacemesh.v1.ActivationService
+spacemesh.v1.DebugService
+spacemesh.v1.GlobalStateService
+spacemesh.v1.MeshService
+spacemesh.v1.NodeService
+spacemesh.v1.TransactionService
+> grpcurl -plaintext localhost:9092 describe spacemesh.v1.NodeService
+spacemesh.v1.NodeService is a service:
+service NodeService {
+  rpc Build ( .google.protobuf.Empty ) returns ( .spacemesh.v1.BuildResponse );
+  rpc Echo ( .spacemesh.v1.EchoRequest ) returns ( .spacemesh.v1.EchoResponse );
+  rpc ErrorStream ( .spacemesh.v1.ErrorStreamRequest ) returns ( stream .spacemesh.v1.ErrorStreamResponse );
+  rpc NodeInfo ( .google.protobuf.Empty ) returns ( .spacemesh.v1.NodeInfoResponse );
+  rpc Status ( .spacemesh.v1.StatusRequest ) returns ( .spacemesh.v1.StatusResponse );
+  rpc StatusStream ( .spacemesh.v1.StatusStreamRequest ) returns ( stream .spacemesh.v1.StatusStreamResponse );
+  rpc Version ( .google.protobuf.Empty ) returns ( .spacemesh.v1.VersionResponse );
+}
+> grpcurl -plaintext localhost:9092 describe spacemesh.v1.NodeInfoResponse
+spacemesh.v1.NodeInfoResponse is a message:
+message NodeInfoResponse {
+  string hrp = 1;
+  uint32 first_genesis = 2;
+  uint32 effective_genesis = 3;
+  uint32 epoch_size = 4;
+}
+```
+
+For more information gRPC reflection see [gRPC Server Reflection Tutorial](https://github.com/grpc/grpc-go/blob/master/Documentation/server-reflection-tutorial.md#enable-server-reflection).
+
+Common, useful commands for node operators include:
 
 - Check node status (synced layer, verified layer, number of connected peers):
 
 ```
-> grpcurl --plaintext localhost:9092 spacemesh.v1.NodeService.Status
+> grpcurl -plaintext localhost:9092 spacemesh.v1.NodeService.Status
 {
   "status": {
     "connectedPeers": "31",
@@ -403,7 +436,7 @@ The easiest way to interact with the API from the command line and from scripts 
 
 ```
 
-- Retrieve account data, including current balance, counter value, and rewards:
+- Retrieve account data including current balance, counter value, and rewards:
 
 ```
 > grpcurl -plaintext -d "{ \"filter\": { \"account_id\": { \"address\": \"<address>\" }, \"account_data_flags\": 6 } }" 127.0.0.1:9092 spacemesh.v1.GlobalStateService.AccountDataQuery
@@ -450,6 +483,8 @@ The easiest way to interact with the API from the command line and from scripts 
 }
 
 ```
+
+The Spacemesh node gRPC API lives in the [api repository](https://github.com/spacemeshos/api/); see the [service definitions](https://github.com/spacemeshos/api/tree/master/spacemesh/v1). The implementation lives in the [`api` directory](https://github.com/spacemeshos/go-spacemesh/tree/develop/api/grpcserver) of the go-spacemesh repository.
 
 ## Updates
 
