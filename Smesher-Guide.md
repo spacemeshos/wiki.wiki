@@ -246,7 +246,7 @@ While Smapp discovers and downloads the correct config file for you, if running 
 "https://smapp.spacemesh.network/config.mainnet.json"
 ```
 
-Most users will want to start with the existing network config file as a template and add customizations to match their local environment and preferences. Note that **it's essential you not change existing config parameters unless you know what you're doing.** If you change, e.g., `post` params, `genesis` params, or `main` params, **your node will not be compatible with mainnet.** Your messages will be dropped and your node may be banned by its peers. Certain parameter sections, such as `api`, `p2p`, `logging`, and `smeshing` are safe to change. When in doubt, [ask for help](https://chat.spacemesh.io)!
+Most users will want to start with the existing network config file as a template and add customizations to match their local environment and preferences. Note that **it's essential you not change existing config parameters unless you know what you're doing.** Some config sections, like `genesis`, must not be changed under any circumstances or **your node will not be compatible with mainnet.** Your messages will be dropped and your node may be banned by its peers. Some, like `p2p` and `smeshing`, may be tweaked by power users who know what they're doing, but can also cause problems for your node. Others such as `api` and `logging` are safe to change. When in doubt, [ask for help](https://chat.spacemesh.io)!
 
 Assuming you're starting with the default network config file, you'll want to add something like the following to start smeshing:
 
@@ -285,11 +285,171 @@ It's possible to run multiple `go-spacemesh` processes on a single system. This 
 1. Node data directory: each node must have its own data directory to store network state. Specify it on the command line using the `-d datadir` flag or in the config in `{"main":{"data-folder":"<node-data-location>"}}`.
 1. Smeshing data directory: each smeshing node must point to a different PoST data directory. Specify in the config using `{"smeshing":{"smeshing-opts":{"smeshing-opts-datadir":"<post-data-location>"}}}`. **See note below about avoiding equivocation!**
 1. Lockfile: each running node must specify a different lockfile. Specify it on the command line using `--filelock` or in the config with `{"main":{"filelock":"<lock-file-location>"}}`, e.g. `/tmp/go-spacemesh-01.lock`.
-1. GRPC API ports: assuming you have GRPC enabled, each running node must use a different set of ports for the public and private GRPC services. Specify them in the config with `{"api":{"grpc-public-listener":"<ip_addr>:<port>","grpc-private-listener":"<ip_addr>:<port>"}}"`. Use `"0.0.0.0"` to listen on all interfaces, or specify an IP address attached to a particular interface.
+1. GRPC API ports: assuming you have GRPC enabled, each running node must use a different set of ports for the public and private GRPC services. Specify them in the config with `{"api":{"grpc-public-listener":"<ip_addr>:<port>","grpc-private-listener":"<ip_addr>:<port>"}}"`. Use `"0.0.0.0"` to listen on all interfaces, or specify an IP address attached to a particular interface. See next section for more information on the API and the difference between public and private services.
 
 ## API
 
-The 
+The node implements a [gRPC](https://grpc.io/) API that can be used to monitor and interact with the running node, and change certain settings. The API is split into two separate instances, one public and one private, each of which implements several services that can be turned on or off at will. "Public" services provide readonly access to data such as node status, epochs/layers/blocks/transactions, account state, etc., whereas "private" services allow the operator to change the params of a running node, e.g., the [smesher coinbase](https://github.com/spacemeshos/api/blob/a7c0b7acd9bc72940a8ab8e22202a77a4c3f438b/spacemesh/v1/smesher.proto#L29) or the [set of PoET servers](https://github.com/spacemeshos/api/blob/a7c0b7acd9bc72940a8ab8e22202a77a4c3f438b/spacemesh/v1/smesher.proto#L55). While "public" endpoints are theoretically safe to open for public API calls, in practice **we strongly recommend that no API services be exposed publicly.** The API design and implementation have not been hardened against denial of service attacks and represent an attack vector against a running node. For this reason, you should run _both the public and private API instances_ on private interfaces (e.g., the loopback/127.0.0.1 interface) and/or put them behind a firewall.
+
+Default network config files by default enable all API services:
+
+```
+  "api": {
+    "grpc-public-services": [
+      "debug",
+      "global",
+      "mesh",
+      "node",
+      "transaction",
+      "activation"
+    ],
+    "grpc-public-listener": "0.0.0.0:9092",
+    "grpc-private-services": [
+      "smesher",
+      "admin"
+    ],
+    "grpc-private-listener": "127.0.0.1:9093",
+    "grpc-json-listener": "0.0.0.0:9094"
+  },
+```
+
+Note that the public instance runs on the interface/port `0.0.0.0:9092` and the private runs on `127.0.0.1:9093`. `grpc-json-listener` refers to a JSON-based [gRPC-Gateway](https://github.com/grpc-ecosystem/grpc-gateway) that allows clients that don't speak gRPC to communicate with the API using JSON instead, and can in general be turned off.
+
+The easiest way to interact with the API from the command line and from scripts is using the [`grpcurl`](https://github.com/fullstorydev/grpcurl) tool. Common, useful commands for node operators include:
+
+- Check node status (synced layer, verified layer, number of connected peers):
+
+```
+> grpcurl --plaintext localhost:9092 spacemesh.v1.NodeService.Status
+{
+  "status": {
+    "connectedPeers": "31",
+    "isSynced": true,
+    "syncedLayer": {
+      "number": 16278
+    },
+    "topLayer": {
+      "number": 16278
+    },
+    "verifiedLayer": {
+      "number": 16278
+    }
+  }
+}
+```
+
+- See the events stream (a useful, high level idea of what the node is doing, including PoST init, PoET registration, publishing ATXs, and publishing proposals):
+
+```
+> grpcurl -plaintext localhost:9093 spacemesh.v1.AdminService.EventsStream
+{
+{
+  "timestamp": "2023-09-07T17:55:22.283848702Z",
+  "help": "Node computed randomness beacon, it will be used to determine eligibility to participate in the consensus.",
+  "beacon": {
+    "epoch": 4,
+    "beacon": "nhiDhQ=="
+  }
+}
+{
+  "timestamp": "2023-09-07T17:56:23.638117180Z",
+  "help": "Node started post data initialization. Note that init is noop if node restarted when init was ready.",
+  "initStart": {
+    "smesher": "...",
+    "commitment": "..."
+  }
+}
+{
+  "timestamp": "2023-09-07T17:56:23.664434458Z",
+  "help": "Node completed post data initialization.",
+  "initComplete": {
+
+  }
+}
+{
+  "timestamp": "2023-09-07T17:56:23.686208298Z",
+  "help": "Node needs to wait for poet to complete in publish epoch. Once completed, node fetches proof from poet and runs post on that proof. After that publish an ATX that will be eligible for rewards in target epoch.",
+  "poetWaitProof": {
+    "publish": 4,
+    "target": 5,
+    "wait": "871416.313797373s"
+  }
+}
+{
+  "timestamp": "2023-09-08T08:00:01.432480745Z",
+  "help": "Computed eligibilities for the epoch. Rewards will be received after publishing proposals at specified layers. Total amount of rewards in SMH will be based on other participants in the layer.",
+  "eligibilities": {
+    "epoch": 4,
+    "beacon": "nhiDhQ==",
+    "atx": "...",
+    "activeSetSize": 16582,
+    "eligibilities": [
+      {
+        "layer": 16792,
+        "count": 1
+      },
+...
+    ]
+  }
+}
+{
+  "timestamp": "2023-09-08T12:00:00.349079938Z",
+  "help": "Published proposal. Rewards will be received, once proposal is included into the block.",
+  "proposal": {
+    "layer": 16176,
+    "proposal": "..."
+  }
+}
+
+```
+
+- Retrieve account data, including current balance, counter value, and rewards:
+
+```
+> grpcurl -plaintext -d "{ \"filter\": { \"account_id\": { \"address\": \"<address>\" }, \"account_data_flags\": 6 } }" 127.0.0.1:9092 spacemesh.v1.GlobalStateService.AccountDataQuery
+{
+  "totalResults": 16,
+  "accountItem": [
+    {
+      "reward": {
+        "layer": {
+          "number": 8186
+        },
+        "total": {
+          "value": "10802055452"
+        },
+        "layerReward": {
+          "value": "10802053003"
+        },
+        "coinbase": {
+          "address": "<address>"
+        }
+      }
+    },
+...
+    {
+      "accountWrapper": {
+        "accountId": {
+          "address": "<address>"
+        },
+        "stateCurrent": {
+          "counter": "1",
+          "balance": {
+            "value": "190459923001"
+          }
+        },
+        "stateProjected": {
+          "counter": "1",
+          "balance": {
+            "value": "190459923001"
+          }
+        }
+      }
+    }
+  ]
+}
+
+```
 
 ## Updates
 
