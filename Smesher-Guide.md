@@ -246,6 +246,28 @@ While Smapp discovers and downloads the correct config file for you, if running 
 "https://smapp.spacemesh.network/config.mainnet.json"
 ```
 
+Most users will want to start with the existing network config file as a template and add customizations to match their local environment and preferences. Assuming you're doing so, you'll want to add something like the following to your config to start smeshing:
+
+```
+  "smeshing": {
+    "smeshing-opts": {
+      "smeshing-opts-datadir": "/data/post/7c8cef2b/",
+      "smeshing-opts-maxfilesize": 4294967296,
+      "smeshing-opts-numunits": 15
+    },
+    "smeshing-proving-opts": {
+      "smeshing-opts-proving-nonces": 144,
+      "smeshing-opts-proving-threads": 0
+    },
+    "smeshing-coinbase": "<your coinbase here>",
+    "smeshing-start": true
+  },
+```
+
+For more information on choosing the `smeshing-opts` and `smeshing-proving-opts`, see [the postcli README](https://github.com/spacemeshos/post/tree/develop/cmd/postcli) and [the profiler README](https://github.com/spacemeshos/post-rs/blob/main/docs/profiler.md), and the sections below on these topics.
+
+### Running multiple nodes
+
 ## API
 
 The 
@@ -264,9 +286,25 @@ The hardest and most important part of becoming a smesher is the PoST initializa
 
 # PoET
 
+Timing
+
+Ticks, weight
+
+Running your own PoET server
+
 # Rewards
 
+Calculating estimated rewards
+
+Seeing your earned rewards
+
 # Advanced Topics
+
+## Fine-tuning Proving
+
+Profiler
+
+Selecting proving nonces and threads
 
 ## Identity Management
 
@@ -278,4 +316,12 @@ The hardest and most important part of becoming a smesher is the PoST initializa
 
 ## Parallel Initialization
 
+Multiple GPUs
+
+## Multiple drives
+
 ## Networking
+
+Managing number of peers, connections
+
+Interconnecting multiple private nodes
