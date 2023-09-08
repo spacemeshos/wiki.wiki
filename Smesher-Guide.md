@@ -197,6 +197,8 @@ Assuming you intend to run your node on mainnet, **make certain that you compile
 
 This builds the `go-spacemesh` binary in the `build/` directory.
 
+### Running
+
 The node features a set of reasonable default parameters that should work well out of the box for most users and most use cases, but you can change all of them using command line flags and/or the config file. The exact command you use to run `go-spacemesh` will depend upon your local configuration and requirements. See the [README](https://github.com/spacemeshos/go-spacemesh#readme) and run `go-spacemesh -h` for the full list of arguments:
 
 ```
