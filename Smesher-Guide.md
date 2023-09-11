@@ -289,6 +289,45 @@ It's possible to run multiple `go-spacemesh` processes on a single system. This 
 1. Lockfile: each running node must specify a different lockfile. Specify it on the command line using `--filelock` or in the config with `{"main":{"filelock":"<lock-file-location>"}}`, e.g. `/tmp/go-spacemesh-01.lock`.
 1. GRPC API ports: assuming you have GRPC enabled, each running node must use a different set of ports for the public and private GRPC services. Specify them in the config with `{"api":{"grpc-public-listener":"<ip_addr>:<port>","grpc-private-listener":"<ip_addr>:<port>"}}"`. Use `"0.0.0.0"` to listen on all interfaces, or specify an IP address attached to a particular interface. See next section for more information on the API and the difference between public and private services.
 
+## System Service
+
+On compatible Linux-based systems, we strongly recommend running `go-spacemesh` as a [systemd service](https://linuxhandbook.com/create-systemd-services/). This makes log management easier, and it ensures that the node will automatically restart if it dies or is killed, and that it automatically starts when the system is restarted. Each Linux distribution is different, so please check the documentation for your distribution to determine precisely where to create the service file. On most distributions the file should live in `/etc/systemd/system`. Here's a sample service file - please read the [systemd documentation](https://www.freedesktop.org/software/systemd/man/systemd.service.html) for more information and update paths, users, etc. to suit your particular system:
+
+```
+[Unit]
+Description=go-spacemesh (Mainnet)
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=spacemesh
+Group=spacemesh
+Restart=always
+RestartSec=5
+ExecStart=go-spacemesh -c /home/spacemesh/node-config.json
+
+[Install]
+WantedBy=multi-user.target
+```
+
+With the service file in place, assuming it's called `spacemesh.service`, you simply need to run the following commands to enable and start it:
+
+```
+> sudo systemctl daemon-reload
+> sudo systemctl enable spacemesh.service
+```
+
+You can then view the logs of the running service by running:
+
+```
+> journalctl --unit spacemesh -f
+```
+
+**Wanted: Please add information on doing something similar on macOS and Windows.**
+
 ## API
 
 The node implements a [gRPC](https://grpc.io/) API that can be used to monitor and interact with the running node, and change certain settings. The API is split into two separate instances, one public and one private, each of which implements several services that can be turned on or off at will. "Public" services provide readonly access to data such as node status, epochs/layers/blocks/transactions, account state, etc., whereas "private" services allow the operator to change the params of a running node, e.g., the [smesher coinbase](https://github.com/spacemeshos/api/blob/a7c0b7acd9bc72940a8ab8e22202a77a4c3f438b/spacemesh/v1/smesher.proto#L29) or the [set of PoET servers](https://github.com/spacemeshos/api/blob/a7c0b7acd9bc72940a8ab8e22202a77a4c3f438b/spacemesh/v1/smesher.proto#L55). While "public" endpoints are theoretically safe to open for public API calls, in practice **we strongly recommend that no API services be exposed publicly.** The API design and implementation have not been hardened against denial of service attacks and represent an attack vector against a running node. For this reason, you should run _both the public and private API instances_ on private interfaces (e.g., the loopback/127.0.0.1 interface) and/or put them behind a firewall.
@@ -535,6 +574,10 @@ Selecting proving nonces and threads
 ## Identity Management
 
 ## Avoiding Equivocation
+
+## Log Management
+
+## Reading the State Database
 
 ## Moving PoST files
 
