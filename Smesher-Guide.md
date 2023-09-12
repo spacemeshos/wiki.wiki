@@ -543,6 +543,8 @@ You are strongly encouraged to watch one or more of these channels closely and/o
 
 The hardest and most important part of becoming a smesher is the PoST initialization.
 
+## Init Speed
+
 ## Community Crowdsourced Resources
 
 [Spacemesh Calculator](https://www.spacemeshcalculator.com/)
