@@ -629,7 +629,22 @@ Note that, in addition to retrieving proofs from multiple PoET servers, the node
 
 ## Timing
 
+The Spacemesh team currently operates several production PoET servers for public use. (Their addresses are hardcoded into the `poet-server` section of the [mainnet config file](#config)):
 
+```bash
+> curl -s https://configs.spacemesh.network/config.mainnet.json | jq '.main."poet-server"'
+[
+  "https://mainnet-poet-0.spacemesh.network",
+  "https://mainnet-poet-1.spacemesh.network",
+  "https://mainnet-poet-2.spacemesh.network",
+  "https://poet-110.spacemesh.network",
+  "https://poet-111.spacemesh.network"
+]
+```
+
+These PoET servers all operate on exactly the same schedule. In order to establish eligibility for epoch N, a miner must register with a PoET round in epoch N-2, then retrieve the PoET proof, use it to generate a PoST proof, bundle this into an ATX, and submit it to the network prior to the end of epoch N-1. The Spacemesh PoET servers start a new round at 8:00 UTC the second Monday of an epoch, i.e., four days prior to the end of the epoch. This round concludes 13.5 days later, at 20:00 UTC on Sunday. There's subsequently a 12 hour "cycle gap" during which no PoET round is running. During this 12 hour window, all mining nodes must retrieve their PoET proof from a PoET server, use it to generate a PoST proof, bundle this into an ATX, broadcast the ATX to the network, and then register with the PoET again in order to maintain continuous eligibility.
+
+This schedule is admittedly confusing; you may find [this unofficial calendar](https://calendar.google.com/calendar/u/0/embed?src=8895d862c4a9ac22c8da2dafd9c618cd47e5c2d22905f920b1231a3b02aacd62@group.calendar.google.com) helpful in visualizing it. To reiterate, in most cases miners don't need to concern themselves with the PoET schedule since their node will handle all of this for them. The most important thing is that the node remain running and online the entire time so that PoET windows aren't missed.
 
 ## Running a PoET Server
 
