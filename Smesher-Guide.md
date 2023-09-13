@@ -615,11 +615,23 @@ The first two (with IDs 0 and 1) are the GPUs; the last (with ID 4294967295) is 
 
 # PoET
 
-Timing
+As described above in [Proof of Elapsed Time](#proof-of-elapsed-time), the Spacemesh protocol depends for security not only upon committed _disk space_ but also _elapsed time_ (the time dimension in proofs of spacetime). For the time component, miners rely on a third-party service called a PoET ("proof of elapsed time") server.
 
-Ticks, weight
+Note: Anyone can run their own PoET server, but this is non-trivial, expensive, and requires specialized hardware and devops. More importantly, a single PoET server can serve proofs to thousands of miners. Since the PoET server performs intensive, expensive computation on behalf of the miners it serves, and since a miner only needs a single PoET proof for a given epoch, it's more efficient and less energy intensive to run a small number of PoET servers rather than having each miner run their own.
 
-Running your own PoET server
+In general miners don't need to think very much about PoET servers. The node (whether running Smapp or `go-spacemesh` directly) manages the process of discovering PoET servers, registering with them, and retrieving proofs when they're ready. The node is also intelligent enough to register with many PoET servers redundantly so that if one server goes offline, it'll still be able to retrieve a proof from another PoET server.
+
+## Ticks and Weight
+
+Miners establish eligibility to submit proposals and thus earn rewards by bundling their proofs of spacetime into a data structure known as an ATX. As also [described above](#atxs-and-weight), each ATX has a certain **weight** which is simply calculated as the number of storage units proven multiplied by the tick count from the PoET proof (as a proxy for time). Rewards earned by a miner in a given epoch are ultimately proportional to the weight of their ATX targeting that epoch. Thus, if a miner uses a PoET proof with fewer ticks, it'll earn proportionally fewer rewards for at least the duration of one epoch; the reverse is also true.
+
+Note that, in addition to retrieving proofs from multiple PoET servers, the node is also intelligent enough to use the proof with the highest tick count to ensure that it maximizes its rewards.
+
+## Timing
+
+
+
+## Running a PoET Server
 
 # Rewards
 
@@ -642,6 +654,8 @@ Selecting proving nonces and threads
 ## Log Management
 
 ## Reading the State Database
+
+## Very Large Identities
 
 ## Moving PoST files
 
