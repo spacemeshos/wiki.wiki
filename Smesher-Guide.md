@@ -106,7 +106,7 @@ See the official set of [system requirements & recommended hardware](https://spa
 
 The biggest resource consumed by a Spacemesh node is bandwidth. A full node currently consumes between 150-1500mb/hour of bandwidth. The node is quiescent most of the time, consuming only 100-300kbit/s, but spikes as high as 35Mbit/s every few minutes when a new layer appears and network traffic increases (Hare messages, proposals, etc.). Bandwidth is variable and depends heavily on the network condition and the number and quality of one's peers.
 
-Disk size is also a consideration. As of epoch 4, the state size on disk for a full node currently grows at about 2gb per day or ~28gb per epoch. We expect to be able to shrink this number in the near future.
+Disk size is also a consideration. As of epoch 4, the state size on disk for a full node currently grows at about 2gb per day or ~28gb per epoch. We expect this number to be drastically reduced in the near future; for more information, see [go-spacemesh#4984](https://github.com/spacemeshos/go-spacemesh/issues/4984).
 
 It's important that a node be run on an **unmetered Internet connection** or bandwidth charges will add up quickly.
 
@@ -541,7 +541,7 @@ You are strongly encouraged to watch one or more of these channels closely and/o
 
 # PoST Initialization
 
-The hardest and most important part of becoming a smesher is the PoST initialization.
+The hardest and most important part of becoming a smesher is the PoST initialization. This process requires a GPU and is designed to be costly and time-consuming due to the cryptoeconomic design of the protocol. As described above, unlike in proof of stake networks, there's no "slashing" (burning a portion of stake) in the Spacemesh protocol. Instead, the sanction for engaging in malicious behavior such as equivocation is invalidation of a smesher ID, which invalidates all of the PoST data associated with that ID. In order for this sanction to be costly, performing PoST initialization and generating PoST data must also be costly.
 
 ## OpenCL
 
