@@ -564,13 +564,54 @@ Platform #0: NVIDIA CUDA
 
 **Wanted: Please add information on doing something similar on macOS and Windows.**
 
-## Init Speed
+## Initialization Speed
 
-## Community Crowdsourced Resources
+The amount of time it takes to complete PoST initialization depends upon a number of factors including GPU model, hard drive write speed, and the number of storage units being initialized. As a rule of thumb, Nvidia RTX 3090 cards can initialize around 3-4 MB/s and 4090 cards can initialize around 6-7 MB/s. Community [crowdsourced benchmarks](https://docs.google.com/spreadsheets/d/1X_E7H9EFdLoEZ8IHwm1ApcnlZ6VtBCWwSMOJIw2rytI/edit#gid=822058896) are available for a wide range of cards. Note that hard drive write speeds tend to be much faster than GPU throughput, so this shouldn't limit the initialization speed unless the drive is exceptionally slow or exceptionally busy.
 
-[Spacemesh Calculator](https://www.spacemeshcalculator.com/)
+## Starting Initialization
 
-[Spacemesh Initialization/Proofing Speed Calculator (Unofficial)](https://docs.google.com/spreadsheets/d/1X_E7H9EFdLoEZ8IHwm1ApcnlZ6VtBCWwSMOJIw2rytI/edit#gid=1296576559)
+As with most other aspects of Spacemesh, the easiest way to begin and monitor initialization is using the Smapp application. When you first open it, Smapp will walk you through the process of choosing a location for your PoST data, choosing your GPU, and beginning initialization. It'll show you the progress as initialization proceeds. See [Smapp Tutorial #4: Proof of Space & Smeshing Setup](https://youtu.be/xwsg7FzuBE0?si=UnTu4wF-db_O2jXE) for more information on this process.
+
+If you prefer to perform PoST initialization using the command line, you have two options. If you simply run `go-spacemesh` directly with the `smeshing` configuration parameters specified above, it'll perform initialization for you using the fastest GPU. You can also manually perform initialization using the [`postcli` tool](https://github.com/spacemeshos/post/tree/develop/cmd/postcli), which allows you to have even greater control of the initialization process, such as running in parallel across multiple systems or multiple GPUs (more information on this below).
+
+### Choosing a Provider
+
+As mentioned, `go-spacemesh` will automatically choose the fastest GPU to perform initialization based on a benchmark. You can change the selected GPU with the `smeshing-opts-provider` config item. To see the list of detected GPUs and their corresponding indices, run [`postcli`](https://github.com/spacemeshos/post/tree/develop/cmd/postcli) as follows. You should see something like the following:
+
+```bash
+> postcli -printProviders
+([]postrs.Provider) (len=3 cap=3) {
+ (postrs.Provider) {
+  ID: (uint) 0,
+  Model: (string) (len=44) "[GPU] NVIDIA CUDA/NVIDIA GeForce RTX 3080 Ti",
+  DeviceType: (postrs.DeviceClass) GPU
+ },
+ (postrs.Provider) {
+  ID: (uint) 1,
+  Model: (string) (len=44) "[GPU] NVIDIA CUDA/NVIDIA GeForce RTX 3080 Ti",
+  DeviceType: (postrs.DeviceClass) GPU
+ },
+ (postrs.Provider) {
+  ID: (uint) 4294967295,
+  Model: (string) (len=17) "[CPU] scrypt-jane",
+  DeviceType: (postrs.DeviceClass) CPU
+ }
+}
+```
+
+The first two (with IDs 0 and 1) are the GPUs; the last (with ID 4294967295) is the CPU. To select the second GPU with ID 1, use the following config:
+
+```
+  "smeshing": {
+    "smeshing-opts": {
+      "smeshing-opts-datadir": "<post_data_directory>",
+      "smeshing-opts-maxfilesize": <post_file_size>,
+      "smeshing-opts-numunits": <post_num_units>,
+      "smeshing-opts-provider": 1
+    },
+    ...
+  },
+```
 
 # PoET
 
