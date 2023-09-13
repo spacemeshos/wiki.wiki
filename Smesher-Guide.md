@@ -145,14 +145,14 @@ The one piece of dynamic data that you need to perform PoST init is the highest 
 
 The simplest way to get this is to ask your own node, using the API as such:
 
-```
+```bash
 > grpcurl -plaintext 127.0.0.1:9092 spacemesh.v1.ActivationService.Highest | jq -r '.atx.id.id' | base64 -d | xxd -p -c 64
 435fa442517e9c75087de1b06d2a9d12c345505f3cac93ac52b816171ce48308
 ```
 
 It's also possible to fetch the data from a public node such as the following:
 
-```
+```bash
 > grpcurl -plaintext -d '' public.smesh.cloud:9092 spacemesh.v1.ActivationService.Highest | jq -r '.atx.id.id' | base64 -d | xxd -p -c 32
 435fa442517e9c75087de1b06d2a9d12c345505f3cac93ac52b816171ce48308
 ```
@@ -169,7 +169,7 @@ Like running go-spacemesh directly from the command line, Smapp also lets you cu
 
 While running Smapp, you should see two config files in the Smapp data directory (by default, `$HOME/.config/Spacemesh` on Linux):
 
-```
+```bash
 > ls -1 ~/.config/Spacemesh/node-config.*
 /home/lane/.config/Spacemesh/node-config.7c8cef2b.json
 /home/lane/.config/Spacemesh/node-config.json
@@ -191,7 +191,7 @@ You can see the minimum required version of Go in a few places including [`go.mo
 
 Assuming you intend to run your node on mainnet, **make certain that you compile using the tag that matches the [latest release](https://github.com/spacemeshos/go-spacemesh/releases)**, e.g.:
 
-```
+```bash
 > git clone --depth 1 --branch v1.1.1 https://github.com/spacemeshos/go-spacemesh.git
 > make install
 > make build
@@ -205,7 +205,7 @@ For the most up to date information on compiling check the [README](https://gith
 
 The node features a set of reasonable default parameters that should work well out of the box for most users and most use cases, but you can change all of them using command line flags and/or the config file. The exact command you use to run `go-spacemesh` will depend upon your local configuration and requirements. See the [README](https://github.com/spacemeshos/go-spacemesh#readme) and run `go-spacemesh -h` for the full list of arguments:
 
-```
+```bash
 > go-spacemesh -h
 start node
 
@@ -235,7 +235,7 @@ Flags:
 
 Assuming everything else is set up correctly in your config file (see next section), the only CLI flag you need is to specify the location of the config file, e.g.:
 
-```
+```bash
 > go-spacemesh -c node-config.json
 ```
 
@@ -243,7 +243,7 @@ Assuming everything else is set up correctly in your config file (see next secti
 
 While Smapp discovers and downloads the correct config file for you, if running using CLI you'll need to do this manually. You can find the current network configuration at [https://discover.spacemesh.io/networks.json](https://discover.spacemesh.io/networks.json). To find the URL for the mainnet config, run:
 
-```
+```bash
 > curl -s https://discover.spacemesh.io/networks.json | jq '.[0].conf'
 "https://smapp.spacemesh.network/config.mainnet.json"
 ```
@@ -315,14 +315,14 @@ WantedBy=multi-user.target
 
 With the service file in place, assuming it's called `spacemesh.service`, you simply need to run the following commands to enable and start it:
 
-```
+```bash
 > sudo systemctl daemon-reload
 > sudo systemctl enable spacemesh.service
 ```
 
 You can then view the logs of the running service by running:
 
-```
+```bash
 > journalctl --unit spacemesh -f
 ```
 
@@ -358,7 +358,7 @@ Note that the public instance runs on the interface/port `0.0.0.0:9092` and the 
 
 The easiest way to interact with the API from the command line and from scripts is using the [`grpcurl`](https://github.com/fullstorydev/grpcurl) tool. gRPC is self-documenting via a feature known as [reflection](https://github.com/grpc/grpc/blob/master/doc/server-reflection.md) that lets a client traverse an API, list RPC methods, inputs and outputs, and describe data types, e.g.:
 
-```
+```bash
 > grpcurl -plaintext localhost:9092 list
 spacemesh.v1.ActivationService
 spacemesh.v1.DebugService
@@ -393,7 +393,7 @@ Common, useful commands for node operators include:
 
 - Check node status (synced layer, verified layer, number of connected peers):
 
-```
+```bash
 > grpcurl -plaintext localhost:9092 spacemesh.v1.NodeService.Status
 {
   "status": {
@@ -414,7 +414,7 @@ Common, useful commands for node operators include:
 
 - See the events stream (a useful, high level idea of what the node is doing, including PoST init, PoET registration, publishing ATXs, and publishing proposals):
 
-```
+```bash
 > grpcurl -plaintext localhost:9093 spacemesh.v1.AdminService.EventsStream
 {
 {
@@ -479,7 +479,7 @@ Common, useful commands for node operators include:
 
 - Retrieve account data including current balance, counter value, and rewards:
 
-```
+```bash
 > grpcurl -plaintext -d "{ \"filter\": { \"account_id\": { \"address\": \"<address>\" }, \"account_data_flags\": 6 } }" 127.0.0.1:9092 spacemesh.v1.GlobalStateService.AccountDataQuery
 {
   "totalResults": 16,
@@ -541,11 +541,28 @@ You are strongly encouraged to watch one or more of these channels closely and/o
 
 # PoST Initialization
 
-The hardest and most important part of becoming a smesher is the PoST initialization. This process requires a GPU and is designed to be costly and time-consuming due to the cryptoeconomic design of the protocol. As described above, unlike in proof of stake networks, there's no "slashing" (burning a portion of stake) in the Spacemesh protocol. Instead, the sanction for engaging in malicious behavior such as equivocation is invalidation of a smesher ID, which invalidates all of the PoST data associated with that ID. In order for this sanction to be costly, performing PoST initialization and generating PoST data must also be costly.
+The hardest and most important part of becoming a smesher is the PoST initialization (sometimes referred to as "plotting"). This process requires a GPU and is designed to be costly and time-consuming due to the cryptoeconomic design of the protocol. As described above, unlike in proof of stake networks, there's no "slashing" (burning a portion of stake) in the Spacemesh protocol. Instead, the sanction for engaging in malicious behavior such as equivocation is invalidation of a smesher ID, which invalidates all of the PoST data associated with that ID. In order for this sanction to be costly, performing PoST initialization and generating PoST data must also be costly.
+
+Note that initialization can theoretically be performed using a CPU (as opposed to a GPU), but it will take so long that this option isn't viable for the vast majority of miners.
 
 ## OpenCL
 
-How to install openCL
+PoST initialization requires support for [OpenCL](https://en.wikipedia.org/wiki/OpenCL). Installation instructions will vary depending upon your operating system, platform, and GPU hardware. A good starting place for Linux users is [this wiki page](https://wiki.archlinux.org/title/GPGPU). On Ubuntu and other Debian-compatible systems it may be enough to install these packages:
+
+```bash
+> sudo apt-get update
+> sudo apt-get install ocl-icd-libopencl1 opencl-headers clinfo
+```
+
+To test if OpenCL is installed and configured correctly on your system, try running `clinfo`. You should see output similar to the following:
+
+```bash
+> clinfo -l
+Platform #0: NVIDIA CUDA
+ `-- Device #0: NVIDIA GeForce RTX 2060 SUPER
+```
+
+**Wanted: Please add information on doing something similar on macOS and Windows.**
 
 ## Init Speed
 
@@ -600,3 +617,5 @@ Multiple GPUs
 Managing number of peers, connections
 
 Interconnecting multiple private nodes
+
+https://github.com/spacemeshos/go-spacemesh/blob/develop/p2p/README.md
