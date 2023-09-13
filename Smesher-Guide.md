@@ -8,7 +8,7 @@ Unlike in other blockchains, however, the scarce resource committed to the proto
 
 The rest of this section explains the _theory_ behind smeshing; later sections explain how to smesh in practice. While the theory is interesting and relevant, and understanding it will make you a more effective smesher, those who are uninterested may skip directly to [Requirements](#requirements).
 
-## Collaborative block production
+## Collaborative Block Production
 
 While the details of block production in Spacemesh are beyond the scope of this document, a high level understanding is helpful for smeshers since it's closely related to details like when your node has to be online, and how eligibilities and rewards are calculated. Please also note that what follows is a simplified explanation of how consensus works in Spacemesh; further documentation is forthcoming.
 
