@@ -126,7 +126,7 @@ Mining on an ongoing basis does _not_ require a GPU. The only additional resourc
 
 The general requirement is a modern CPU with the [AES-NI](https://en.wikipedia.org/wiki/AES_instruction_set) instruction and a disk that's fast enough to perform a single, sequential read over the entire PoST data in 4-5 hours. This allows enough time to perform a second read during the PoET cycle gap on the off chance that the first pass fails to generate a valid proof. Hard drive performance varies widely but most modern HDDs can perform a sequential read at approx. 50-150mb/sec. This means that, to be safe, a smesher shouldn't initialize more than ~2TB or ~8SU on a single HDD. It's certainly possible to initialize more and smeshers with 4TB drives and fast CPUs report no issues generating a proof in time, but the probability of failure increases with each additional byte initialized. It's also possible to achieve much higher read speeds using more expensive technology such as SSD and/or RAID.
 
-For much more information see [the profiler tool](https://github.com/spacemeshos/post-rs/blob/main/docs/profiler.md) which can be used to benchmark one's hardware.
+For much more information see [fine-tuning proving](#fine-tuning-proving) and [the profiler tool](https://github.com/spacemeshos/post-rs/blob/main/docs/profiler.md) which can be used to benchmark one's hardware.
 
 # Getting Started
 
@@ -268,7 +268,7 @@ Assuming you're starting with the default network config file, you'll want to ad
   },
 ```
 
-For more information on choosing the `smeshing-opts` and `smeshing-proving-opts`, see [the postcli README](https://github.com/spacemeshos/post/tree/develop/cmd/postcli) and [the profiler README](https://github.com/spacemeshos/post-rs/blob/main/docs/profiler.md), respectively, and the sections below on these topics.
+For more information on choosing the `smeshing-opts` and `smeshing-proving-opts`, see [fine-tuning proving](#fine-tuning-proving), [the postcli README](https://github.com/spacemeshos/post/tree/develop/cmd/postcli) and [the profiler README](https://github.com/spacemeshos/post-rs/blob/main/docs/profiler.md), respectively, and the sections below on these topics.
 
 ### Coinbase
 
@@ -787,9 +787,11 @@ They're also available [in the explorer](https://explorer.spacemesh.io/accounts/
 
 ## Fine-tuning Proving
 
-Profiler
+As a refresher, there are two stages to the process of proving storage so that a miner will be eligible for rewards on an ongoing basis: the [PoST initialization](#post-initialization-2), which only needs to be performed once, and the ongoing, regular [proofs of spacetime](#proofs-of-spacetime) that miners need to generate and broadcast each epoch. Generating a proof of spacetime requires that the miner perform a sequential read of all of their PoST data. Since it would be infeasible to transmit _all_ of the PoST data as a proof, in order to make the proofs succinct, Spacemesh instead requires miners to do a small proof of work each epoch by hashing their PoST data and looking for elements (known as **labels**) that pass a certain proof of work threshold. The proof itself consists of just the indices of the labels that pass the threshold.
 
-Selecting proving nonces and threads
+The user may specify the number of CPU threads and nonces that are used in the proving process. The process itself is probabilistic: with 64 nonces the probability of creating a successful proof in a single pass is 79.39%; with 128 nonces it's 95.75%; and with 288 nonces it's 99.9%. Moreover the number of CPU threads must be set to balance disk read speed. For more information on this process, see [Proof of work and PoST proof generation](https://community.spacemesh.io/t/proof-of-work-and-post-proof-generation/361) in the Spacemesh research forum.
+
+As described in the [Config](#config) section above, these parameters can be passed to `postcli` (as command-line arguments) and `go-spacemesh` (command-line arguments or via the config file). Advanced miners will need to run some benchmarks to determine the best values for their particular system. See the documentation for [the profiler tool](https://github.com/spacemeshos/post-rs/blob/main/docs/profiler.md) for more information.
 
 ## Identity Management
 
