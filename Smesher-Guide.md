@@ -682,7 +682,7 @@ SELECT SUM(effective_num_units)*SUM(tick_count) FROM atxs WHERE epoch=2;
 And this query will give an individual miner's relative weight:
 
 ```sql
-SELECT atxs.effective_num_units*atxs.tick_count/total_weight.weight
+SELECT 1.0*atxs.effective_num_units*atxs.tick_count/total_weight.weight
   FROM atxs,
        (SELECT SUM(effective_num_units*tick_count) weight FROM atxs WHERE epoch=2) AS total_weight
   WHERE hex(atxs.id) = "1281641D519CCC57F38C38294BB873A60367DB71AD0FA8DFBD146A55FD60626C" AND atxs.epoch=2;
