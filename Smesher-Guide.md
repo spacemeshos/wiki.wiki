@@ -737,6 +737,52 @@ In order to successfully earn a reward for a given eligibility slot, a miner has
 
 ## Earned Rewards
 
+Smapp displays actual earned rewards on the SMESHING screen:
+
+![image](https://github.com/spacemeshos/wiki/assets/3316532/fb1ce5fa-fac5-4f36-9ef8-e22988487ce4)
+
+They're also available [in the explorer](https://explorer.spacemesh.io/accounts/sm1qqqqqqzgxd05fhulhhtqyl2s8tqsmg4wvhyvwagag395g/rewards). Finally, actual rewards for a given coinbase address can also be read from the command line using the API:
+
+```bash
+> grpcurl -plaintext -d "{ \"filter\": { \"account_id\": { \"address\": \"sm1qqqqqqzgxd05fhulhhtqyl2s8tqsmg4wvhyvwagag395g\" }, \"account_data_flags\": 2 } }" 127.0.0.1:9092 spacemesh.v1.GlobalStateService.AccountDataQuery
+{
+  "totalResults": 128,
+  "accountItem": [
+    {
+      "reward": {
+        "layer": {
+          "number": 8203
+        },
+        "total": {
+          "value": "17127640416"
+        },
+        "layerReward": {
+          "value": "17127640416"
+        },
+        "coinbase": {
+          "address": "sm1qqqqqqzgxd05fhulhhtqyl2s8tqsmg4wvhyvwagag395g"
+        }
+      }
+    },
+    {
+      "reward": {
+        "layer": {
+          "number": 8219
+        },
+        "total": {
+          "value": "14085313144"
+        },
+        "layerReward": {
+          "value": "14085307220"
+        },
+        "coinbase": {
+          "address": "sm1qqqqqqzgxd05fhulhhtqyl2s8tqsmg4wvhyvwagag395g"
+        }
+      }
+    },
+...
+```
+
 # Advanced Topics
 
 ## Fine-tuning Proving
