@@ -656,7 +656,36 @@ There's some documentation available in the [PoET README](https://github.com/spa
 
 # Rewards
 
-Calculating estimated rewards
+In Spacemesh, miners earn rewards for successfully proving eligibility and submitting valid block proposals to the network in their designated eligibility slots. Note that, at present, the only behavior that's rewarded is submission of block proposals, but in the future we intend to additionally incentivize other useful behavior such as participating in Hare consensus.
+
+As with many other blockchain networks, rewards consist of two components: block subsidy, i.e., coins newly minted by the protocol; and transaction fees. While we expect transaction fees to increase and form a larger percentage of rewards over time, at this early stage in the network lifecycle the vast majority of rewards (more than 99.99%) derive from block subsidies. As such the remainder of this analysis will ignore transaction fees for the purpose of estimating rewards.
+
+Three factors are necessary to calculate a miner's estimated rewards: the miner's **weight** in a given epoch, the **total network weight** in the epoch, and the **per-layer subsidy.**
+
+As described above, a miner's weight in a given epoch (as encoded in the ATX they submitted to establish eligibility for the epoch) is simply the number of storage units proven times the number of PoET ticks. For instance, a miner with 4 SU (the minimum) and a PoET proof with 100k ticks would have a weight of 400k.
+
+The total network weight is (as the name suggests) the weight of _all_ eligible miners in the same epoch. A miner's **relative weight** is the weight of their ATX in a given epoch divided by the total network weight in that epoch. There isn't currently an easy way to retrieve total network weight but, given that at present nearly all miners are using the same PoET proof or a PoET proof with a similar number of ticks, it can be estimated by dividing the miner's total committed storage by the total network storage (as displayed on the [Network Dashboard](https://dash.spacemesh.io/)). For instance, a miner with 1TiB of storage of a network that's 18PiB has 1/18000 = 5.6e-5 of the total network space.
+
+The final piece of the puzzle is the per-layer reward. This decays gradually from layer to layer. The simplest way to see the current value is to check [LAYERS](https://explorer.spacemesh.io/layers) in the Explorer. As of layer 17,980, 476.614 SMH are being minted as a subsidy each layer. Multiply this by the number of layers per epoch, 4032, to get the approximate total new issuance per epoch: for epoch 4 this is roughly 4032 * 476.614 = 1,921,707 SMH.
+
+Finally, to calculate a miner's estimated rewards for a given epoch simply multiply its relative weight by the total epoch issuance. A miner with 5.6e-5 of the total weight would be expected to earn around 5.6e-5*1921707 = 107 SMH in this epoch.
+
+Note: It is possible to read more precise values from a node's state database (see below). This sample SQL query will give you the total weight for an epoch:
+
+```sql
+SELECT SUM(effective_num_units)*SUM(tick_count) FROM atxs WHERE epoch=2;
+3091782534750
+```
+
+And this query will give an individual miner's relative weight:
+
+```sql
+SELECT atxs.effective_num_units*atxs.tick_count/total_weight.weight
+  FROM atxs,
+       (SELECT SUM(effective_num_units*tick_count) weight FROM atxs WHERE epoch=2) AS total_weight
+  WHERE hex(atxs.id) = "1281641D519CCC57F38C38294BB873A60367DB71AD0FA8DFBD146A55FD60626C" AND atxs.epoch=2;
+0.000519591429387197
+```
 
 Seeing your earned rewards
 
