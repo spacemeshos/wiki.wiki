@@ -660,6 +660,8 @@ In Spacemesh, miners earn rewards for successfully proving eligibility and submi
 
 As with many other blockchain networks, rewards consist of two components: block subsidy, i.e., coins newly minted by the protocol; and transaction fees. While we expect transaction fees to increase and form a larger percentage of rewards over time, at this early stage in the network lifecycle the vast majority of rewards (more than 99.99%) derive from block subsidies. As such the remainder of this analysis will ignore transaction fees for the purpose of estimating rewards.
 
+## Estimated Rewards
+
 Three factors are necessary to calculate a miner's estimated rewards: the miner's **weight** in a given epoch, the **total network weight** in the epoch, and the **per-layer subsidy.**
 
 As described above, a miner's weight in a given epoch (as encoded in the ATX they submitted to establish eligibility for the epoch) is simply the number of storage units proven times the number of PoET ticks. For instance, a miner with 4 SU (the minimum) and a PoET proof with 100k ticks would have a weight of 400k.
@@ -687,7 +689,9 @@ SELECT atxs.effective_num_units*atxs.tick_count/total_weight.weight
 0.000519591429387197
 ```
 
-Seeing your earned rewards
+Some miners may find community-run tools like [Spacemesh Calculator](https://www.spacemeshcalculator.com/) helpful in doing this math, but we cannot vouch for their correctness.
+
+## Earned Rewards
 
 # Advanced Topics
 
