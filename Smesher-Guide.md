@@ -904,6 +904,25 @@ For the full list of services, see [`config/logging.go`](https://github.com/spac
 
 ## Reading the State Database
 
+The node stores all of the network state in a [SQLite](https://www.sqlite.org/index.html) database called `state.sql` in the node's data directory. It's possible to explore the contents of this database to understand a node's view of the network, especially when the desired data isn't available via the API. First, two important notes about working with the state database:
+
+**Note 1: Unlike the API, we make no guarantees that the state database schema will remain the same.** It will likely evolve over time. Thus, while it's perfectly okay to explore the state database for troubleshooting, we strongly recommend against building or deploying any production applications that rely on it.
+
+**Note 2: Never, under any circumstances, modify the state of a running node.** Making even a small change runs the risk of totally corrupting the state database, which in the worst case would require that a node be resynced from scratch, a process that can take a long time (and during which time a miner node isn't eligible for rewards). As such, before even opening the state database, **make a copy of the file** and work with the copy only to make sure you don't accidentally modify the live database.
+
+There are multiple ways to read data from a SQLite database. We recommend either using the official [`sqlite3`](https://sqlite.org/cli.html) program, or else the cross-platform, open source UI alternative [DB Browser](https://sqlitebrowser.org/). If you open the state database in the DB Browser you should see something like the following:
+
+![image](https://github.com/spacemeshos/wiki/assets/3316532/ad3eb4f3-af7b-49eb-8842-f46fe707f545)
+
+The full extent of queries you can run against this database is beyond the scope of this document, but as a simple example, here's how you'd look up the coinbase associated with a given smesher, and thus find that smesher's rewards using the coinbase:
+
+```sql
+SELECT DISTINCT HEX(coinbase) FROM atxs WHERE HEX(id)="F353545DB955F5A359F406ACAB847408D40530A6782BE436553FE521033A42EC";
+000000006EE7C594D665EABFD653CF6920C7E24A3B8562C7
+SELECT layer, total_reward FROM rewards WHERE HEX(coinbase)="000000006EE7C594D665EABFD653CF6920C7E24A3B8562C7";
+8090 | 266137048118
+```
+
 ## Very Large Identities
 
 ## Cloud GPU
