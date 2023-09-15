@@ -935,7 +935,32 @@ SELECT layer, total_reward FROM rewards WHERE HEX(coinbase)="000000006EE7C594D66
 
 ## Cloud GPU
 
-Miners without local access to a GPU may choose to instead perform GPU initialization remotely using one or multiple (see next section) GPUs.
+Miners without local access to a GPU may choose to instead perform GPU initialization remotely using one or multiple (see next section) GPUs. This can be done using the infrastructure of any cloud compute provider that offers a modern GPU platform. Note that cloud providers that specialize in GPUs and other types of high-performance computing will often offer better prices and tooling than general-purpose cloud compute platforms like Azure, AWS, or GCP. While we cannot vouch for any particular provider and have no affiliation with any such provider, in our testing we've had particular luck with [Runpod](https://www.runpod.io/) and have also heard good things about [Coreweave](https://www.coreweave.com/) and [Vast](https://vast.ai/).
+
+As a rule of thumb, you'll want access to an instance that:
+- has a modern GPU (e.g., RTX 3090 or 4090; see [Requirements: PoST Initialization](#post-initialization-1))
+- has plenty of storage, around 10% more than you plan to initialize (e.g., if you plan to initialize 1 TiB of PoST storage, we recommend choosing an instance with at least 1.1 TiB)
+- has a very fast Internet connection with plenty of bandwidth
+- doesn't charge a lot for data egress
+
+Most GPU providers simply run a docker container for you. You may find [this barebones image](https://hub.docker.com/r/lrettig/nvidia-opencl) useful; you can use it as `docker.io/lrettig/nvidia-opencl:latest` in a cloud host, and you can find the [Dockerfile here](https://github.com/lrettig/spacemesh-nvidia-opencl/blob/main/Dockerfile). It simply installs the packages required for OpenCL on Ubuntu and then downloads [`postcli`](https://github.com/spacemeshos/post/releases).
+
+Bear in mind that generating the PoST files is only half the battle; you also need to download them! Some providers charge a lot for data egress, which can get expensive quickly when downloading many terabytes of data. And, in order to move the data in a reasonable amount of time, you'll want to find a cloud instance with plenty of bandwidth, ideally more than 1gbit/sec. Any slower than this and you'll wait forever to download the files. Be wary of "community" run nodes on cloud marketplaces such as Runpod and Vast since while they may be cheaper these often don't have the requisite bandwidth.
+
+As [described above](#moving-post-files), we recommend using a utility with features such as error checking and resume like rsync to download files. rsync works well as long as you have `ssh` access to the cloud host. Here's a sample rsync command that uses an ssh identity file and connects to a particular remote port:
+
+```bash
+> rsync -e "ssh -i ~/.ssh/id_ed25519 -p 22164" -avhz --progress user@host:/source/directory/ /destination/directory
+```
+
+Remember that you can begin downloading the PoST data files before initialization is complete! Just run rsync again after it finishes or, better yet, run it in an automatic loop to maximize efficiency:
+
+```bash
+> while true; do
+rsync -e "ssh -i ~/.ssh/id_ed25519 -p 22164" -avhz --progress user@host:/source/directory/ /destination/directory
+sleep 300
+done
+```
 
 ## Parallel Initialization
 
