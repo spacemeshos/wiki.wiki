@@ -795,6 +795,16 @@ They're also available [in the explorer](https://explorer.spacemesh.io/accounts/
 
 # Advanced Topics
 
+## Very Large Identities
+
+In general a miner is free to initialize as much or as little storage as she likes. However, miners with especially large identities may run into problems with [PoST proof generation](#proof-generation) as this requires sequentially reading all of the PoST data and additionally doing proof of work over the data. In the worst case, if the user selects a relatively low number of nonces (see next section), the node may get unlucky and need to perform this sequential read multiple times. All of this needs to fit into the PoET [cycle gap](#timing) (12 hours for mainnet) or else the miner risks being ineligible for an entire epoch and missing all epoch rewards.
+
+Precisely calculating the maximum identity size that a system can support depends upon a number of variables: drive read speed, CPU power, the other applications running on the system, and the configured parameters (see next section). As a rule of thumb, we recommend that miners not use identities larger than about 4 TiB (i.e., 64 storage units). Given the average hard drive read speed, and assuming the miner is running on a reasonably powerful system, a miner with a 4 TiB identity should have ample time to read that identity twice, if necessary, and successfully generate a proof during the cycle gap in the vast majority of cases. It should also be noted that advanced miners have reported achieving significantly higher throughput speeds and, thus, being able to manage much larger identities using, e.g., large NVMe SSD drives and/or [RAID5](https://en.wikipedia.org/wiki/Standard_RAID_levels#RAID_5) configurations.
+
+For very large identities, it probably makes sense to split the identity into multiple smaller identities (again, 4 TiB is a good starting point, although the exact amount will depend upon the system and the miner's needs). Assuming these identities are stored on physically separate disks, and assuming the miner has a system that's powerful enough to run multiple nodes (i.e., the system resources are a multiple of the [required resources](#requirements) for a single node), she should have no trouble running multiple identities on a single system.
+
+Such a miner should pay close attention to the contents of the [Fine-tuning Proving](#fine-tuning-proving) and [Identity Management](#identity-management) sections, as she'll need to generate and manage multiple identities, being sure to keep them separate and distinct and to [avoid equivocation](#avoiding-equivocation), and also to pick the appropriate proving parameters for her setup.
+
 ## Fine-tuning Proving
 
 As a refresher, there are two stages to the process of proving storage so that a miner will be eligible for rewards on an ongoing basis: the [PoST initialization](#post-initialization-2), which only needs to be performed once, and the ongoing, regular [proofs of spacetime](#proofs-of-spacetime) that miners need to generate and broadcast each epoch. Generating a proof of spacetime requires that the miner perform a sequential read of all of their PoST data. Since it would be infeasible to transmit _all_ of the PoST data as a proof, in order to make the proofs succinct, Spacemesh instead requires miners to do a small proof of work each epoch by hashing their PoST data and looking for elements (known as **labels**) that pass a certain proof of work threshold. The proof itself consists of just the indices of the labels that pass the threshold.
@@ -922,8 +932,6 @@ SELECT DISTINCT HEX(coinbase) FROM atxs WHERE HEX(id)="F353545DB955F5A359F406ACA
 SELECT layer, total_reward FROM rewards WHERE HEX(coinbase)="000000006EE7C594D665EABFD653CF6920C7E24A3B8562C7";
 8090 | 266137048118
 ```
-
-## Very Large Identities
 
 ## Cloud GPU
 
