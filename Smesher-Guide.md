@@ -132,7 +132,7 @@ For much more information see [fine-tuning proving](#fine-tuning-proving) and [t
 
 Now that you have the necessary resources ready, it's time to start smeshing! This section will walk you through how to do that. First a couple quick notes:
 
-- this guide is intended as an advanced smeshing guide, covering cases such as smeshing using CLI, parallel init, cloud GPUs, and transferring and managing multiple identities. In particular it does not cover the baseline case of using Smapp to initialize a single smesher. That process is straightforward and mostly automated in Smapp, and the steps are outlined in this [explainer video](https://youtu.be/xwsg7FzuBE0?si=Eing6i_KY7VSE7W4).
+- this guide is intended as an advanced smeshing guide, covering cases such as smeshing using CLI, parallel init, cloud GPUs, and transferring and managing multiple identities. In particular it does not cover the baseline case of using Smapp to initialize a single smesher. That process is straightforward and mostly automated in Smapp, and the steps are outlined in this [explainer video](https://youtu.be/xwsg7FzuBE0?si=Eing6i_KY7VSE7W4). The guide does explain the differences between mining using Smapp or the CLI where appropriate.
 - the author of this guide uses Linux and CLI commands will be specified as they'd be run on Linux. In most cases, the same commands should work verbatim on other platforms including Windows and macOS with appropriate tweaks (e.g., using the correct platform-specific paths). Contributions containing correct instructions for different platforms are welcome; feel free to [open an issue](https://github.com/spacemeshos/wiki/issues) with a contribution.
 
 # Running a Node
@@ -870,6 +870,8 @@ When moving a miner identity from one place to another, **perform the following 
 You can use one system to generate multiple PoST identities - this is a common usage pattern for a user who wants to, e.g., generate multiple identities on a system with a GPU, then transfer them to other systems. However, once you've moved the PoST data files (`postdata_*.bin`) to their new location, and copied `key.bin` as well, **make absolutely certain that `key.bin` has been removed** in the source location. If the file still exists, the next PoST identity you generate will be identical to the prior one and equivocation may occur as a result.
 
 ## Log Management
+
+Smapp automatically 
 
 ## Reading the State Database
 
