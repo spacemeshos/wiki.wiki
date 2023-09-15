@@ -871,7 +871,36 @@ You can use one system to generate multiple PoST identities - this is a common u
 
 ## Log Management
 
-Smapp automatically 
+Smapp automatically manages logs for a running node: it compresses and rotates logfiles when they grow large. The node log appears in the Smapp data directory:
+
+- `~/Application Support/Spacemesh` on macOS
+- `~/.archive/Spacemesh` on Linux
+- `~\AppData\Roaming\Spacemesh` on Windows
+
+If you're running `go-spacemesh` directly, you're responsible for log management. As described above, we strongly recommend running the node as a [system service](#system-service) on your operating system. Different operating systems and different service managers have different ways of managing logs; you can read about [how Systemd manages journals on Linux](https://www.loggly.com/ultimate-guide/linux-logging-with-systemd/), for example.
+
+You may find a command such as the following helpful to both display the running node logs and also save them to a file:
+
+```bash
+> go-spacemesh -c config-file.json |& tee logfile.txt
+```
+
+One more note about logs: by default, the log level is set to `INFO` for all node services, in order to keep logfiles manageable. Setting the log level to `DEBUG` for one or more services can be helpful for troubleshooting. You can accomplish this by adding a `logging` section to your config file, as such:
+
+```
+  "logging": {
+    "atxBuilder": "debug",
+    "block-builder": "debug",
+    "block-listener": "debug",
+    "nipostBuilder": "debug",
+    "poet": "debug",
+    "post": "debug",
+    "p2p": "error",
+    ...
+  },
+```
+
+For the full list of services, see [`config/logging.go`](https://github.com/spacemeshos/go-spacemesh/blob/develop/config/logging.go).
 
 ## Reading the State Database
 
