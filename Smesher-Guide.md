@@ -106,7 +106,7 @@ See the official set of [system requirements & recommended hardware](https://spa
 
 The biggest resource consumed by a Spacemesh node is bandwidth. A full node currently consumes between 150-1500mb/hour of bandwidth. The node is quiescent most of the time, consuming only 100-300kbit/s, but spikes as high as 35Mbit/s every few minutes when a new layer appears and network traffic increases (Hare messages, proposals, etc.). Bandwidth is variable and depends heavily on the network condition and the number and quality of one's peers.
 
-Disk size is also a consideration. As of epoch 4, the state size on disk for a full node currently grows at about 2gb per day or ~28gb per epoch. We expect this number to be drastically reduced in the near future; for more information, see [go-spacemesh#4984](https://github.com/spacemeshos/go-spacemesh/issues/4984).
+Disk size is also a consideration. As of epoch 4, the state size on disk for a full node currently grows at about 2gb per day or ~28gb per epoch. We expect this number to be drastically reduced in the near future; for more information, see [go-spacemesh#4984](https://github.com/spacemeshos/go-spacemesh/issues/4984). We strongly recommend storing the node state (i.e., the `data-folder`) on a fast drive such as a SSD, as opposed to a HDD, to ensure that disk throughput doesn't limit the node's ability to keep up with the network.
 
 It's important that a node be run on an **unmetered Internet connection** or bandwidth charges will add up quickly.
 
@@ -934,6 +934,8 @@ SELECT layer, total_reward FROM rewards WHERE HEX(coinbase)="000000006EE7C594D66
 ```
 
 ## Cloud GPU
+
+Miners without local access to a GPU may choose to instead perform GPU initialization remotely using one or multiple (see next section) GPUs.
 
 ## Parallel Initialization
 
