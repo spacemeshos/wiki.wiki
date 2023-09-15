@@ -654,6 +654,14 @@ As with the rest of Spacemesh infrastructure, the PoET sefver is [open source](h
 
 There's some documentation available in the [PoET README](https://github.com/spacemeshos/poet#readme), but we haven't yet documented the recommended hardware and devops configuration for successfully operating a production PoET server. We expect to share this information shortly. For now the best resource is the [#poet channel](https://discord.com/channels/623195163510046732/1151165793590050867) on Discord.
 
+# Proof Generation
+
+Once an epoch, after the node has received a PoET proof and during the PoET cycle gap, the node will generate a proof of spacetime, which requires that it sequentially read all of the PoST data. The details aren't something most miners need to worry about as the node will handle the process for you; see [Fine-tuning Proving](#fine-tuning-proving) for information on benchmarks and parameters that can be tweaked.
+
+The first part of the proving process is an initial proof of work phase called **k2pow** that uses a proof of work algorithm called [RandomX](https://github.com/tevador/RandomX). During this phase, which is CPU bound, you should see CPU usage spike briefly, for a few minutes. There should be very little network or disk activity during this phase.
+
+Once the k2pow phase is complete, the node begins the PoST proving process, which takes longer as it involves reading and computing a hash function over all the committed PoST data. How long depends on factors including the disk read speed, CPU speed, and configured [nonces and threads](#fine-tuning-proving). This process may be CPU bound or IO bound, depending on the configuration. (It also doesn't touch the network.)
+
 # Rewards
 
 In Spacemesh, miners earn rewards for successfully proving eligibility and submitting valid block proposals to the network in their designated eligibility slots. Note that, at present, the only behavior that's rewarded is submission of block proposals, but in the future we intend to additionally incentivize other useful behavior such as participating in Hare consensus.
