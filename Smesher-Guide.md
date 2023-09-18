@@ -968,6 +968,24 @@ Multiple GPUs
 
 ## Multiple Drives
 
+## Corrupt PoST Data
+
+```
+```
+
+```bash
+> postcli -datadir /Volumes/post/7c8cef2b -fromFile 531 -verify -fraction 0.01
+2023/09/18 13:51:59 cli: verifying key.bin
+2023/09/18 13:51:59 cli: key.bin is valid
+2023/09/18 13:51:59 cli: verifying POS data
+2023-09-18T13:51:59.504-0400    INFO    verifying POS data in /Volumes/post/7c8cef2b  {"module": "post::pos_verification", "file": "src/pos_verification.rs", "line": 34}
+2023-09-18T13:51:59.504-0400    INFO    verifying POS files 531 -> 927  {"module": "post::pos_verification", "file": "src/pos_verification.rs", "line": 39}
+2023-09-18T13:51:59.504-0400    INFO    verifying file /Volumes/post/7c8cef2b/postdata_531.bin      {"module": "post::pos_verification", "file": "src/pos_verification.rs", "line": 43}
+2023-09-18T13:51:59.504-0400    INFO    verifying 26843 labels  {"module": "post::pos_verification", "file": "src/pos_verification.rs", "line": 66}
+2023-09-18T13:52:02.348-0400    INFO    POS data is invalid: invalid label in file 531 at offset 126368       {"module": "post::initialization", "file": "ffi/src/initialization.rs", "line": 242}
+2023/09/18 13:52:02 cli: invalid POS 
+```
+
 ## Networking
 
 Managing number of peers, connections
