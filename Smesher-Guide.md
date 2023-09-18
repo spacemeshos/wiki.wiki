@@ -803,6 +803,8 @@ Precisely calculating the maximum identity size that a system can support depend
 
 For very large identities, it probably makes sense to split the identity into multiple smaller identities (again, 4 TiB is a good starting point, although the exact amount will depend upon the system and the miner's needs). Assuming these identities are stored on physically separate disks, and assuming the miner has a system that's powerful enough to run multiple nodes (i.e., the system resources are a multiple of the [required resources](#requirements) for a single node), she should have no trouble running multiple identities on a single system.
 
+You may find math such as the following helpful: assuming you know the throughput (based on drive read speed and CPU hash throughput), it should take [a little less than nine hours](https://www.wolframalpha.com/input?i=4TiB%2F%5B150MB%2Fsec%5D) to create a proof serially for a single 4TiB identity assuming a throughput of 150MB/s (normal for a modern HDD). Note that in this case, if the number of nonces isn't high enough (see next section) and the proof generation fails in the first pass, there won't be enough time to perform a second pass during the cycle gap!
+
 Such a miner should pay close attention to the contents of the [Fine-tuning Proving](#fine-tuning-proving) and [Identity Management](#identity-management) sections, as she'll need to generate and manage multiple identities, being sure to keep them separate and distinct and to [avoid equivocation](#avoiding-equivocation), and also to pick the appropriate proving parameters for her setup.
 
 ## Fine-tuning Proving
