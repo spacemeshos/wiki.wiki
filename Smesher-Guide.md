@@ -970,7 +970,9 @@ Multiple GPUs
 
 ## Corrupt PoST Data
 
-```
+```2023-09-16T23:32:49.046-0400    INFO    abcde.atxBuilder        created the initial post        {"node_id": "abcde", "module": "atxBuilder"}
+2023-09-16T23:32:49.046-0400    INFO    abcde.atxBuilder        verifying the initial post      {"node_id": "abcde", "module": "atxBuilder", "post": {"nonce": 94, "indices": "4aaa991e42d38dd4027190916253906f75611db17213924976fde593d2c2e374d344248c4b43a3709f2251ac0a8b921407b23357f968ca365ce97203295aa1fb10b4b64c0a4ab3cd1180856d24b8e4dd9e3adf5cbc47d95ea13246e4ecbc8e63e42904e5cdb0bcd8c9323e2e7796c8f98aa3a992a437e9fba31af47aeb6cbe00af134e9cc25e7008ceb00e3a96577c1b8c99264743c930cdeb052474b30b8b6de9cc24fd93400f2733ced145e165ca35"}, "metadata": {"Challenge": "0000000000000000000000000000000000000000000000000000000000000000", "LabelsPerUnit": 4294967296}, "name": "atxBuilder"}
+2023-09-16T23:32:49.843-0400    FATAL   abcde.atxBuilder        initial POST proof is invalid. Probably the initialized POST data is corrupted. Please verify the data with postcli and regenerate the corrupted files. {"node_id": "abcde", "module": "atxBuilder", "errmsg": "verify PoST: invalid proof", "name": "atxBuilder"}
 ```
 
 ```bash
