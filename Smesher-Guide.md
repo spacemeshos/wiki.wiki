@@ -966,7 +966,28 @@ done
 
 ## Parallel Initialization
 
-Multiple GPUs
+While by default initialization occurs using a single GPU, it's possible to initialize a single identity using many GPUs in parallel, on a single system or on multiple systems. This can be done using `postcli`: specify the desired number of units, count the total number of init files, then initialize a subset on each GPU/each system, e.g.:
+
+```bash
+./postcli -numUnits 100 -printNumFiles
+1600
+```
+
+On Machine A:
+
+```bash
+./postcli -numUnits 100 -id <id> -commitmentAtxId <id> -toFile 799 -datadir ./dataA
+```
+
+On Machine B:
+
+```bash
+./postcli -numUnits 100 -id <id> -commitmentAtxId <id> -fromFile 800 -datadir ./dataB
+```
+
+When combining the files, care must be taken to manually merge the metadata contained in the `post_metadata.json` files since each will contain a different nonce value and the smallest nonce must be chosen. For the same reason we strongly recommend that you not perform initialization **using multiple GPUs on a single system using the same PoST data directory,** because the nonces found by one process will be overwritten by those found by another.
+
+See [the postcli README](https://github.com/spacemeshos/post/tree/develop/cmd/postcli) for more information.
 
 ## Multiple Drives
 
