@@ -1004,6 +1004,9 @@ Running multiple identities is explained in [Identity Management](#identity-mana
 ### Joining Filesystems
 
 There are many ways to combine multiple, physical filesystems into a single "logical" filesystem and the best way to do this will depend on your hardware, your operating systems, you degree of technical expertise, and your needs. Some miners have had success with [RAID5](https://en.wikipedia.org/wiki/Standard_RAID_levels#RAID_5); bear in mind that it's possible to run RAID in either [hardware or software](https://www.techtarget.com/searchstorage/tip/Key-differences-in-software-RAID-vs-hardware-RAID), with various tradeoffs. Linux users can rely on [LVM](https://en.wikipedia.org/wiki/Logical_Volume_Manager_(Linux)), which has wide support in modern distributions.
+
+This has the advantage that you can run a single node, rather than many, and that, if configured correctly, you may achieve much faster read speed (see [Very Large Identities](#very-large-identities)) than you can with a single drive. It has the disadvantage of requiring more configuring at the operating system and filesystem level; miners who aren't comfortable doing so may prefer to instead run multiple identities.
+
 ## Corrupt PoST Data
 
 ```
