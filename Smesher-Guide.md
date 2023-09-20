@@ -580,6 +580,26 @@ We also recommend that you _not encrypt_ the drive or partition used to store th
 
 ## Number of Units
 
+Determining exactly how many storage units fit on a drive is actually somewhat non-trivial if you want to maximize the amount of PoST data you can fit on a drive, maximize the identity size, and maximize the rewards. For one thing, PoST identity file sizes are [base-2](#units) (e.g., 64GiB) whereas the size of most hard drives is base-10 (e.g., 1TB). Moreover, as described in the previous section, different filesystems use space differently and require different amounts of overhead.
+
+Linux users may find a command such as the following helpful in displaying the available space on a drive:
+
+```bash
+> df -B GiB /dev/sda
+Filesystem     1GiB-blocks    Used Available Use% Mounted on
+/dev/sda           3667GiB 3649GiB     19GiB 100% /mnt/smesher-01
+```
+
+As you can see, this 4TB drive, which should contain 3725.29 GiB, in fact only contains a usable 3667 GiB. After initializing 57 storage units of 64 GiB each, it contains around 19 GiB free usable space.
+
+Linux users may also find the [`tune2fs`](https://linux.die.net/man/8/tune2fs) command useful, both for displaying more detailed filesystem information and for reducing the amount of [reserved space](https://unix.stackexchange.com/questions/7950/reserved-space-for-root-on-a-filesystem-why) on a drive. Assuming a drive is exclusively being used to store PoST data, the reserved space may safely be set to zero. For example, for the above drive `/dev/sda`:
+
+```bash
+> sudo tune2fs -m 0 /dev/sda
+```
+
+**Wanted:** Please fill in information on how to do the same on macOS and Windows.
+
 ## Starting Initialization
 
 As with most other aspects of Spacemesh, the easiest way to begin and monitor initialization is using the Smapp application. When you first open it, Smapp will walk you through the process of choosing a location for your PoST data, choosing your GPU, and beginning initialization. It'll show you the progress as initialization proceeds. See [Smapp Tutorial #4: Proof of Space & Smeshing Setup](https://youtu.be/xwsg7FzuBE0?si=UnTu4wF-db_O2jXE) for more information on this process.
