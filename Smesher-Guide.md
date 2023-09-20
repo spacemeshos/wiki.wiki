@@ -793,6 +793,10 @@ They're also available [in the explorer](https://explorer.spacemesh.io/accounts/
 ...
 ```
 
+You may also find this community-run [SpaceMesh Lamba Chunks](http://fcmx.net/sm-eligibilities/) visual reward tracker useful. You copy your eligibility info from your logfile (grep for "proposal eligibility for an epoch" in your log) and paste it into a Node to see a visual representation of all past eligibilities and rewards, and upcoming eligibility slots. It should look something like this:
+
+![image](https://github.com/spacemeshos/wiki/assets/3316532/3dd5d040-f65c-46ba-9b8a-d35756f10244)
+
 # Advanced Topics
 
 ## Very Large Identities
@@ -990,6 +994,8 @@ When combining the files, care must be taken to manually merge the metadata cont
 See [the postcli README](https://github.com/spacemeshos/post/tree/develop/cmd/postcli) for more information.
 
 ## Multiple Drives
+
+
 
 ## Corrupt PoST Data
 
