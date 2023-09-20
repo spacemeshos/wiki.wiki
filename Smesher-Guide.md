@@ -829,6 +829,14 @@ You may also find this community-run [SpaceMesh Lamba Chunks](http://fcmx.net/sm
 
 ![image](https://github.com/spacemeshos/wiki/assets/3316532/3dd5d040-f65c-46ba-9b8a-d35756f10244)
 
+## Missed Rewards
+
+If your node is offline or not fully synced when an eligible slot arrives, it may fail to produce a proposal and thus miss a reward for the slot. Note that this has no bearing whatsoever upon future eligibilities, and note also that the protocol does not allow a miner to subsequently "earn back" lost rewards. In this scenario, the coins that the miner would've received will instead be allocated proportionally (i.e., by weight) to the other eligible miners that successfully produced proposals in the same slot.
+
+There are also rare scenarios when no proposals are produced at all for a given layer, e.g., when the [Hare](#hare) fails due to a network issue such as many miners temporarily being offline. In these scenarios, which are usually short-lived, no proposals are produced at all, a layer will have no block and no transactions, and no rewards will be issued. In this case, the coins that would've been issued as part of the layer subsidy simply fail to get minted, i.e., they will never exist, will never enter circulation, and for all intents and purposes may be considered burnt.
+
+See also [Rewards](#rewards), above.
+
 # Advanced Topics
 
 ## Very Large Identities
