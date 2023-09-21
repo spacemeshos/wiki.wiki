@@ -839,6 +839,14 @@ See also [Rewards](#rewards), above.
 
 # Advanced Topics
 
+## Monitoring
+
+The simplest and most straightforward way to monitor any running node, including a mining node, is using the [gRPC API](#api). You can use the `spacemesh.v1.NodeService.Status` to see the current status (number of connected peers, sync status, layer status), and you can use the `spacemesh.v1.AdminService.EventsStream` to follow events (such as proof creation and broadcast, eligibilities, etc.) (see [API](#api) for example commands).
+
+It's also possible to do more sophisticated monitoring using [Prometheus and Grafana](https://prometheus.io/docs/visualization/grafana/). You can configure your own Prometheus data model, or use the out of the box model that `go-spacemesh` already supports. If you run the node with the `--metrics` flag (or set this in the [config](#config)), and optionally `--metrics-port`, then Prometheus can scrape metrics from the running node.
+
+You can find community-contributed examples of both of these in [this Utilities list](https://github.com/lrettig/awesome-spacemesh/blob/main/README.md#utilities).
+
 ## Increasing and Decreasing Storage
 
 Eventually Spacemesh will allow miners to both increase and decrease their committed storage, i.e., their identity size, as well as to combine existing identities. Unfortunately these features have not yet been implemented. You may track progress [here](https://github.com/spacemeshos/pm/issues/253) and [here](https://github.com/spacemeshos/pm/issues/267).
