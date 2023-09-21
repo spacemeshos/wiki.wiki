@@ -845,7 +845,7 @@ The simplest and most straightforward way to monitor any running node, including
 
 It's also possible to do more sophisticated monitoring using [Prometheus and Grafana](https://prometheus.io/docs/visualization/grafana/). You can configure your own Prometheus data model, or use the out of the box model that `go-spacemesh` already supports. If you run the node with the `--metrics` flag (or set this in the [config](#config)), and optionally `--metrics-port`, then Prometheus can scrape metrics from the running node.
 
-You can find community-contributed examples of both of these in [this Utilities list](https://github.com/lrettig/awesome-spacemesh/blob/main/README.md#utilities).
+You can find community-contributed examples of both of these in [this list](https://github.com/lrettig/awesome-spacemesh/blob/main/README.md#monitoring).
 
 ## Increasing and Decreasing Storage
 
