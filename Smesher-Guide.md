@@ -831,9 +831,26 @@ You may also find this community-run [SpaceMesh Lamba Chunks](http://fcmx.net/sm
 
 ## Missed Rewards
 
-If your node is offline or not fully synced when an eligible slot arrives, it may fail to produce a proposal and thus miss a reward for the slot. Note that this has no bearing whatsoever upon future eligibilities, and note also that the protocol does not allow a miner to subsequently "earn back" lost rewards. In this scenario, the coins that the miner would've received will instead be allocated proportionally (i.e., by weight) to the other eligible miners that successfully produced proposals in the same slot. By far the most common cause of missed rewards is node updates. We strongly encourage you to closely track your node eligibilities and not restart or upgrade within 2-3 layers before an upcoming eligibility (so that the node has a chance to fully initialize and sync in time).
+If your node is offline or not fully synced when an eligible slot arrives, it may fail to produce a proposal and thus miss a reward for the slot. If a proposal is produced or gossiped too late, or not received by enough other nodes in time, it may also not be included in the canonical block and thus the slot reward may be missed. Note that this has no bearing whatsoever upon future eligibilities, and note also that the protocol does not allow a miner to subsequently "earn back" lost rewards. In this scenario, the coins that the miner would've received will instead be allocated proportionally (i.e., by weight) to the other eligible miners that successfully produced proposals in the same slot. By far the most common cause of missed rewards is node updates. We strongly encourage you to closely track your node eligibilities and not restart or upgrade within 2-3 layers before an upcoming eligibility (so that the node has a chance to fully initialize and sync in time).
 
 There are also rare scenarios when no proposals are produced at all for a given layer, e.g., when the [Hare](#hare) fails due to a network issue such as many miners temporarily being offline. In these scenarios, which are usually short-lived, no proposals are produced at all, a layer will have no block and no transactions, and no rewards will be issued. In this case, the coins that would've been issued as part of the layer subsidy simply fail to get minted, i.e., they will never exist, will never enter circulation, and for all intents and purposes may be considered burnt.
+
+## Reward Lifecycle
+
+The end to end reward lifecycle works as follows:
+
+1. Mining node performs [PoST initialization](#post-initialization-2)
+1. Mining node generates its initial [proof of spacetime](#proof-generation)
+1. Mining node registers with the [PoET](#poet)
+1. Mining node receives proof from PoET server and uses it to generate another proof of spacetime (proving that it still has the data)
+1. Mining node bundles this proof into an ATX and submits it to the network to establish eligibility in the following epoch
+1. The new epoch begins. The mining node calculates its eligibilities for the new epoch (based on active set and random beacon).
+1. Mining node participates in gossip normally and follows the network, remaining in sync, periodically joining a Hare committee, etc.
+1. When an eligibility slot (layer) arrives, the miner generates a block proposal based on its view of the network (which valid transactions it's collected into its mempool, signs it, and broadcasts it to the rest of the network
+1. A few seconds later the [Hare protocol](#hare) runs for the layer. A random committee of nodes is picked to come to consensus on the canonical set of valid proposals for the layer (i.e., those received on time and with valid eligibility proofs) and they're collated into a new block. Assuming the mining node's proposal is valid and it was received on time, it should be included in the new block.
+1. A few minutes later the new block is confirmed by the [Tortoise](#tortoise) and its contents become a part of the canonical mesh. Rewards are paid to all miners that participated in the construction of the block by submitting valid, on time proposals.
+
+Note that this describes the happy flow. Many things can happen to interfere with this process or slow it down. Proposals may not be gossiped or received on time, in which case a block still be created from the valid proposals that were received on time. If not enough nodes are online to select a Hare committee, Hare may fail, which would temporarily result in empty layers (i.e., layers without blocks), until nodes come back online and a Hare quorum can be re-established.
 
 See also [Rewards](#rewards), above.
 
