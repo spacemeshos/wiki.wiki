@@ -2,7 +2,10 @@ This document explains how to integrate Spacemesh into existing infrastructure, 
 
 # Node Management​
 
-- How to run a private node​
+## How to run a private node​
+
+See [[Running a Node|Smesher Guide#running-a-node]] in the [[Smesher Guide]]. Obviously a node backing an application does not need to smesh (mine), so you can ignore the steps related to PoST initialization and mining.
+
 - If any public node available (rate limit settings)​
 
 # Node Interaction​
