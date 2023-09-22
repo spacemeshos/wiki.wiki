@@ -682,9 +682,9 @@ Note that in future it's likely that, rather than all PoET servers running in id
 
 ## Running a PoET Server
 
-As with the rest of Spacemesh infrastructure, the PoET sefver is [open source](https://github.com/spacemeshos/poet) and permissionless. Anyone may run their own PoET server for personal use or for community use.
+As with the rest of Spacemesh infrastructure, the PoET server is [open source](https://github.com/spacemeshos/poet) and permissionless. Anyone may run their own PoET server for personal or community use.
 
-There's some documentation available in the [PoET README](https://github.com/spacemeshos/poet#readme), but we haven't yet documented the recommended hardware and devops configuration for successfully operating a production PoET server. We expect to share this information shortly. For now the best resource is the [#poet channel](https://discord.com/channels/623195163510046732/1151165793590050867) on Discord.
+For more information see the [PoET Operator Manual](https://github.com/spacemeshos/poet/blob/develop/docs/poet_operator_manual.md) and feel free to ask questions on the [#poet channel](https://discord.com/channels/623195163510046732/1151165793590050867) on Discord.
 
 # Proof Generation
 
