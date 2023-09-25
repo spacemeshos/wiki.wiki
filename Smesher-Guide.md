@@ -933,7 +933,7 @@ The first time the node runs it will create a new miner identity (if it doesn't 
 You can read the public key portion of the key file, i.e., the hexidecimal miner identity, as follows:
 
 ```bash
-> cut -c 64-128 key.bin
+> cut -c 65-128 key.bin
 91b8db4fecd9cd5db953275fdefb0b8cdfb08954e9186d9dc6f86b2a81980d40
 ```
 
