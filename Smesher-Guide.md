@@ -983,8 +983,8 @@ You can use one system to generate multiple PoST identities - this is a common u
 
 Smapp automatically manages logs for a running node: it compresses and rotates logfiles when they grow large. The node log appears in the Smapp data directory:
 
-- `~/Application Support/Spacemesh` on macOS
-- `~/.archive/Spacemesh` on Linux
+- `~/Library/Application Support/Spacemesh` on macOS
+- `~/.config/Spacemesh` on Linux
 - `~\AppData\Roaming\Spacemesh` on Windows
 
 If you're running `go-spacemesh` directly, you're responsible for log management. As described above, we strongly recommend running the node as a [system service](#system-service) on your operating system. Different operating systems and different service managers have different ways of managing logs; you can read about [how Systemd manages journals on Linux](https://www.loggly.com/ultimate-guide/linux-logging-with-systemd/), for example.
