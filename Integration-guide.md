@@ -12,15 +12,24 @@ We don't currently operate public nodes, but we intend to in the future. This de
 
 # Node Interaction​
 
-- API reference to interact with the node​
+The Spacemesh node implements a gRPC API that can be used to perform basic queries. See [[API|Smesher Guide#api]] for more information. Note that this API has certain limitations at the moment, including:
+
+- inability to query individual miner rewards
+- some queries aren't implemented cleanly and can cause [memory and CPU issues](https://github.com/spacemeshos/go-spacemesh/issues/5006)
+- [finality isn't perfectly captured](https://github.com/spacemeshos/pm/issues/256)
+- some queries (e.g., account data) cannot be performed on a layer range
+- some data (e.g., rewards) are only available as a stream; there's no way to query them directly
+
+Improving the API and/or building [a new API from scratch](https://github.com/spacemeshos/pm/issues/269) is a high priority task and should happen soon.
+
+Here's how to perform some common integration tasks using the API.
+
   - Tracking the Chain Head​
   - Fetching a Block​
   - Fetching the balance of an address​
   - Fetching a Transaction​
   - Estimate Transaction Fee​
   - Broadcast a Transaction​
-- Backup public node
-`grpcurl -plaintext -d '' public.smesh.cloud:9092 spacemesh.v1.NodeService.Status`
 
 # Accounts​
 
