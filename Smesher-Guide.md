@@ -150,14 +150,7 @@ The simplest way to get this is to ask your own node, using the API as such:
 435fa442517e9c75087de1b06d2a9d12c345505f3cac93ac52b816171ce48308
 ```
 
-It's also possible to fetch the data from a public node such as the following:
-
-```bash
-> grpcurl -plaintext -d '' public.smesh.cloud:9092 spacemesh.v1.ActivationService.Highest | jq -r '.atx.id.id' | base64 -d | xxd -p -c 32
-435fa442517e9c75087de1b06d2a9d12c345505f3cac93ac52b816171ce48308
-```
-
-However, this public node is operated altruistically by a community member, not by the Spacemesh team. As such as we cannot vouch for its accuracy or reliability. While we plan to operate public nodes in the near future, we don't operate any at present. We therefore strongly encourage you to double-check this information, ideally by running your own node, or alternatively by checking with the community [on Discord](https://chat.spacemesh.io/).
+While we plan to operate public nodes in the near future, we don't operate any at present. We therefore strongly encourage you to double-check this information, ideally by running your own node, or alternatively by checking with the community [on Discord](https://chat.spacemesh.io/).
 
 ## Smapp
 
