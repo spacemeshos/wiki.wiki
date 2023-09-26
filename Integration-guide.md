@@ -24,6 +24,20 @@ Improving the API and/or building [a new API from scratch](https://github.com/sp
 
 Here's how to perform some common integration tasks using the API. Note that examples here will use the [`grpcurl` tool](https://github.com/fullstorydev/grpcurl), but the gRPC API can easily be integrated into an application using the [`github.com/spacemeshos/api/release/go`](https://github.com/spacemeshos/api/tree/master/release/go) published Golang module or compiled [from source](https://github.com/spacemeshos/api/tree/master/spacemesh/v1).
 
+## Data Model
+
+Time in Spacemesh is broken down into epochs which are two weeks long on mainnet. Epochs contain layers that are five minutes long; one epoch is exactly 4032 layers. Epochs and layers are both zero-indexed. The first two epochs, i.e., epochs 0 and 1, consisting of layers zero to 8063, were an initial genesis bootstrapping period that contained no blocks or transactions. Epochs and layers are uniquely identified by their index, and there can never be more than one with the same index.
+
+Layers contain zero or more blocks. Most layers contain exactly one block but it's possible for a layer to have zero blocks (when the network is under attack, or during times when many miners were offline or otherwise acting Byzantine) or more than one block (e.g., after a network partition-and-rejoin). In rare cases of multiple blocks, the network will establish consensus on a single block as canonical; transactions in other blocks will not be included or processed.
+
+Blocks contain zero or more transactions. Blocks are uniquely indexed by their block hash.
+
+Transactions are uniquely indexed by their transaction ID. The same transaction may be included in multiple blocks, but not in multiple blocks on the canonical chain.
+
+ATXs
+
+The Spacemesh network consists of both _ephemeral_ and _evergreen_ data. Miners produce proposals that are ephemeral; those proposals are constructed into blocks that are evergreen.
+
 ## Current Epoch and Layer
 
 Query the current epoch and layer using `MeshService.CurrentEpoch` and `MeshService.CurrentLayer`:
@@ -47,7 +61,7 @@ Note: unlike a proof of work chain like Bitcoin where blocks arrive after random
 
 ## Chain Head
 
-You can query a node's opinion of the current chain head (latest layer and layer hash) using `GlobalStateService.GlobalStateStream`:
+You can subscribe to a node's opinion of the current chain head (latest layer and layer hash) using `GlobalStateService.GlobalStateStream`:
 
 ```bash
 > grpcurl -d '{"global_state_data_flags":8}' -plaintext localhost:9092 spacemesh.v1.GlobalStateService.GlobalStateStream
