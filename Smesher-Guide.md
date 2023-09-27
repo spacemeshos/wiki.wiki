@@ -1046,6 +1046,13 @@ SELECT DISTINCT HEX(coinbase) FROM atxs WHERE HEX(id)="F353545DB955F5A359F406ACA
 SELECT layer, total_reward FROM rewards WHERE HEX(coinbase)="000000006EE7C594D665EABFD653CF6920C7E24A3B8562C7";
 8090 | 266137048118
 ```
+### Backing up State
+
+It can be helpful to create snapshots or backup versions of a node's state so that data may be restored more quickly in case of corruption or failure (rather than needing to resync from scratch, which is time consuming). This process is very straightforward: just create a copy of the files shown above, i.e., the `state.*` files inside the node's data directory.
+
+Due to SQLite's [atomic commit](https://www.sqlite.org/atomiccommit.html) feature it shouldn't be necessary to stop the node before taking a snapshot, but if you want to be extra careful you may do so.
+
+Also note that [certain filesystems](https://serverfault.com/questions/307296/which-filesystems-offer-snapshot-functionality-for-users-to-recover-data) make snapshotting easier or even automatic.
 
 ### Clearing State
 
@@ -1059,9 +1066,10 @@ From time to time, such as if the state database becomes corrupt or if you simpl
 
 There's no "private" data, i.e., data that's specific to one miner or one node, in the state database. This means that you can copy one trusted node's database to another node as a quick-and-dirty "quick sync" option, rather than letting the nodes sync the old fashioned way. To do this:
 
+1. Make sure both nodes are running the same version of go-spacemesh.
 1. Stop **both nodes.** Ensure that they've exited cleanly and completely.
 1. Remove the state files entirely from node B, i.e., the destination node, by following the instructions above.
-1. Copy the same files, i.e., the `state.*` files inside the data directory of node A (i.e., the source node) to the data directory of node B.
+1. Copy the same files, i.e., the `state.*` files inside the data directory of node A (i.e., the source node) to the data directory of node B. It's safe to do this from one system to another even if the two systems are on different architectures or different operating systems.
 1. Restart both nodes.
 
 Note: by directly copying the state database you bypass the protections in the protocol and the node that would prevent your node from accepting bad state or bad transactions. For this reason it's essential that you **only copy the state from a trusted node,** i.e., a node that you run yourself, and that you **never blindly accept state data from a third party.** Otherwise, you may end up with corrupt or incorrect state.
