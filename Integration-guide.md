@@ -10,6 +10,42 @@ See [[Running a Node|Smesher Guide#running-a-node]] in the [[Smesher Guide]]. Ob
 
 We don't currently operate public nodes, but we intend to in the future. This depends upon improving the existing node API. You may follow [this issue](https://github.com/spacemeshos/pm/issues/250) for updates. For now, if you plan to build an application on Spacemesh, you'll need to rely on running your own nodes.
 
+# Data Model
+
+It helps to have an understanding of the Spacemesh data model before building an application or interacting with Spacemesh data. Please note that the Spacemesh data model differs significantly from other chains you may be used to, such as those based on proof of work or proof of stake.
+
+## Fundamental Concepts
+
+### Mesh vs. Chain
+
+In Spacemesh we often talk about the "mesh"; indeed, it's where the "mesh" in the name "Spacemesh" comes from. For all intents and purposes, as far as applications and integration are concerned, you can consider this a legacy idea (in its original design Spacemesh consisted of a DAG topology with many blocks per layer, but the design has evolved) as there is only one canonical block per layer and all transactions in a layer have a strict ordering. We therefore use the terms "mesh" and "chain" interchangeably. The "mesh" still refers to the many proposals produced each layer, but these are ephemeral (read on) and are usually not relevant from the application layer.
+
+Besides, let's face it, "Spacemesh" sounds much cooler than "Spacechain" 😀
+
+### Two Types of Data
+
+The Spacemesh network consists of both _ephemeral_ and _evergreen_ data. Miners produce proposals that are ephemeral; those proposals are constructed into blocks that are evergreen.
+
+## Time
+
+Time in Spacemesh is broken down into epochs which are two weeks long on mainnet. Epochs contain layers that are five minutes long; one epoch is exactly 4032 layers. Epochs and layers are both zero-indexed. The first two epochs, i.e., epochs 0 and 1, consisting of layers [0-8063], were an initial genesis bootstrapping period that contained no blocks or transactions. Epochs and layers are uniquely identified by their index, and there can never be more than one with the same index; it doesn't make sense to talk about two "different" layers with the same index, just as it doesn't make sense to talk about two "different" days with the same date. There is only one epoch 4 and only one layer 9623, they're singletons.
+
+## Blocks and Transactions
+
+Blocks work differently. A layer contains zero or more blocks. Most layers contain exactly one block but it's possible for a layer to have zero blocks (when the network is under attack, or during times when many miners were offline or otherwise acting Byzantine) or more than one block (e.g., after a network partition-and-rejoin). In rare cases of multiple blocks, the network will establish consensus on a single block as canonical; transactions in other blocks will not be included in the canonical mesh nor processed.
+
+Blocks contain zero or more transactions. Blocks are uniquely indexed by their block hash.
+
+Transactions are uniquely indexed by their transaction ID. The same transaction may be included in multiple blocks, but not in multiple blocks on the canonical chain.
+
+## The Mesh
+
+## Activations
+
+## Proposals and Rewards
+
+
+
 # Node Interaction​
 
 The Spacemesh node implements a gRPC API that can be used to perform basic queries. See [[API|Smesher Guide#api]] for more information. Note that this API has certain limitations at the moment, including:
@@ -23,20 +59,6 @@ The Spacemesh node implements a gRPC API that can be used to perform basic queri
 Improving the API and/or building [a new API from scratch](https://github.com/spacemeshos/pm/issues/269) is a high priority task and should happen soon.
 
 Here's how to perform some common integration tasks using the API. Note that examples here will use the [`grpcurl` tool](https://github.com/fullstorydev/grpcurl), but the gRPC API can easily be integrated into an application using the [`github.com/spacemeshos/api/release/go`](https://github.com/spacemeshos/api/tree/master/release/go) published Golang module or compiled [from source](https://github.com/spacemeshos/api/tree/master/spacemesh/v1).
-
-## Data Model
-
-Time in Spacemesh is broken down into epochs which are two weeks long on mainnet. Epochs contain layers that are five minutes long; one epoch is exactly 4032 layers. Epochs and layers are both zero-indexed. The first two epochs, i.e., epochs 0 and 1, consisting of layers zero to 8063, were an initial genesis bootstrapping period that contained no blocks or transactions. Epochs and layers are uniquely identified by their index, and there can never be more than one with the same index.
-
-Layers contain zero or more blocks. Most layers contain exactly one block but it's possible for a layer to have zero blocks (when the network is under attack, or during times when many miners were offline or otherwise acting Byzantine) or more than one block (e.g., after a network partition-and-rejoin). In rare cases of multiple blocks, the network will establish consensus on a single block as canonical; transactions in other blocks will not be included or processed.
-
-Blocks contain zero or more transactions. Blocks are uniquely indexed by their block hash.
-
-Transactions are uniquely indexed by their transaction ID. The same transaction may be included in multiple blocks, but not in multiple blocks on the canonical chain.
-
-ATXs
-
-The Spacemesh network consists of both _ephemeral_ and _evergreen_ data. Miners produce proposals that are ephemeral; those proposals are constructed into blocks that are evergreen.
 
 ## Current Epoch and Layer
 
