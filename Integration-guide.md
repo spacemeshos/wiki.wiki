@@ -24,7 +24,13 @@ Besides, let's face it, "Spacemesh" sounds much cooler than "Spacechain" 😀
 
 ### Two Types of Data
 
-The Spacemesh network consists of both _ephemeral_ and _evergreen_ data. Miners produce proposals that are ephemeral; those proposals are constructed into blocks that are evergreen.
+The Spacemesh network consists of both _ephemeral_ and _evergreen_ data. Ephemeral data is gossiped and may be stored for some time, but eventually pruned as it's not required to sync from genesis, reconstruct history, or verify the current state. Only archival nodes store ephemeral data forever. Miner proposals (stored temporarily) and Hare messages (never stored) are ephemeral.
+
+By contrast, evergreen data must be kept forever. It's essential to reconstructing history and to verifying the current state of the mesh. Therefore, all nodes store it forever. Blocks and transactions are evergreen.
+
+### Global State
+
+The global state is the current state of every Spacemesh account: i.e., its balance, code, counter value, and storage. The entire global state as of a current block or layer can be summarized in a single global state hash value (which two nodes can compare to see if they agree on the canonical state at any given point in time). Global state is never gossiped or shared among nodes (except as part of fast sync, which we haven't built yet). It's calculated based on a node's view of history, i.e., every canonical block and transaction since genesis. Global state is therefore _implicit_ rather than _explicit._
 
 ## Time
 
