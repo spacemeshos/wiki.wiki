@@ -1015,13 +1015,24 @@ One more note about logs: by default, the log level is set to `INFO` for all nod
 
 For the full list of services, see [`config/logging.go`](https://github.com/spacemeshos/go-spacemesh/blob/develop/config/logging.go).
 
-## Reading the State Database
+## State Database
 
-The node stores all of the network state in a [SQLite](https://www.sqlite.org/index.html) database called `state.sql` in the node's data directory. It's possible to explore the contents of this database to understand a node's view of the network, especially when the desired data isn't available via the API. First, two important notes about working with the state database:
+The node stores all of the network state in a [SQLite](https://www.sqlite.org/index.html) database called `state.sql` (along with a couple of auxiliary files) in the node's data directory:
+
+```bash
+> ls -1 data/7c8cef2b/state.*
+data/7c8cef2b/state.sql
+data/7c8cef2b/state.sql-shm
+data/7c8cef2b/state.sql-wal
+```
+
+It's possible to explore the contents of this database to understand a node's view of the network, especially when the desired data isn't available via the API. First, two important notes about working with the state database:
 
 **Note 1: Unlike the API, we make no guarantees that the state database schema will remain the same.** It will likely evolve over time. Thus, while it's perfectly okay to explore the state database for troubleshooting, we strongly recommend against building or deploying any production applications that rely on it.
 
 **Note 2: Never, under any circumstances, modify the state of a running node.** Making even a small change runs the risk of totally corrupting the state database, which in the worst case would require that a node be resynced from scratch, a process that can take a long time (and during which time a miner node isn't eligible for rewards). As such, before even opening the state database, **make a copy of the file** and work with the copy only to make sure you don't accidentally modify the live database.
+
+### Reading the State Database
 
 There are multiple ways to read data from a SQLite database. We recommend either using the official [`sqlite3`](https://sqlite.org/cli.html) program, or else the cross-platform, open source UI alternative [DB Browser](https://sqlitebrowser.org/). If you open the state database in the DB Browser you should see something like the following:
 
@@ -1035,6 +1046,25 @@ SELECT DISTINCT HEX(coinbase) FROM atxs WHERE HEX(id)="F353545DB955F5A359F406ACA
 SELECT layer, total_reward FROM rewards WHERE HEX(coinbase)="000000006EE7C594D665EABFD653CF6920C7E24A3B8562C7";
 8090 | 266137048118
 ```
+
+### Clearing State
+
+From time to time, such as if the state database becomes corrupt or if you simply want to resync your node from genesis, it becomes necessary to clear the state entirely. In order to do this, you should:
+
+1. Stop the node. Ensure that it's exited cleanly and completely.
+1. Remove the files shown above, i.e., the `state.*` files inside the node's data directory. Note: don't remove the other contents of the data directory as it also contains, e.g., P2P data.
+1. Restart the node. You should see it begin to sync from genesis.
+
+### Copying State
+
+There's no "private" data, i.e., data that's specific to one miner or one node, in the state database. This means that you can copy one trusted node's database to another node as a quick-and-dirty "quick sync" option, rather than letting the nodes sync the old fashioned way. To do this:
+
+1. Stop **both nodes.** Ensure that they've exited cleanly and completely.
+1. Remove the state files entirely from node B, i.e., the destination node, by following the instructions above.
+1. Copy the same files, i.e., the `state.*` files inside the data directory of node A (i.e., the source node) to the data directory of node B.
+1. Restart both nodes.
+
+Note: by directly copying the state database you bypass the protections in the protocol and the node that would prevent your node from accepting bad state or bad transactions. For this reason it's essential that you **only copy the state from a trusted node,** i.e., a node that you run yourself, and that you **never blindly accept state data from a third party.** Otherwise, you may end up with corrupt or incorrect state.
 
 ## Cloud GPU
 
