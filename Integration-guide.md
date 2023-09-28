@@ -158,6 +158,52 @@ You can subscribe to a node's opinion of the current chain head (latest layer an
 ```
 
 ## Fetching a Block​
+
+You can fetch the canonical block for a given layer using `MeshService.LayersQuery`. Make sure you set both `start_layer` and `end_layer`:
+
+```bash
+> grpcurl -plaintext -d '{"start_layer": {"number": 20000}, "end_layer": {"number": 20000}}' localhost:9092 spacemesh.v1.MeshService.LayersQuery
+{
+  "layer": [
+    {
+      "number": {
+        "number": 20000
+      },
+      "status": "LAYER_STATUS_CONFIRMED",
+      "hash": "/blTv1nUnTElrxXTWnKoS19A0q68eQkuCUYJNgH1fOg=",
+      "blocks": [
+        {
+          "id": "fz1pl2vs8fEmc+bJi69Yz5PXRTE=",
+          "transactions": [
+            {
+              "id": "Q9d+0mIKhinlNtMJmGfyg0nu+wW3mvtCp/me75sQHd4=",
+              "principal": {
+                "address": "sm1qqqqqqx2hqflnacy0qqjsqjur0ym9km7qcq97zq7p8tz2"
+              },
+              "template": {
+                "address": "sm1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqg56ypy7"
+              },
+              "method": 16,
+              "nonce": {
+                "counter": "2"
+              },
+              "limits": {
+
+              },
+              "maxGas": "36218",
+              "gasPrice": "1",
+              "maxSpend": "94129000000",
+              "raw": "AAAAAADKuBP59wR4ASgCXBvJstt+BgBfCEAIBAAAAAAxB6VuSSyBkg+9vNvnCAVwImfjtAdAjobqFeganiMlYm9EkOKJ6yj1tKgoAEr0xc2lfBxpsmpEkAJoxpx09yXLe+i+vQxgYNk8ubuvPT9Arb2FSme9QaGSvwo="
+            }
+          ]
+        }
+      ],
+      "rootStateHash": "gxFRpCOHtheomfBy380OItd0tCRYRBAa2p+Im8m3W14="
+    }
+  ]
+}
+```
+
 ## Fetching the balance of an address​
 ## Fetching a Transaction​
 ## Estimate Transaction Fee​
