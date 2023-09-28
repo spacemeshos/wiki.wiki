@@ -230,6 +230,45 @@ Use `GlobalStateService.Account`. Balance is denominated in smidge, where 1 SMH 
 ```
 
 ## Fetching a Transaction​
+
+Use `TransactionService.TransactionsState`. Note that the transaction `id` must be specified in base64 format when using grpcurl.
+
+```bash
+> grpcurl -d '{"include_transactions":"true", "transaction_id": [{"id": "bBA1/TtkLQr8Io9NO9MYkRaqM+kcnoua2ueK/zBhWT4="}]}' -plaintext localhost:9392 spacemesh.v1.TransactionService.TransactionsState
+{
+  "transactionsState": [
+    {
+      "id": {
+        "id": "bBA1/TtkLQr8Io9NO9MYkRaqM+kcnoua2ueK/zBhWT4="
+      },
+      "state": "TRANSACTION_STATE_PROCESSED"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "bBA1/TtkLQr8Io9NO9MYkRaqM+kcnoua2ueK/zBhWT4=",
+      "principal": {
+        "address": "sm1qqqqqqzmg7g37c3z5atdvcmdjk0r35fyczehw2sgkx4l3"
+      },
+      "template": {
+        "address": "sm1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqg56ypy7"
+      },
+      "method": 16,
+      "nonce": {
+        "counter": "6"
+      },
+      "limits": {
+
+      },
+      "maxGas": "36218",
+      "gasPrice": "1",
+      "maxSpend": "280000000000",
+      "raw": "AAAAAABbR5EfYiKnVtZjbZWeONEkwLN3KkAYBAAAAAATyHfVrYtUAt5pt473IEXZcL9yqAcA8EwxQe1HxH6eczngWEQ8d9f9phbqr26Xr4GfAm+TYfsGLp5VP/uIrhs/RRsLcmHbK89U7f/0Vp2GHHclqu4/Tmz4IwM="
+    }
+  ]
+}
+```
+
 ## Estimate Transaction Fee​
 ## Broadcast a Transaction​
 
