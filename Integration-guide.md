@@ -44,7 +44,7 @@ Spacemesh implements a form of native account abstraction (a.k.a., account unifi
 
 An account has an address (24 bytes long, typically expressed as a [bech32](https://en.bitcoin.it/wiki/Bech32) string starting with `sm1` for mainnet and `stest1` for testnet), a template address, a nonce, a balance, and state. The template contains the smart contract's code; as of now there are no user-deployed smart contracts and no code stored inside account objects, there's only a short set of hardcoded "precompiled" templates (multisig, vesting vault and wallet, and simple wallet).
 
-A "stub" account has only a balance, no template, nonce, or state. This is simply an account that's received one or more inbound transactions but hasn't been spawned yet. The "spawn" operation occurs when the owner of the account reveals the template address and immutable state used to generate the address. A simple or multisig wallet must be spawned (i.e., the Spawn method must be called) before funds can be spent (i.e., before the Spend method is called).
+A "stub" account has only a balance, no template, nonce, or state. This is simply an account that's received one or more inbound transactions but hasn't been spawned yet. The "spawn" operation occurs when the owner of the account reveals the template address and immutable state used to generate the address (i.e., the account preimage). A simple or multisig wallet must be spawned (i.e., the Spawn method must be called) before funds can be spent (i.e., before the Spend method is called).
 
 ## Epochs and Layers
 
@@ -62,11 +62,27 @@ A transaction that was successfully `applied` can still fail if, e.g., the princ
 
 ## The Mesh
 
+As explained above, the "mesh" (a.k.a. "chain") consists of the canonical set of explicit, evergreen data (i.e., blocks and the transactions they contain) of all history back to genesis. The mesh typically only grows in append-only fashion, but in rare circumstances it can shrink due to a reorg. That is to say, some number of formerly-canonical blocks from the end of the chain may be removed and replaced with other blocks in case of a reorg.
+
 ## Activations
+
+Miners in Spacemesh establish their eligibility to mine by generating and submitting proofs to the network. These proofs are contained in objects called ATXs ("activation transactions", though they are not actually transactions). See [[the Smesher Guide||Smesher-Guide#post-initialization]] for more information.
+
+Each ATX is linked to one miner, identified by that miner's smesherID (a 32 byte public key), and each ATX targets one epoch. If a miner generates multiple ATXs targeting the same epoch, that miner is guilty of [equivocation](#malfeasance) and its identity will be disqualified.
+
+ATXs have an associated [[weight|Smesher-Guide#atxs-and-weight]] which depends on the contents of the miner's proof of spacetime.
 
 ## Proposals and Rewards
 
+Miners that successfully establish eligibility to mine in a given epoch will be given one or more eligibility slots (i.e., layers); every miner gets at least one such slot per epoch. If the miner is online and in sync when their slot arrives they'll generate and submit a proposal to the network. The proposal contains that miner's view of the mempool at the time. The [[Hare|Smesher-Guide#hare]] consensus mechanism subsequently allows the network to agree on the canonical set of proposals for a given layer, which get assembled deterministically into a block for the layer.
 
+The block contains rewards for all miners that successfully submitted a valid, on time proposal for the layer; rewards are specified in _relative_ terms as a set of ATXs (i.e., the ATX for the eligible miner) and relative weights. These get _implicitly_ added to account balances when a layer is processed, and implicitly-calculated rewards are added to the database once a layer is processed.
+
+Proposals are ephemeral; blocks and rewards are evergreen.
+
+## Malfeasance
+
+A miner's identity may be disqualified from further participation in consensus and further rewards for equivocating in several protocols and publishing conflicting messages including activations, proposals, and Hare messages. This should not be relevant for most applications.
 
 # Node Interaction​
 
