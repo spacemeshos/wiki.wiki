@@ -66,7 +66,7 @@ As explained above, the "mesh" (a.k.a. "chain") consists of the canonical set of
 
 ## Activations
 
-Miners in Spacemesh establish their eligibility to mine by generating and submitting proofs to the network. These proofs are contained in objects called ATXs ("activation transactions", though they are not actually transactions). See [[the Smesher Guide||Smesher-Guide#post-initialization]] for more information.
+Miners in Spacemesh establish their eligibility to mine by generating and submitting proofs to the network. These proofs are contained in objects called ATXs ("activation transactions", though they are not actually transactions). See the [[Smesher Guide|Smesher-Guide#post-initialization]] for more information.
 
 Each ATX is linked to one miner, identified by that miner's smesherID (a 32 byte public key), and each ATX targets one epoch. If a miner generates multiple ATXs targeting the same epoch, that miner is guilty of [equivocation](#malfeasance) and its identity will be disqualified.
 
