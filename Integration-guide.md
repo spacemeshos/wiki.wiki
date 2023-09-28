@@ -204,7 +204,31 @@ You can fetch the canonical block for a given layer using `MeshService.LayersQue
 }
 ```
 
-## Fetching the balance of an address​
+## Fetching Account Balance
+
+Use `GlobalStateService.Account`. Balance is denominated in smidge, where 1 SMH = 1 billion smidge (1e9 smidge). `stateCurrent` shows the current account balance; `stateProjected` includes transactions that have been mined into blocks but not yet applied to state (because the layer hasn't been finalized).
+
+```bash
+> grpcurl -plaintext -d '{ "account_id": { "address": "sm1qqqqqqzlfwsz6j6tgjnhxt489nt0j23h7xy0nacxj0mhg" }}' localhost:9092 spacemesh.v1.GlobalStateService.Account
+{
+  "accountWrapper": {
+    "accountId": {
+      "address": "sm1qqqqqqzlfwsz6j6tgjnhxt489nt0j23h7xy0nacxj0mhg"
+    },
+    "stateCurrent": {
+      "balance": {
+        "value": "13753490256"
+      }
+    },
+    "stateProjected": {
+      "balance": {
+        "value": "13753490256"
+      }
+    }
+  }
+}
+```
+
 ## Fetching a Transaction​
 ## Estimate Transaction Fee​
 ## Broadcast a Transaction​
