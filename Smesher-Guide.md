@@ -116,11 +116,11 @@ See the official set of [system requirements & recommended hardware](https://spa
 
 The biggest resource consumed by a Spacemesh node is bandwidth. A full node currently consumes between 150-1500mb/hour of bandwidth. The node is quiescent most of the time, consuming only 100-300kbit/s, but spikes as high as 35Mbit/s every few minutes when a new layer appears and network traffic increases (Hare messages, proposals, etc.). Bandwidth is variable and depends heavily on the network condition and the number and quality of one's peers.
 
-Disk size is also a consideration. As of epoch 4, the state size on disk for a full node currently grows at about 2gb per day or ~28gb per epoch. We expect this number to be drastically reduced in the near future; for more information, see [go-spacemesh#4984](https://github.com/spacemeshos/go-spacemesh/issues/4984). We strongly recommend storing the node state (i.e., the `data-folder`) on a fast drive such as a SSD, as opposed to a HDD, to ensure that disk throughput doesn't limit the node's ability to keep up with the network.
-
 It's important that a node be run on an **unmetered Internet connection** or bandwidth charges will add up quickly.
 
 We have plans to drastically reduce bandwidth consumption via a more efficient Hare protocol and other improvements, but these upgrades aren't finished and aren't scheduled yet.
+
+As of epoch 5, a full node requires around 1.6gb to store the state database (note that versions of `go-spacemesh` prior to v1.2.0 consumed significantly more hard disk space). We strongly recommend storing the node state (i.e., the `data-folder`) on a fast drive such as a SSD, as opposed to a HDD, to ensure that disk throughput doesn't limit the node's ability to keep up with the network.
 
 ## PoST Initialization
 
