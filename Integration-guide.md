@@ -269,18 +269,46 @@ Use `TransactionService.TransactionsState`. Note that the transaction `id` must 
 }
 ```
 
-## Estimate Transaction Fee​
-## Broadcast a Transaction​
-
 # Accounts​
 
-- Address Format​
-- Account creation algorithm (e.g. secp256k1)​
+Spacemesh accounts are controlled by [Ed25519](https://ed25519.cr.yp.to/) keypairs. Every pubkey maps to precisely one valid account address. However, this mapping is more complex than in other blockchains due to account abstraction (aka account unification). Every Spacemesh account is an instance of a smart contract that links to one of the four hardcoded templates (aka precompiles):
+
+- Multisig: a Wallet controlled by multiple keys
+- Vault: a special account, hardcoded at genesis, with a balance that vests over time
+- Vesting: a special Multisig that is bound to a particular Vault
+- Wallet: a standard wallet controlled by a single keypair
+
+Most applications only need to concern themselves with `Wallet` and `Multisig` accounts; the other two can be safely ignored.
+
+Account addresses are 24 bytes long, typically expressed as a [bech32](https://en.bitcoin.it/wiki/Bech32) string starting with `sm1` for mainnet and `stest1` for testnet. An account address is computed as the [Blake3](https://github.com/BLAKE3-team/BLAKE3) hash of the concatenation of the [SCALE-encoded](https://github.com/paritytech/parity-scale-codec) account template address and the SCALE-encoded args required to spawn the account (otherwise known as the immutable state). In other words, in case of a simple, single-sig Wallet:
+
+```go
+args := template.SpawnArguments{key}
+account_address := Blake3(scale_encode(template.Address) || scale_encode(args))
+```
+
+and in the case of a Multisig:
+
+```go
+args := template.SpawnArguments{n, keys}
+account_address := Blake3(scale_encode(template.Address) || scale_encode(args))
+```
+
+where `key` is a single Ed25519 pubkey, `keys` is an array of such keys, and `n` is the minimum number of required signatures for the multisig.
+
 - Derivation Paths​
 
 # Transactions
 
 - A guide to transaction construction, signing, decoding, and serialization​
+
+## Estimate Transaction Fee​
+
+For the time being transaction fees are fixed.
+
+## Broadcast a Transaction​
+
+
 
 # Multisig guide
 
