@@ -304,7 +304,7 @@ where `key` is a single Ed25519 pubkey, `keys` is an array of such keys, and `n`
 
 Accounts can receive funds at any time, but before spending funds an account must be spawned. An account that has received funds but hasn't yet been spawned is called a "stub" account: it has a balance but no other state and no linked template code. There is no way to tell the type of account of a stub, nor whether it's even a valid address, until it's spawned. The act of spawning an account provides the missing pieces of the puzzle: the template address and the spawn arguments (immutable state). In other words, it involves revealing the Blake3 preimage of the account address (as described above).
 
-Spawning an account requires a Spawn transaction, which has an associated fee. A stub account with a sufficient balance can spawn itself via a SelfSpawn operation; otherwise, another account can pay for the Spawn operation. A SelfSpawn operation looks like:
+Spawning an account requires a Spawn transaction, which has an associated fee. A stub account with a sufficient balance can spawn itself via a SelfSpawn operation; otherwise, another account can pay for the Spawn operation. A SelfSpawn operation (which is a wrapper over the Spawn operation) looks like:
 
 ```go
 args := WalletTemplate.SpawnArguments{key}
@@ -312,11 +312,21 @@ nonce := 0
 WalletTemplate.Spawn(key, WalletTemplate.Address, args, nonce)
 ```
 
+A Spawn operation requires the signing key, the template to be spawned, and the nonce for the signer:
 
+```go
+args := WalletTemplate.SpawnArguments{key}
+principalAddress := computePrincipal(principal.TemplateAddress, key)
+nonce := getAccountNonce(principalAddress)
+WalletTemplate.Spawn(key, WalletTemplate.Address, args, nonce)
+```
 
 ## Sample Code
 
-While we don't yet have a production-ready SDK or library to perform address generation, the process is straightforward enough and you may find sample code in the `go-spacemesh` tests: [single sig example](https://github.com/spacemeshos/go-spacemesh/blob/81f79f5d0bcd3ceaedae2f955a54f2a780fa9219/genvm/vm_test.go#L90-L102), [multisig example](https://github.com/spacemeshos/go-spacemesh/blob/81f79f5d0bcd3ceaedae2f955a54f2a780fa9219/genvm/vm_test.go#L140-L175).
+While we don't yet have a production-ready SDK or library to perform address generation, the process is straightforward enough and you may find sample code in the `go-spacemesh` tests:
+
+- [single sig example](https://github.com/spacemeshos/go-spacemesh/blob/81f79f5d0bcd3ceaedae2f955a54f2a780fa9219/genvm/vm_test.go#L90-L102)
+- [multisig example](https://github.com/spacemeshos/go-spacemesh/blob/81f79f5d0bcd3ceaedae2f955a54f2a780fa9219/genvm/vm_test.go#L140-L175).
 
 - Derivation Paths​
 
