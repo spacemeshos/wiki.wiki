@@ -1,4 +1,4 @@
-This document explains how to integrate Spacemesh into existing infrastructure, including a block explorer, an exchange, and other types of applications.
+This document explains how to integrate Spacemesh into existing infrastructure, including a block explorer, an exchange, and other types of applications. Note that we are still working on libraries including a [SDK](https://github.com/spacemeshos/spacemesh-sdk) in multiple programming languages including Go, Rust, and JavaScript to make it easier to integrate Spacemesh including talking to a node, address and transaction generation. In the meantime and until these libraries are available, below you'll find all the information you need to write such code yourself and build applications on Spacemesh.
 
 # Node Management​
 
@@ -334,7 +334,7 @@ Spacemesh supports standard BIP32 and BIP44-style HD derivation paths for addres
 
 Public keys derived in this fashion must be converted into addresses using the [process described above](#address-generation).
 
-You may find sample derivation code in the [`smcli` application](https://github.com/spacemeshos/smcli/) (Go) and in the [`spacemesh-sdk`](https://github.com/spacemeshos/spacemesh-sdk/tree/main) (Rust).
+You may find sample derivation code in the [`smcli` application](https://github.com/spacemeshos/smcli/) (Go) and in the [`spacemesh-sdk`](https://github.com/spacemeshos/spacemesh-sdk/) (Rust).
 
 # Transactions
 
