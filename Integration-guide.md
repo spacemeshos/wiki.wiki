@@ -326,9 +326,15 @@ WalletTemplate.Spawn(key, WalletTemplate.Address, args, nonce)
 While we don't yet have a production-ready SDK or library to perform address generation, the process is straightforward enough and you may find sample code in the `go-spacemesh` tests:
 
 - [single sig example](https://github.com/spacemeshos/go-spacemesh/blob/81f79f5d0bcd3ceaedae2f955a54f2a780fa9219/genvm/vm_test.go#L90-L102)
-- [multisig example](https://github.com/spacemeshos/go-spacemesh/blob/81f79f5d0bcd3ceaedae2f955a54f2a780fa9219/genvm/vm_test.go#L140-L175).
+- [multisig example](https://github.com/spacemeshos/go-spacemesh/blob/81f79f5d0bcd3ceaedae2f955a54f2a780fa9219/genvm/vm_test.go#L140-L175)
 
-- Derivation Paths​
+## HD Derivation
+
+Spacemesh supports standard BIP32 and BIP44-style HD derivation paths for addresses, as well as BIP39-style mnemonic seed phrases. It uses the coin type 540, followed by key and chain codes of zero, followed by account index. All path elements must be hardened. The default HD path is therefore `m/44'/540'/0'/0'/0'`. The second key derived from the same seed has the path `m/44'/540'/0'/0'/1'`.
+
+Public keys derived in this fashion must be converted into addresses using the [process described above](#address-generation).
+
+You may find sample derivation code in the [`smcli` application](https://github.com/spacemeshos/smcli/) (Go) and in the [`spacemesh-sdk`](https://github.com/spacemeshos/spacemesh-sdk/tree/main) (Rust).
 
 # Transactions
 
