@@ -42,7 +42,7 @@ The Spacemesh data model is also different from the data model of other blockcha
 
 Spacemesh implements a form of native account abstraction (a.k.a., account unification): all accounts are smart contract-based accounts. There are no keypair-based "externally owned accounts" (EOAs) as in Ethereum.
 
-An account has an address (24 bytes long, typically expressed as a [bech32](https://en.bitcoin.it/wiki/Bech32) string starting with `sm1` for mainnet and `stest1` for testnet), a template address, a nonce, a balance, and state. The template contains the smart contract's code; as of now there are no user-deployed smart contracts and no code stored inside account objects, there's only a short set of hardcoded "precompiled" templates (multisig, vesting vault and wallet, and simple wallet).
+An account has an address (24 bytes long, typically expressed as a [bech32](https://en.bitcoin.it/wiki/Bech32) string starting with `sm1` for mainnet and `stest1` for testnet), a template address, a nonce, a balance, and state. The template contains the smart contract's code; as of now there are no user-deployed smart contracts and no code stored inside account objects, there's only a short set of hardcoded "precompiled" templates (see below).
 
 A "stub" account has only a balance, no template, nonce, or state. This is simply an account that's received one or more inbound transactions but hasn't been spawned yet. The "spawn" operation occurs when the owner of the account reveals the template address and immutable state used to generate the address (i.e., the account preimage). A simple or multisig wallet must be spawned (i.e., the Spawn method must be called) before funds can be spent (i.e., before the Spend method is called).
 
@@ -280,21 +280,41 @@ Spacemesh accounts are controlled by [Ed25519](https://ed25519.cr.yp.to/) keypai
 
 Most applications only need to concern themselves with `Wallet` and `Multisig` accounts; the other two can be safely ignored.
 
+## Address Generation
+
 Account addresses are 24 bytes long, typically expressed as a [bech32](https://en.bitcoin.it/wiki/Bech32) string starting with `sm1` for mainnet and `stest1` for testnet. An account address is computed as the [Blake3](https://github.com/BLAKE3-team/BLAKE3) hash of the concatenation of the [SCALE-encoded](https://github.com/paritytech/parity-scale-codec) account template address and the SCALE-encoded args required to spawn the account (otherwise known as the immutable state). In other words, in case of a simple, single-sig Wallet:
 
 ```go
-args := template.SpawnArguments{key}
-account_address := Blake3(scale_encode(template.Address) || scale_encode(args))
+args := WalletTemplate.SpawnArguments{key}
+account_address := Blake3(scale_encode(WalletTemplate.Address) || scale_encode(args))
 ```
 
 and in the case of a Multisig:
 
 ```go
-args := template.SpawnArguments{n, keys}
-account_address := Blake3(scale_encode(template.Address) || scale_encode(args))
+args := MultisigTemplate.SpawnArguments{n, keys}
+account_address := Blake3(scale_encode(MultisigTemplate.Address) || scale_encode(args))
 ```
 
 where `key` is a single Ed25519 pubkey, `keys` is an array of such keys, and `n` is the minimum number of required signatures for the multisig.
+
+## Spawning
+
+Accounts can receive funds at any time, but before spending funds an account must be spawned. An account that has received funds but hasn't yet been spawned is called a "stub" account: it has a balance but no other state and no linked template code. There is no way to tell the type of account of a stub, nor whether it's even a valid address, until it's spawned. The act of spawning an account provides the missing pieces of the puzzle: the template address and the spawn arguments (immutable state). In other words, it involves revealing the Blake3 preimage of the account address (as described above).
+
+Spawning an account requires a Spawn transaction, which has an associated fee. A stub account with a sufficient balance can spawn itself via a SelfSpawn operation; otherwise, another account can pay for the Spawn operation. A SelfSpawn operation looks like:
+
+```go
+args := WalletTemplate.SpawnArguments{key}
+nonce := 0
+WalletTemplate.Spawn(key, WalletTemplate.Address, args, nonce)
+```
+
+
+
+## Sample Code
+
+While we don't yet have a production-ready SDK or library to perform address generation, the process is straightforward enough and you may find sample code in the `go-spacemesh` tests: [single sig example](https://github.com/spacemeshos/go-spacemesh/blob/81f79f5d0bcd3ceaedae2f955a54f2a780fa9219/genvm/vm_test.go#L90-L102), [multisig example](https://github.com/spacemeshos/go-spacemesh/blob/81f79f5d0bcd3ceaedae2f955a54f2a780fa9219/genvm/vm_test.go#L140-L175).
 
 - Derivation Paths​
 
