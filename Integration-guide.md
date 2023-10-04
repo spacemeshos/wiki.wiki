@@ -284,7 +284,7 @@ Most applications only need to concern themselves with `Wallet` and `Multisig` a
 
 ## Address Generation
 
-Account addresses are 24 bytes long, typically expressed as a [bech32](https://en.bitcoin.it/wiki/Bech32) string starting with `sm1` for mainnet and `stest1` for testnet. An account address is computed as the [Blake3](https://github.com/BLAKE3-team/BLAKE3) hash of the concatenation of the [SCALE-encoded](https://github.com/paritytech/parity-scale-codec) account template address and the SCALE-encoded args required to spawn the account (otherwise known as the immutable state). In other words, in case of a simple, single-sig Wallet:
+Account addresses are 24 bytes long, typically expressed as a [bech32](https://en.bitcoin.it/wiki/Bech32) string starting with the `sm1` HRP for mainnet and `stest1` for testnet. An account address is computed as the [Blake3](https://github.com/BLAKE3-team/BLAKE3) hash of the concatenation of the [SCALE-encoded](https://github.com/paritytech/parity-scale-codec) account template address and the SCALE-encoded args required to spawn the account (otherwise known as the immutable state). In other words, in case of a simple, single-sig Wallet:
 
 ```go
 args := WalletTemplate.SpawnArguments{key}
@@ -338,22 +338,42 @@ You may find sample derivation code in the [`smcli` application](https://github.
 
 # Transactions
 
-- A guide to transaction construction, signing, decoding, and serialization​
+As in other blockchains a transaction is the only way to mutate state in Spacemesh, including sending coins. Due to account abstraction, however, unlike in other blockchains a transaction does not have a sender in the ordinary sense of the word. Instead, it has a principal (i.e., source of funds) that must sign the transaction. In the case of a single-sig Wallet, it must contain a single signature; in the case of a Multisig, it must contain multiple signatures. See [Accounts, above](#accounts-1) for more information on the different types of accounts.
 
-## Estimate Transaction Fee​
+## Structure
+
+A transaction consists of a a Header that contains:
+
+- principal (i.e., account that's the source of funds)
+- template address (of the principal account)
+- method selector (uint8)
+- nonce (uint64)
+- max gas (uint64)
+- gas price (uint64)
+- max spend (uint64)
+
+This data structure is serialized (for transmission over the wire) using the SCALE codec; the transaction ID is the Blake3 hash of the the Header.
+
+## Decoding
+
+
+
+## Construction
+
+### Estimating and Setting Fees
 
 For the time being transaction fees are fixed.
 
-## Broadcast a Transaction​
+## Signing
 
+## Broadcasting
 
-
-# Multisig guide
+## Tracking
 
 # Finality
 
 - Number of Block Confirmations to Finality​
 
-# Explorer Website
+# Resources
 
-https://explorer.spacemesh.io/overview
+- [Explorer](https://explorer.spacemesh.io/overview)
