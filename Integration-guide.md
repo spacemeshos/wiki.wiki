@@ -342,7 +342,7 @@ As in other blockchains a transaction is the only way to mutate state in Spaceme
 
 ## Structure
 
-A transaction consists of a a Header that contains:
+A transaction consists of a Header that contains:
 
 - principal (i.e., account that's the source of funds)
 - template address (of the principal account)
@@ -356,7 +356,32 @@ This data structure is serialized (for transmission over the wire) using the SCA
 
 ## Decoding
 
+The simplest way to decode a serialized raw transaction is using the `TransactionService.ParseTransaction` method of the node API, e.g.:
 
+```
+> grpcurl -d '{"transaction":"AAAAAAAr9R5vjoYl+pRgCczqh39jOHD6O0AEBAAAAAAr9R5vjoYl+pRgCczqh39jOHD6OwR6cSZP3dFfiTjGMU8H5UGI+3PNZg3YyFFnJzNXpSbssMvmsdly+yOnLMVGwHHlgGgWI9kloCAK79y6STVjZ2MI"}' -plaintext localhost:9092 spacemesh.v1.TransactionService.ParseTransaction
+{
+  "tx": {
+    "id": "HcBnIR1AlBBSJTMm83enjYXyt7EXHp2tf5MbTHAG094=",
+    "principal": {
+      "address": "sm1qqqqqqpt750xlr5xyhafgcqfen4gwlmr8pc05wcquxuwg"
+    },
+    "template": {
+      "address": "sm1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqg56ypy7"
+    },
+    "method": 16,
+    "nonce": {
+      "counter": "1"
+    },
+    "maxGas": "36090",
+    "gasPrice": "1",
+    "maxSpend": "1",
+    "raw": "AAAAAAAr9R5vjoYl+pRgCczqh39jOHD6O0AEBAAAAAAr9R5vjoYl+pRgCczqh39jOHD6OwR6cSZP3dFfiTjGMU8H5UGI+3PNZg3YyFFnJzNXpSbssMvmsdly+yOnLMVGwHHlgGgWI9kloCAK79y6STVjZ2MI"
+  }
+}
+```
+
+The logic to manually parse and validate a transaction isn't terribly straightforward and may be found in the [`go-spacemesh` VM code](https://github.com/spacemeshos/go-spacemesh/blob/develop/genvm/vm.go).
 
 ## Construction
 
