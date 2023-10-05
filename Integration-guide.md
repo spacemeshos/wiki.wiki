@@ -383,15 +383,44 @@ The simplest way to decode a serialized raw transaction is using the `Transactio
 
 The logic to manually parse and validate a transaction isn't terribly straightforward and may be found in the [`go-spacemesh` VM code](https://github.com/spacemeshos/go-spacemesh/blob/develop/genvm/vm.go).
 
+## Lifecycle
+
+The process of creating, broadcasting, and tracking a transaction looks something like the following:
+
+1. Calculate the recipient account address, following the instructions above
+1. Construct a transaction, setting principal and recipient, amount, gasprice, etc.
+1. Sign the transaction using the principal's private key
+1. Send the transaction to a full node
+1. The full node gossips the transaction to the network
+1. Within a few minutes, the transaction should get included in one or more proposals, then mined into a block
+1. Within a few minutes the layer gets approved, and the transaction gets applied
+1. Check the transaction status with a full node and see that it was applied
+
 ## Construction
+
+Assuming you have the required information, creating a transaction is quite straightforward and can be accomplished with a few lines of code.
 
 ### Estimating and Setting Fees
 
-For the time being transaction fees are fixed.
+Transactions include three fee-related fields:
+
+- `maxGas`
+- `gasPrice`
+- `maxSpend`
+
+`maxSpend` is currently unused and can be ignored for now.
+
+`maxGas` is currently static for each transaction type. It does not need to be specified and will be set automatically by the VM. The gas price table may be found in [github.com/spacemeshos/go-spacemesh/genvm/core](https://pkg.go.dev/github.com/spacemeshos/go-spacemesh@v1.2.1/genvm/core#pkg-constants). An ordinary single-sig send operation costs 36,218 units of gas. A single-sig spawn operation costs 100,432 gas. Note that these numbers are subject to change and should not be hardcoded. Rely on the Spacemesh node infrastructure to calculate and set these values correctly.
+
+Gas is an arbitrary unit and has no cost on its own; as in Ethereum, the actual cost of a transaction is its gas cost multiplied by `gasPrice`. `gasPrice` defaults to one (i.e., one smidge per unit gas), where one smidge is one-billionth of one SMH, i.e., 1 SMH = 1e9 smidge. `gasPrice` may be increased to two or three smidge, but until Spacemesh blocks are full, all transactions should be processed regardless of gas price so it isn't necessary to set this very high.
+
+A single-sig send operation with a `gasPrice` of one will end up paying 36,218 smidge, or 0.000036218 SMH; the same operation with a gas price of three will pay 3 * 36,218 = 108,654 smidge, or 0.000108654 SMH.
 
 ## Signing
 
 ## Broadcasting
+
+## Example
 
 ## Tracking
 
@@ -401,4 +430,6 @@ For the time being transaction fees are fixed.
 
 # Resources
 
+- [[Smesher Guide]]
+- https://github.com/lrettig/awesome-spacemesh/
 - [Explorer](https://explorer.spacemesh.io/overview)
