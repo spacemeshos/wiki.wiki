@@ -418,7 +418,11 @@ A single-sig send operation with a `gasPrice` of one will end up paying 36,218 s
 
 ## Signing
 
+A single sig transaction must be signed using the private key that controls the principal account, i.e., the source of funds for the transaction. A multi sig transaction must be signed by at least the number of keys specified when the Multisig account was spawned, i.e., the `n` value in its spawn arguments/immutable state. See below for sample code.
+
 ## Broadcasting
+
+A signed, raw transaction may be submitted to any Spacemesh node that's online and in sync using the node's API.
 
 ## Example
 
