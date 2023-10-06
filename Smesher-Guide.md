@@ -1172,6 +1172,29 @@ You can do this for an entire identity, or only for a subset of files (using `-f
 
 Once corrupt data is detected, the only option is to delete and regenerate the affected files. If the files are deleted and the node is restarted, it'll automatically restart the PoST initialization process to fill in the missing data, or this can be done manually using `postcli`.
 
+## PoST Metadata
+
+The PoST data directory contains a file called postdata_metadata.json that contains metadata related to the identity and data files:
+
+```
+> cat ~/.spacemesh/post/7c8cef2b.GDPDZr/postdata_metadata.json
+{
+        "NodeId": "3hcrKr45D5H8GrRikkZMztvKjvQpviUwVqRVMgh0jqk=",
+        "CommitmentAtxId": "nuv/Ajq7F8y3dcYC2q3o7XCPClDTFJpCgBGE9bdPKGU=",
+        "LabelsPerUnit": 4294967296,
+        "NumUnits": 15,
+        "MaxFileSize": :4294967296,
+        "Nonce": 34659695032,
+        "NonceValue": "0000000006db3dc6d84ff41b8acb588d"
+}
+```
+
+In general you should never touch this file or change any of these values, other than when combining data from a [parallel initialization](#parallel-initialization), which requires manually finding the lowest nonce.
+
+It's _never safe_ to change the `NodeId`, `CommitmentAtxId`, `LabelsPerUnit`, or `MaxFileSize` values. If you increase `MaxUnits` and run `postcli` or `go-spacemesh`, it'll continue PoST initialization and generate more files; this is safe to do unless/until your miner has already generated and broadcast an ATX, after which it cannot be changed. If you decrease `MaxUnits` and run `postcli` or `go-spacemesh`, they will delete existing files to match the config value.
+
+It's always safe to change the `Nonce` and `NonceValue` to any valid values, even after generating and broadcasting an ATX. If, for instance, you discover that you hadn't configured the lowest nonce, you can add it later. Note that this will have no impact upon rewards; it's just future-proofing in case you change the PoST size in future (once this is allowed).
+
 ## Networking
 
 Most miners should never need to think much about their network settings. The Spacemesh node software ships with a reasonable default set of parameters that should work well for most node operators and most miners, and the software is built on top of the popular [libp2p network stack](https://libp2p.io/) which includes many useful features and support for things like peer discovery and NAT traversal.
