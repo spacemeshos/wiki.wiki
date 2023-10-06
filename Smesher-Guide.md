@@ -1193,7 +1193,9 @@ In general you should never touch this file or change any of these values, other
 
 It's _never safe_ to change the `NodeId`, `CommitmentAtxId`, `LabelsPerUnit`, or `MaxFileSize` values. If you increase `MaxUnits` and run `postcli` or `go-spacemesh`, it'll continue PoST initialization and generate more files; this is safe to do unless/until your miner has already generated and broadcast an ATX, after which it cannot be changed. If you decrease `MaxUnits` and run `postcli` or `go-spacemesh`, they will delete existing files to match the config value.
 
-It's always safe to change the `Nonce` and `NonceValue` to any valid values, even after generating and broadcasting an ATX. If, for instance, you discover that you hadn't configured the lowest nonce, you can add it later. Note that this will have no impact upon rewards; it's just future-proofing in case you change the PoST size in future (once this is allowed).
+It's always safe to change the `Nonce` and `NonceValue` to any valid values, even after generating and broadcasting an ATX. If, for instance, you discover that you hadn't configured the lowest nonce, you can add it later. Note that this will have no impact upon rewards; it's just future-proofing in case you change the PoST size in future (once this is allowed). See [Searching for a lost VRF nonce](https://github.com/spacemeshos/post/tree/develop/cmd/postcli#searching-for-a-lost-vrf-nonce).
+
+Note that this nonce value, known as a VRF Nonce, has nothing to do with the nonce value [used in proving](#fine-tuning-proving). The VRF Nonce is used to help determine when your node is eligible to participate in block proposal and the Tortoise beacon.
 
 ## Networking
 
