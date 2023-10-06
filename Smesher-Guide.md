@@ -1177,7 +1177,7 @@ Once corrupt data is detected, the only option is to delete and regenerate the a
 The PoST data directory contains a file called postdata_metadata.json that contains metadata related to the identity and data files:
 
 ```
-> cat ~/.spacemesh/post/7c8cef2b.GDPDZr/postdata_metadata.json
+> cat ~/post/7c8cef2b/postdata_metadata.json
 {
         "NodeId": "3hcrKr45D5H8GrRikkZMztvKjvQpviUwVqRVMgh0jqk=",
         "CommitmentAtxId": "nuv/Ajq7F8y3dcYC2q3o7XCPClDTFJpCgBGE9bdPKGU=",
