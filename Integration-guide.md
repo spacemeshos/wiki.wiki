@@ -98,11 +98,11 @@ The Spacemesh node implements a gRPC API that can be used to perform basic queri
 
 Improving the API and/or building [a new API from scratch](https://github.com/spacemeshos/pm/issues/269) is a high priority task and should happen soon.
 
-Here's how to perform some common integration tasks using the API. Note that examples here will use the [`grpcurl` tool](https://github.com/fullstorydev/grpcurl), but the gRPC API can easily be integrated into an application using the [`github.com/spacemeshos/api/release/go`](https://github.com/spacemeshos/api/tree/master/release/go) published Golang module or compiled [from source](https://github.com/spacemeshos/api/tree/master/spacemesh/v1).
+Here's how to perform some common integration tasks using the API. Note that examples here will use the [`grpcurl` tool](https://github.com/fullstorydev/grpcurl), but the gRPC API can easily be integrated into an application using the [`github.com/spacemeshos/api/release/go`](https://github.com/spacemeshos/api/tree/master/release/go) published Golang module ([godoc](https://pkg.go.dev/github.com/spacemeshos/api/release/go@v1.21.0/spacemesh/v1)) or compiled [from source](https://github.com/spacemeshos/api/tree/master/spacemesh/v1).
 
 ## Current Epoch and Layer
 
-Query the current epoch and layer using `MeshService.CurrentEpoch` and `MeshService.CurrentLayer`:
+Query the current epoch and layer using [`MeshService.CurrentEpoch`](https://pkg.go.dev/github.com/spacemeshos/go-spacemesh@v1.2.1/api/grpcserver#MeshService.CurrentEpoch) and [`MeshService.CurrentLayer`](https://pkg.go.dev/github.com/spacemeshos/go-spacemesh@v1.2.1/api/grpcserver#MeshService.CurrentLayer):
 
 ```bash
 > grpcurl -plaintext localhost:9092 spacemesh.v1.MeshService.CurrentEpoch
@@ -119,11 +119,11 @@ Query the current epoch and layer using `MeshService.CurrentEpoch` and `MeshServ
 }
 ```
 
-Note: unlike a proof of work chain like Bitcoin where blocks arrive after random intervals, layer time in Spacemesh is based on wall clock time and is totally deterministic and predictable. Mainnet genesis occurred at `2023-07-14T08:00:00Z` and it's always possible to tell the current layer by counting the number of five minute intervals since that moment. Epochs are two weeks long, or 4032 layers. The code that converts from time to layer and epoch number can be found in [`github.com/spacemeshos/go-spacemesh/timesync`](https://github.com/spacemeshos/go-spacemesh/tree/develop/timesync).
+Note: unlike a proof of work chain like Bitcoin where blocks arrive after random intervals, layer time in Spacemesh is based on wall clock time and is totally deterministic and predictable. Mainnet genesis occurred at `2023-07-14T08:00:00Z` and it's always possible to tell the current layer by counting the number of five minute intervals since that moment. Epochs are two weeks long, or 4032 layers. The code that converts from time to layer and epoch number can be found in [`github.com/spacemeshos/go-spacemesh/timesync`](https://github.com/spacemeshos/go-spacemesh/tree/develop/timesync) ([godoc](https://pkg.go.dev/github.com/spacemeshos/go-spacemesh/timesync)).
 
 ## Chain Head
 
-You can subscribe to a node's opinion of the current chain head (latest layer and layer hash) using `GlobalStateService.GlobalStateStream`:
+You can subscribe to a node's opinion of the current chain head (latest layer and layer hash) using [`GlobalStateService.GlobalStateStream`](https://pkg.go.dev/github.com/spacemeshos/go-spacemesh@v1.2.1/api/grpcserver#GlobalStateService.GlobalStateStream):
 
 ```bash
 > grpcurl -d '{"global_state_data_flags":8}' -plaintext localhost:9092 spacemesh.v1.GlobalStateService.GlobalStateStream
@@ -161,7 +161,7 @@ You can subscribe to a node's opinion of the current chain head (latest layer an
 
 ## Fetching a Block​
 
-You can fetch the canonical block for a given layer using `MeshService.LayersQuery`. Make sure you set both `start_layer` and `end_layer`:
+You can fetch the canonical block for a given layer using [`MeshService.LayersQuery`](https://pkg.go.dev/github.com/spacemeshos/go-spacemesh@v1.2.1/api/grpcserver#MeshService.LayersQuery). Make sure you set both `start_layer` and `end_layer`:
 
 ```bash
 > grpcurl -plaintext -d '{"start_layer": {"number": 20000}, "end_layer": {"number": 20000}}' localhost:9092 spacemesh.v1.MeshService.LayersQuery
@@ -208,7 +208,7 @@ You can fetch the canonical block for a given layer using `MeshService.LayersQue
 
 ## Fetching Account Balance
 
-Use `GlobalStateService.Account`. Balance is denominated in smidge, where 1 SMH = 1 billion smidge (1e9 smidge). `stateCurrent` shows the current account balance; `stateProjected` includes transactions that have been mined into blocks but not yet applied to state (because the layer hasn't been finalized).
+Use [`GlobalStateService.Account`](https://pkg.go.dev/github.com/spacemeshos/go-spacemesh@v1.2.1/api/grpcserver#GlobalStateService.Account). Balance is denominated in smidge, where 1 SMH = 1 billion smidge (1e9 smidge). `stateCurrent` shows the current account balance; `stateProjected` includes transactions that have been mined into blocks but not yet applied to state (because the layer hasn't been finalized).
 
 ```bash
 > grpcurl -plaintext -d '{ "account_id": { "address": "sm1qqqqqqzlfwsz6j6tgjnhxt489nt0j23h7xy0nacxj0mhg" }}' localhost:9092 spacemesh.v1.GlobalStateService.Account
@@ -233,7 +233,7 @@ Use `GlobalStateService.Account`. Balance is denominated in smidge, where 1 SMH 
 
 ## Fetching a Transaction​
 
-Use `TransactionService.TransactionsState`. Note that the transaction `id` must be specified in base64 format when using grpcurl.
+Use [`TransactionService.TransactionsState`](https://pkg.go.dev/github.com/spacemeshos/go-spacemesh@v1.2.1/api/grpcserver#TransactionService.TransactionsState). Note that the transaction `id` must be specified in base64 format when using grpcurl.
 
 ```bash
 > grpcurl -d '{"include_transactions":"true", "transaction_id": [{"id": "bBA1/TtkLQr8Io9NO9MYkRaqM+kcnoua2ueK/zBhWT4="}]}' -plaintext localhost:9392 spacemesh.v1.TransactionService.TransactionsState
@@ -356,7 +356,7 @@ This data structure is serialized (for transmission over the wire) using the SCA
 
 ## Decoding
 
-The simplest way to decode a serialized raw transaction is using the `TransactionService.ParseTransaction` method of the node API, e.g.:
+The simplest way to decode a serialized raw transaction is using the [`TransactionService.ParseTransaction`](https://pkg.go.dev/github.com/spacemeshos/go-spacemesh@v1.2.1/api/grpcserver#TransactionService.ParseTransaction) method of the node API, e.g.:
 
 ```
 > grpcurl -d '{"transaction":"AAAAAAAr9R5vjoYl+pRgCczqh39jOHD6O0AEBAAAAAAr9R5vjoYl+pRgCczqh39jOHD6OwR6cSZP3dFfiTjGMU8H5UGI+3PNZg3YyFFnJzNXpSbssMvmsdly+yOnLMVGwHHlgGgWI9kloCAK79y6STVjZ2MI"}' -plaintext localhost:9092 spacemesh.v1.TransactionService.ParseTransaction
