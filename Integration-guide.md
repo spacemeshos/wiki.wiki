@@ -441,10 +441,11 @@ A signed, raw transaction may be submitted to any Spacemesh node that's online a
 
 ## Example
 
-Following is an example of generating a transaction, signing it, parsing it, and broadcasting it. This example uses Go and error checking is not implemented. `principal` is an account object containing the principal (i.e., sender) account and `privkey` contains the corresponding Ed25519 private key; `recipientAddressStr` contains the address of the recipient in standard bech32 format (`sm1...`). Note how the example reads the Genesis ID from a running node and also gets the latest (projected) principal balance and nonce. `nodeUri` contains the gRPC URI of the running node to talk to, e.g., `localhost:9092`.
+Following is an example of generating a transaction, signing it, parsing it, and broadcasting it. This example uses Go and error checking is not implemented. `amount` contains the amount to send (denominated in smidge), `principal` is an account object containing the principal (i.e., sender) account and `privkey` contains the corresponding Ed25519 private key, and `recipientAddressStr` contains the address of the recipient in standard bech32 format (`sm1...`). Note how the example reads the Genesis ID from a running node and also gets the latest (projected) principal balance and nonce. `nodeUri` contains the gRPC URI of the running node to talk to, e.g., `localhost:9092`.
 
 ```go
 import (
+  "encoding/hex"
   "github.com/spacemeshos/go-spacemesh/common/types"
   api "github.com/spacemeshos/api/release/go/spacemesh/v1"
   walletSdk "github.com/spacemeshos/go-spacemesh/genvm/sdk/wallet"
