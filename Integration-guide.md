@@ -446,21 +446,22 @@ Following is an example of generating a transaction, signing it, parsing it, and
 ```go
 import "github.com/spacemeshos/go-spacemesh/common/types"
 import api "github.com/spacemeshos/api/release/go/spacemesh/v1"
+import "google.golang.org/grpc"
 
 recipientAddress, _ := types.StringToAddress(recipientAddressStr)
 cc, _ := grpc.Dial(nodeUri, grpc.WithTransportCredentials(insecure.NewCredentials()))
 defer cc.Close()
 
 meshClient := api.NewMeshServiceClient(cc)
-meshResp, _ := meshClient.GenesisID(cmd.Context(), &api.GenesisIDRequest{})
+meshResp, _ := meshClient.GenesisID(ctx, &api.GenesisIDRequest{})
 var genesisId types.Hash20
 copy(genesisId[:], meshResp.GenesisId)
 
 client := api.NewNodeServiceClient(cc)
-statusResp, _ := client.Status(cmd.Context(), &api.StatusRequest{})
+statusResp, _ := client.Status(ctx, &api.StatusRequest{})
 
 gstate := api.NewGlobalStateServiceClient(cc)
-resp, _ := gstate.Account(cmd.Context(), &api.AccountRequest{AccountId: &api.AccountId{Address: principal.String()}})
+resp, _ := gstate.Account(ctx, &api.AccountRequest{AccountId: &api.AccountId{Address: principal.String()}})
 nonce := resp.AccountWrapper.StateProjected.Counter
 balance := resp.AccountWrapper.StateProjected.Balance
 fmt.Printf("Sender nonce %d balance %d\n", nonce, balance.Value)
@@ -473,12 +474,12 @@ fmt.Printf("Generated signed tx: %s\n", hex.EncodeToString(tx))
 
 // parse it
 txService := api.NewTransactionServiceClient(cc)
-txResp, _ := txService.ParseTransaction(cmd.Context(), &api.ParseTransactionRequest{Transaction: tx})
+txResp, _ := txService.ParseTransaction(ctx, &api.ParseTransactionRequest{Transaction: tx})
 fmt.Printf("parsed tx: principal: %s, gasprice: %d, maxgas: %d, nonce: %d\n",
 	txResp.Tx.Principal.Address, txResp.Tx.GasPrice, txResp.Tx.MaxGas, txResp.Tx.Nonce.Counter)
 
 // broadcast it
-sendResp, _ := txService.SubmitTransaction(cmd.Context(), &api.SubmitTransactionRequest{Transaction: tx})
+sendResp, _ := txService.SubmitTransaction(ctx, &api.SubmitTransactionRequest{Transaction: tx})
 
 // return the txid
 fmt.Printf("status code: %d, txid: %s, tx state: %s\n",
