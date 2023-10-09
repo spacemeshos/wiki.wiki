@@ -493,6 +493,32 @@ fmt.Printf("status code: %d, txid: %s, tx state: %s\n",
 
 ## Tracking
 
+As [explained above](#lifecycle), the transaction lifecycle in Spacemesh is fairly straightforward. Once a transaction has been broadcast, assuming it's syntactically correct (i.e., that it could be parsed and has a valid signature), it'll be gossiped across the network and enter the mempool of running miners. Assuming it's also contextually valid (i.e., the principal account has enough balance, the nonce is valid, it pays a high enough fee, it doesn't conflict with another transaction, etc.), it'll then be mined into a block within a few minutes. Once the layer containing that block has been confirmed by the Tortoise consensus mechanism, the block and its transactions will be applied to the state.
+
+The status of a transaction can be monitored using the [`TransactionService.TransactionsState`](https://pkg.go.dev/github.com/spacemeshos/go-spacemesh@v1.2.1/api/grpcserver#TransactionService.TransactionsState) API endpoint, e.g.:
+
+```
+> grpcurl -d '{"transaction_id":[{"id":"aiTyekUcGcbLp+MU63aPLMgDUf3m+5rphO4NqwM+Qv0="}]}' -plaintext localhost:9192 spacemesh.v1.TransactionService.TransactionsState
+{
+  "transactionsState": [
+    {
+      "id": {
+        "id": "aiTyekUcGcbLp+MU63aPLMgDUf3m+5rphO4NqwM+Qv0="
+      },
+      "state": "TRANSACTION_STATE_PROCESSED"
+    }
+  ]
+}
+```
+
+The `state` in the response will be one of `TRANSACTION_STATE_MEMPOOL` or `TRANSACTION_STATE_PROCESSED`, corresponding to the situations described above. Once the state is set to `TRANSACTION_STATE_PROCESSED`, a transaction may be considered applied and effective.
+
+### Full VM
+
+In the future, once we introduce a full VM, the transaction lifecycle will change. For instance, it'll be possible for a transaction to be "processed" (a.k.a., applied) but "ineffective" or "failed" (akin to a reverted transaction in Ethereum). We'll also be adding a [`TransactionReceipt`](https://pkg.go.dev/github.com/spacemeshos/api/release/go/spacemesh/v1#TransactionReceipt) object to allow applications to fetch more information about a processed transaction: the amount of gas spent, fee paid, applied layer, index within the layer/block, associated state changes, etc. These are not yet implemented.
+
+The API [currently defines](https://github.com/spacemeshos/api/blob/master/spacemesh/v1/tx_types.proto) additional types of transaction states, but these are unused for now.
+
 # Finality
 
 - Number of Block Confirmations to Finality​
