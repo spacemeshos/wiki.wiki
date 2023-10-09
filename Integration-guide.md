@@ -498,7 +498,7 @@ As [explained above](#lifecycle), the transaction lifecycle in Spacemesh is fair
 The status of a transaction can be monitored using the [`TransactionService.TransactionsState`](https://pkg.go.dev/github.com/spacemeshos/go-spacemesh@v1.2.1/api/grpcserver#TransactionService.TransactionsState) API endpoint, e.g.:
 
 ```
-> grpcurl -d '{"transaction_id":[{"id":"aiTyekUcGcbLp+MU63aPLMgDUf3m+5rphO4NqwM+Qv0="}]}' -plaintext localhost:9192 spacemesh.v1.TransactionService.TransactionsState
+> grpcurl -d '{"transaction_id":[{"id":"aiTyekUcGcbLp+MU63aPLMgDUf3m+5rphO4NqwM+Qv0="}]}' -plaintext localhost:9092 spacemesh.v1.TransactionService.TransactionsState
 {
   "transactionsState": [
     {
