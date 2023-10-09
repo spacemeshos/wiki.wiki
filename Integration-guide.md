@@ -429,6 +429,8 @@ You need the Genesis ID for a given network before generating, signing, or broad
 }
 ```
 
+The above value is the fixed mainnet genesis ID (in base64 format); in hex format it is `0x9eebff023abb17ccb775c602daade8ed708f0a50`. See the below code snippet for how to use this in transaction construction.
+
 ## Signing
 
 A single sig transaction must be signed using the private key that controls the principal account, i.e., the source of funds for the transaction. A multi sig transaction must be signed by at least the number of keys specified when the Multisig account was spawned, i.e., the `n` value in its spawn arguments/immutable state. See below for sample code.
@@ -439,7 +441,49 @@ A signed, raw transaction may be submitted to any Spacemesh node that's online a
 
 ## Example
 
+Following is an example of generating a transaction, signing it, parsing it, and broadcasting it. This example uses Go and error checking is not implemented. `principal` is an account object containing the principal (i.e., sender) account.
 
+```go
+import "github.com/spacemeshos/go-spacemesh/common/types"
+import api "github.com/spacemeshos/api/release/go/spacemesh/v1"
+
+recipientAddress, _ := types.StringToAddress(recipientAddressStr)
+cc, _ := grpc.Dial(nodeUri, grpc.WithTransportCredentials(insecure.NewCredentials()))
+defer cc.Close()
+
+meshClient := api.NewMeshServiceClient(cc)
+meshResp, _ := meshClient.GenesisID(cmd.Context(), &api.GenesisIDRequest{})
+var genesisId types.Hash20
+copy(genesisId[:], meshResp.GenesisId)
+
+client := api.NewNodeServiceClient(cc)
+statusResp, _ := client.Status(cmd.Context(), &api.StatusRequest{})
+
+gstate := api.NewGlobalStateServiceClient(cc)
+resp, _ := gstate.Account(cmd.Context(), &api.AccountRequest{AccountId: &api.AccountId{Address: principal.String()}})
+nonce := resp.AccountWrapper.StateProjected.Counter
+balance := resp.AccountWrapper.StateProjected.Balance
+fmt.Printf("Sender nonce %d balance %d\n", nonce, balance.Value)
+
+// generate the tx
+tx := walletSdk.Spend(signing.PrivateKey(keypair.Private), recipientAddress, amount, nonce+1,
+	sdk.WithGenesisID(genesisId),
+)
+fmt.Printf("Generated signed tx: %s\n", hex.EncodeToString(tx))
+
+// parse it
+txService := api.NewTransactionServiceClient(cc)
+txResp, _ := txService.ParseTransaction(cmd.Context(), &api.ParseTransactionRequest{Transaction: tx})
+fmt.Printf("parsed tx: principal: %s, gasprice: %d, maxgas: %d, nonce: %d\n",
+	txResp.Tx.Principal.Address, txResp.Tx.GasPrice, txResp.Tx.MaxGas, txResp.Tx.Nonce.Counter)
+
+// broadcast it
+sendResp, _ := txService.SubmitTransaction(cmd.Context(), &api.SubmitTransactionRequest{Transaction: tx})
+
+// return the txid
+fmt.Printf("status code: %d, txid: %s, tx state: %s\n",
+	sendResp.Status.Code, hex.EncodeToString(sendResp.Txstate.Id.Id), sendResp.Txstate.State.String())
+```
 
 ## Tracking
 
