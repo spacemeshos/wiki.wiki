@@ -521,7 +521,11 @@ The API [currently defines](https://github.com/spacemeshos/api/blob/master/space
 
 # Finality
 
-- Number of Block Confirmations to Finality​
+Finality is Spacemesh is probabilistic, as in Bitcoin. No layer is ever completely final, and there could always be a different chain tip with greater accumulated weight, but the likelihood of this happening falls exponentially over time. However, once a layer is confirmed and its transactions applied to state, this means that a majority of the honest, eligible miners in the current epoch voted for the block and its transactions, and a reversion after this point is highly unlikely: it could only happen in case of an attack or a long-lived network issue such as a large network partition.
+
+Unlike Bitcoin or other proof of work chains it's not necessary to wait a certain amount of time or a certain number of blocks/layers to achieve finality. Once a layer's status is `LAYER_STATUS_CONFIRMED`, that layer may be considered final barring an exceptional reorg, as described above.
+
+While a reorg is highly unlikely, you may monitor for one by periodically using [`MeshService.LayersQuery`](https://pkg.go.dev/github.com/spacemeshos/go-spacemesh@v1.2.1/api/grpcserver#MeshService.LayersQuery) or [`MeshService.LayerStream`](https://pkg.go.dev/github.com/spacemeshos/go-spacemesh@v1.2.1/api/grpcserver#MeshService.LayerStream) (look for a changing block `id` or layer `hash` or `rootStateHash`).
 
 # Resources
 
