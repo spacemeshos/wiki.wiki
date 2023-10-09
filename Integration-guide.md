@@ -511,7 +511,7 @@ The status of a transaction can be monitored using the [`TransactionService.Tran
 }
 ```
 
-The `state` in the response will be one of `TRANSACTION_STATE_MEMPOOL` or `TRANSACTION_STATE_PROCESSED`, corresponding to the situations described above. Once the state is set to `TRANSACTION_STATE_PROCESSED`, a transaction may be considered applied and effective. You can confirm this by [fetching the block](#fetching-a-block) that contains the transaction.
+The `state` in the response will be one of `TRANSACTION_STATE_MEMPOOL` or `TRANSACTION_STATE_PROCESSED`, corresponding to the situations described above. Once the state is set to `TRANSACTION_STATE_PROCESSED`, a transaction may be considered applied and effective. You can confirm this by [fetching the block](#fetching-a-block) that contains the transaction and checking for `"status": "LAYER_STATUS_CONFIRMED"`.
 
 ### Full VM
 
