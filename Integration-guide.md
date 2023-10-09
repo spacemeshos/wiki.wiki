@@ -416,15 +416,30 @@ Gas is an arbitrary unit and has no cost on its own; as in Ethereum, the actual 
 
 A single-sig send operation with a `gasPrice` of one will end up paying 36,218 smidge, or 0.000036218 SMH; the same operation with a gas price of three will pay 3 * 36,218 = 108,654 smidge, or 0.000108654 SMH.
 
+### Genesis ID
+
+Each Spacemesh chain (e.g., mainnet, testnet, private networks) has a unique Genesis ID value. This is hashed into a transaction at the serialization stage, and thus affects the raw transaction body, the signature, and the txid. This is a form of cross-chain protection: a valid, signed tx on one chain/network cannot be broadcast to or used within another chain/network.
+
+You need the Genesis ID for a given network before generating, signing, or broadcasting a new transaction. The Genesis ID may be read from any running node using [`MeshService.GenesisID`](https://pkg.go.dev/github.com/spacemeshos/go-spacemesh@v1.2.1/api/grpcserver#MeshService.GenesisID):
+
+```
+> grpcurl -plaintext localhost:9092 spacemesh.v1.MeshService.GenesisID
+{
+  "genesisId": "nuv/Ajq7F8y3dcYC2q3o7XCPClA="
+}
+```
+
 ## Signing
 
 A single sig transaction must be signed using the private key that controls the principal account, i.e., the source of funds for the transaction. A multi sig transaction must be signed by at least the number of keys specified when the Multisig account was spawned, i.e., the `n` value in its spawn arguments/immutable state. See below for sample code.
 
 ## Broadcasting
 
-A signed, raw transaction may be submitted to any Spacemesh node that's online and in sync using the node's API.
+A signed, raw transaction may be submitted to any Spacemesh node that's online and in sync using the node's API: the [`TransactionService.SubmitTransaction` endpoint](https://pkg.go.dev/github.com/spacemeshos/go-spacemesh@v1.2.1/api/grpcserver#TransactionService.SubmitTransaction).
 
 ## Example
+
+
 
 ## Tracking
 
