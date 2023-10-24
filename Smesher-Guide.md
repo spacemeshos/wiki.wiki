@@ -704,7 +704,20 @@ If you wish to switch to one or multiple PoETs that operate on a different phase
 
 Additionally you should ensure that a custom PoET has the same `"genesis-time"` and `"epoch-duration"` as mainnet (`"2023-07-14T08:00:00Z"` and 336 hours respectively).
 
-As last step to switch the phase you have to delete `nipost_challenge.bin` and `nipost_builder_state.bin`. _Be aware_: doing this prevents your node from being able to fetch a PoET proof from all PoETs it previously submitted a challenge to, thereby forfeiting your eligibility to collect rewards in the next (or second next if done after the cycle gap) epoch if the cycle-gap for the new phase already passed.
+As last step to switch the phase you have to delete `nipost_challenge.bin` and `nipost_builder_state.bin`. **Be aware**: doing this prevents your node from being able to fetch a PoET proof from all PoETs it previously submitted a challenge to, thereby forfeiting your eligibility to collect rewards in the next (or second next if done after the cycle gap) epoch if the cycle-gap for the new phase already passed.
+
+### Timing a phase switch
+
+Switching phase bears the risk of missing a PoET round and thereby forfeiting your eligibility to collect rewards in an upcoming next epoch. To mitigate this risk you should time your phase switch to the end of the current phase you are using:
+
+1. Wait until the end of the PoET round of the phase you are currently using.
+2. Your node will fetch the PoET proof(s) for all PoETs it successfully registered for.
+3. Wait until your node has finished generating a PoST proof and published an ATX (check logs for `ATX published`).
+4. Stop the node.
+5. Update your configuration and delete the `nipost_challenge.bin` and `nipost_builder_state.bin` files.
+6. Start the node again.
+
+If the new phase hasn't started yet your node will register at the new PoET(s) immediately and fetch a PoET proof in time to be eligible to collect rewards in the next epoch. If by the time you restarted your node the new phase has already started your node will register at the new PoET(s) in the next epoch and you will miss one epoch of rewards (the second next epoch).
 
 # Proof Generation
 
