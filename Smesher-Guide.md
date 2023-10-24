@@ -689,6 +689,23 @@ As with the rest of Spacemesh infrastructure, the PoET server is [open source](h
 
 For more information see the [PoET Operator Manual](https://github.com/spacemeshos/poet/blob/develop/docs/poet_operator_manual.md) and feel free to ask questions on the [#poet channel](https://discord.com/channels/623195163510046732/1151165793590050867) on Discord.
 
+## Updating the configuration of a node to use different PoETs
+
+Spacemesh users are free to use any PoET they want to. You can add PoETs to the existing list of your nodes configuration or even completely replace it with another set of PoETs.
+
+Adding a PoET with the same phase as the node is currently using simple; stop the node, update the configuration by adding the new PoET to the list of existing PoETs (and remove any you wish not to use), then start the node again. When the next PoET round starts the node will start using the new set PoET as given by its configuration.
+
+### Switching phase
+
+If you wish to switch to one or multiple PoETs that operate on a different phase then the default set of PoETs ensure that your node and the PoET(s) you are using have the following configuration parameters set to the same values:
+
+- `"phase-shift"`: gives the time that a new PoET round starts relative to the beginning of an epoch. For the default set of PoETs this value is 240 hours. Lower values mean that nodes starting to use your PoET have to wait longer before they become eligible to collect rewards, higher values mean that nodes have less time after fetching a PoET proof to publish their ATX to be eligible to collect rewards.
+- `"cycle-gap"`: gives the time between the end of a PoET round and the start of a new one. Larger values give nodes more time to generate a PoST proof - since this has to happen within the cycle gap to not miss an epoch. Smaller values gives the PoET more time to generate its proof and collect more ticks. For the default set of PoETs this value is 12 hours.
+
+Additionally you should ensure that a custom PoET has the same `"genesis-time"` and `"epoch-duration"` as mainnet (`"2023-07-14T08:00:00Z"` and 336 hours respectively).
+
+As last step to switch the phase you have to delete `nipost_challenge.bin` and `nipost_builder_state.bin`. ***Be aware***: doing this prevents your node from being able to fetch a PoET proof from all PoETs it previously submitted a challenge to, thereby forfeiting your eligibility to collect rewards in the next (or second next if done after the cycle gap) epoch if the cycle-gap for the new phase already passed.
+
 # Proof Generation
 
 Once an epoch, after the node has received a PoET proof and during the PoET cycle gap, the node will generate a [proof of spacetime](#proofs-of-spacetime), which requires that it sequentially read all of the PoST data. The details aren't something most miners need to worry about as the node will handle the process for you; see [Fine-tuning Proving](#fine-tuning-proving) for information on benchmarks and parameters that can be tweaked.
