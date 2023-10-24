@@ -704,7 +704,7 @@ If you wish to switch to one or multiple PoETs that operate on a different phase
 
 Additionally you should ensure that a custom PoET has the same `"genesis-time"` and `"epoch-duration"` as mainnet (`"2023-07-14T08:00:00Z"` and 336 hours respectively).
 
-As last step to switch the phase you have to delete `nipost_challenge.bin` and `nipost_builder_state.bin`. ***Be aware***: doing this prevents your node from being able to fetch a PoET proof from all PoETs it previously submitted a challenge to, thereby forfeiting your eligibility to collect rewards in the next (or second next if done after the cycle gap) epoch if the cycle-gap for the new phase already passed.
+As last step to switch the phase you have to delete `nipost_challenge.bin` and `nipost_builder_state.bin`. _Be aware_: doing this prevents your node from being able to fetch a PoET proof from all PoETs it previously submitted a challenge to, thereby forfeiting your eligibility to collect rewards in the next (or second next if done after the cycle gap) epoch if the cycle-gap for the new phase already passed.
 
 # Proof Generation
 
