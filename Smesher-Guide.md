@@ -708,7 +708,7 @@ As last step to switch the phase you have to delete `nipost_challenge.bin` and `
 
 ### Timing a phase switch
 
-Switching phase bears the risk of missing a PoET round and thereby forfeiting your eligibility to collect rewards in an upcoming next epoch. To mitigate this risk you should time your phase switch to the end of the current phase you are using:
+Switching phase bears the risk of missing a PoET round and thereby forfeiting your eligibility to collect rewards in an upcoming epoch. To mitigate this risk you should time your phase switch to the end of the phase you are using at the moment:
 
 1. Wait until the end of the PoET round of the phase you are currently using.
 2. Your node will fetch the PoET proof(s) for all PoETs it successfully registered for.
@@ -717,7 +717,7 @@ Switching phase bears the risk of missing a PoET round and thereby forfeiting yo
 5. Update your configuration and delete the `nipost_challenge.bin` and `nipost_builder_state.bin` files.
 6. Start the node again.
 
-If the new phase hasn't started yet your node will register at the new PoET(s) immediately and fetch a PoET proof in time to be eligible to collect rewards in the next epoch. If by the time you restarted your node the new phase has already started your node will register at the new PoET(s) in the next epoch and you will miss one epoch of rewards (the second next epoch).
+If the new phase has not started yet your node will register at the new PoET(s) immediately and fetch a PoET proof in time to be eligible to collect rewards in the next epoch. If by the time you restarted your node the new phase has already started your node will register at the new PoET(s) in the next epoch and you will miss one epoch of rewards (the second next epoch).
 
 # Proof Generation
 
