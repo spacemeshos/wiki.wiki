@@ -34,6 +34,16 @@ The global state is the current state of every Spacemesh account: i.e., its bala
 
 Time in Spacemesh is broken down into epochs which are two weeks long on mainnet. Epochs contain layers that are five minutes long; one epoch is exactly 4032 layers. Epochs and layers are both zero-indexed. The first two epochs, i.e., epochs 0 and 1, consisting of layers [0-8063], were an initial genesis bootstrapping period that contained no blocks or transactions. Epochs and layers are uniquely identified by their index, and there can never be more than one with the same index; it doesn't make sense to talk about two "different" layers with the same index, just as it doesn't make sense to talk about two "different" days with the same date.
 
+## Reorgs, Finality, and Canonicity
+
+In traditional blockchains such as Bitcoin or Ethereum each block contains a "backwards pointer" to the previous known block (i.e., the previous chain head). In this way it's not possible to replace a single, historical block without replacing every block that came after.
+
+Due to its mesh design, Spacemesh doesn't work this way. Spacemesh blocks are freestanding, i.e., each individual block is deemed valid or invalid on its own right by the consensus mechanisms, Tortoise and Hare. In practice this means that a _single historical block_ and its contents may be reorg'ed in or out of the canonical chain.
+
+When a historical change occurs, the state rolls back (i.e., reorgs) to the point of change and all subsequent canonical state (i.e., all transactions in the new canonical chain) is replayed from that point forward. This could mean that transactions in the canonical chain that were previously effective now become ineffective, or vice versa.
+
+Like Bitcoin, finality in Spacemesh is probabilistic: over time, the likelihood that a historical block gets reorg'ed falls rapidly as the weight of votes in support of the block in the Tortoise rapidly increases.
+
 # Data Model
 
 The Spacemesh data model is also different from the data model of other blockchains you may be familiar with.
