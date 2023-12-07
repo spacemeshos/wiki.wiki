@@ -289,6 +289,12 @@ Use [`TransactionService.TransactionsState`](https://pkg.go.dev/github.com/space
 }
 ```
 
+## Explorer Backend API
+
+It's come to our attention that, due to various shortfalls in the node API as outlined here, some third party applications have chosen to instead read data from the [explorer backend API](https://github.com/spacemeshos/explorer-backend/tree/master). Please be aware that **this is not currently a supported method of reading Spacemesh data.** The explorer backend is used to power the official [Spacemesh explorer](https://explorer.spacemesh.io/) but, unlike the official node API, we make no guarantees about its availability, correctness, or completeness. For example, it currently [filters out multisig transactions entirely](https://github.com/spacemeshos/explorer-backend/issues/92#issuecomment-1836105402). Furthermore this API is likely to change in future without notice.
+
+We strongly encourage developers to use only the official gRPC node API, as documented here, for reading canonical Spacemesh data.
+
 # Accounts​
 
 Spacemesh accounts are controlled by [Ed25519](https://ed25519.cr.yp.to/) keypairs. Every pubkey maps to precisely one valid account address. However, this mapping is more complex than in other blockchains due to account abstraction (aka account unification). Every Spacemesh account is an instance of a smart contract that links to one of the four hardcoded templates (aka precompiles):
