@@ -401,6 +401,26 @@ The simplest way to decode a serialized raw transaction is using the [`Transacti
 
 The logic to manually parse and validate a transaction isn't terribly straightforward and may be found in the [`go-spacemesh` VM code](https://github.com/spacemeshos/go-spacemesh/blob/develop/genvm/vm.go).
 
+## Types
+
+As mentioned above Spacemesh implements native account abstraction: all accounts are represented by precompiled smart contracts known as "templates." There are no EOAs (keypair-controlled accounts).
+
+Spacemesh currently supports two types of transactions, corresponding to the following two templates:
+
+- SingleSig wallet: emulates an EOA. Supports two methods, `Spawn` and `Spend`.
+- MultiSig wallet: same as SingleSig wallet but implements m-of-n key verification. Supports the same two methods, `Spawn` and `Spend`.
+
+Once a transaction has been decoded as above its type may be parsed by looking at the `template` and `method` fields. Here's a legend for mainnet transactions:
+
+- SingleSig spawn: template `sm1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqg56ypy7`, method `0` (or unset)
+- SingleSig spend: template `sm1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqg56ypy7`, method `16`
+- MultiSig spawn: template `sm1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsl0g40s`, method `0` (or unset)
+- MultiSig spend: template `sm1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsl0g40s`, method `16`
+
+Spend transactions have a destination (recipient) account and an amount. These are encoded inside the transaction's raw payload. These data are not currently exposed via the API; we're [working on it](https://github.com/spacemeshos/api/issues/288). For now, in order to fully parse a transaction, you'll have to manually write code such as this [VM code](https://github.com/spacemeshos/go-spacemesh/blob/3d8eedfd44c6f9f8987e604b768596f6001fe703/genvm/templates/wallet/handler.go#L57-L72) that handles tx parsing.
+
+Note: there is one additional template, a Vault wallet, that's a special type of MultiSig wallet that's used to access the funds locked in the genesis vaults. However, vaulted funds don't begin to vest until one year post-genesis, i.e., in July 2024. Vault transactions shouldn't appear before that time, and will be invalid before that time.
+
 ## Lifecycle
 
 The process of creating, broadcasting, and tracking a transaction looks something like the following:
