@@ -30,7 +30,7 @@ At the beginning of each epoch, each smesher can calculate which layers in the e
 
 In Smapp the same thing looks like this:
 
-![image](https://github.com/spacemeshos/wiki/assets/3316532/be77ccd8-ab5f-4763-8a98-8c37f606241e)
+![image](https://github.com/spacemeshos/wiki/assets/3316532/b0d47343-f4d4-449e-af00-135b67ceff58)
 
 When the layer where it's eligible arrives, after the Hare has finished, the node generates and broadcasts a proposal based on the Hare output. Assuming the proposal was constructed correctly and honestly (e.g., without equivocation), and the node includes a valid eligibility proof and broadcasts the proposal on time, then it (or, more precisely, its coinbase account) will receive a reward when the layer is confirmed and processed.
 
