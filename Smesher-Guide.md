@@ -244,10 +244,10 @@ Assuming everything else is set up correctly in your config file (see next secti
 
 ## Config
 
-Node currently does not need any config to run with mainnet. You can however request the config and override any needed value. To request current mainnet compatible config please run:
+The node currently does not need any config to run with mainnet. You can however request the config and override any needed value. To request the current mainnet compatible config please run:
 
 ```bash
-> curl -s https://configs.spacemesh.io/networks.json | jq '.[0].conf'
+> curl -s https://configs.spacemesh.network/networks.json | jq '.[0].conf'
 "https://configs.spacemesh.network/config.mainnet.json"
 ```
 
