@@ -244,11 +244,11 @@ Assuming everything else is set up correctly in your config file (see next secti
 
 ## Config
 
-While Smapp discovers and downloads the correct config file for you, if running using CLI you'll need to do this manually. You can find the current network configuration at [https://discover.spacemesh.io/networks.json](https://discover.spacemesh.io/networks.json). To find the URL for the mainnet config, run:
+Node currently does not need any config to run with mainnet. You can however request the config and override any needed value. To request current mainnet compatible config please run:
 
 ```bash
-> curl -s https://discover.spacemesh.io/networks.json | jq '.[0].conf'
-"https://smapp.spacemesh.network/config.mainnet.json"
+> curl -s https://configs.spacemesh.io/networks.json | jq '.[0].conf'
+"https://configs.spacemesh.network/config.mainnet.json"
 ```
 
 Most users will want to start with the existing network config file as a template and add customizations to match their local environment and preferences. Note that **it's essential you not change existing config parameters unless you know what you're doing.** Some config sections, like `genesis`, must not be changed under any circumstances or **your node will not be compatible with mainnet.** Your messages will be dropped and your node may be banned by its peers. Some, like `p2p` and `smeshing`, may be tweaked by power users who know what they're doing, but can also cause problems for your node. Others such as `api` and `logging` are safe to change. When in doubt, [ask for help](https://chat.spacemesh.io)!
