@@ -285,12 +285,13 @@ Either way, you should now have a Spacemesh-compatible address in bech32 format 
 
 ### Multiple nodes
 
-It's possible to run multiple `go-spacemesh` processes on a single system. This is of course subject to the [resource requirements](https://github.com/spacemeshos/wiki/wiki/Smesher-Guide#Requirements) outlined above; in particular, make sure that the system has high enough bandwidth to support many nodes. You'll need to change four sets of parameters to enable this:
+It's possible to run multiple `go-spacemesh` processes on a single system. This is of course subject to the [resource requirements](https://github.com/spacemeshos/wiki/wiki/Smesher-Guide#Requirements) outlined above; in particular, make sure that the system has high enough bandwidth to support many nodes. You'll need to change a few parameters to enable this:
 
 1. Node data directory: each node must have its own data directory to store network state. Specify it on the command line using the `-d datadir` flag or in the config in `{"main":{"data-folder":"<node-data-location>"}}`.
 1. Smeshing data directory: each smeshing node must point to a different PoST data directory. Specify in the config using `{"smeshing":{"smeshing-opts":{"smeshing-opts-datadir":"<post-data-location>"}}}`. **See note below about avoiding equivocation!**
 1. Lockfile: each running node must specify a different lockfile. Specify it on the command line using `--filelock` or in the config with `{"main":{"filelock":"<lock-file-location>"}}`, e.g. `/tmp/go-spacemesh-01.lock`.
 1. GRPC API ports: assuming you have GRPC enabled, each running node must use a different set of ports for the public and private GRPC services. Specify them in the config with `{"api":{"grpc-public-listener":"<ip_addr>:<port>","grpc-private-listener":"<ip_addr>:<port>"}}"`. Use `"0.0.0.0"` to listen on all interfaces, or specify an IP address attached to a particular interface. See next section for more information on the API and the difference between public and private services.
+1. P2P listen port: you can specify a different port for each node using the `--listen` CLI flag or in the config file using `"p2p": {"listen": "/ip4/0.0.0.0/tcp/6100"}`.
 
 ## System Service
 
