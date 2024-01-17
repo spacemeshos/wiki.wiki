@@ -1275,3 +1275,32 @@ Even more settings are available. See the [p2p config](https://github.com/spacem
 A miner running [multiple nodes](#multiple-nodes) or [multiple identities](#identity-management) may wish to manually configure how the nodes peer with and communicate with one another. In other words, miners can configure a custom network topology among their own nodes. One very common configuration is to have one or more public "gateway" nodes that are publicly accessible and responsible for communicating with the outside world that relay information from the public p2p network to many private nodes. Such a configuration can save an enormous amount of bandwidth compared to each of several nodes joining the public p2p network directly.
 
 Such a configuration is achieved through the use of the `bootnodes` and `direct` parameters in the `p2p` config. The process is fully documented in the [go-spacemesh p2p README](https://github.com/spacemeshos/go-spacemesh/blob/develop/p2p/README.md).
+
+#### Performance optimisations while running public-private nodes setup
+
+If you're running a public-private nodes setup, you may wish to tweak the following settings to improve the cpu resource usage of your **private** nodes.
+
+```yaml
+  "post": {
+    "post-k3": 0
+  }
+```
+
+It will significanly lower the CPU requirements while verifying the incoming ATXs.
+
+
+> [!WARNING]
+> Setting k3 to 0 is safe to use on **only on the private** nodes because the **public** node will verify whole proofs and not just one label as set in the config above. And given that the private nodes are only connected to public nodes then there is no risk involved here. It is strongly **discouraged** to use this setting on **public** nodes.
+
+
+To improve ATX verification speed on **public** nodes you can use the following setting. It will require roughly additional 2GB of RAM per node used only during ATX verification.
+
+```yaml
+  "smeshing": {
+    "smeshing-verifying-opts": {
+    "smeshing-opts-verifying-powflags": 14
+    }
+  }
+```
+
+If you have spare ram on the private nodes then that setting is safe to set there too. Please remember about the requirement of 2GiB extra memory per node though.
