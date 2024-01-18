@@ -1279,7 +1279,7 @@ Such a configuration is achieved through the use of the `bootnodes` and `direct`
 #### Performance optimisations while running public-private nodes setup
 
 
-#### Changing k3 parameter
+##### Changing k3 parameter
 
 If you're running a public-private nodes setup, you may wish to tweak the following settings to improve the cpu resource usage of your **private** nodes.
 
