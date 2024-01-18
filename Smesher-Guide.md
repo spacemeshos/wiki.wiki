@@ -1278,6 +1278,9 @@ Such a configuration is achieved through the use of the `bootnodes` and `direct`
 
 #### Performance optimisations while running public-private nodes setup
 
+
+#### Changing k3 parameter
+
 If you're running a public-private nodes setup, you may wish to tweak the following settings to improve the cpu resource usage of your **private** nodes.
 
 ```yaml
@@ -1288,10 +1291,13 @@ If you're running a public-private nodes setup, you may wish to tweak the follow
 
 It will significanly lower the CPU requirements while verifying the incoming ATXs.
 
+By default `k3` parameter is equal to `k2` which is currently 37. Setting it to lower value than 37 will check less labels in the proofs and therefore speedup the checks. The downside is that it will lower the security of the ATX verification. The lower the value the lower the security. Setting it to 0 will disable the proof labels verification completely. Node will still verify the k2pow with RandomX though.
 
 > [!WARNING]
 > Setting k3 to 0 is safe to use on **only on the private** nodes because the **public** node will verify whole proofs and not just one label as set in the config above. And given that the private nodes are only connected to public nodes then there is no risk involved here. It is strongly **discouraged** to use this setting on **public** nodes.
 
+
+##### RandomX Fast mode
 
 To improve ATX verification speed on **public** nodes you can use the following setting. It will require roughly additional 2GB of RAM per node used only during ATX verification.
 
