@@ -1314,7 +1314,7 @@ If you have spare ram on the private nodes then that setting is safe to set ther
 
 ## Performance fine tuning of a node
 
-Besides [Performance optimisations while running public-private nodes setup] there are few other settings that can be used to fine tune the performance of a node.
+Besides [Performance optimisations while running public-private nodes setup](#Performance-optimisations-while-running-public-private-nodes-setup) there are few other settings that can be used to fine tune the performance of a node.
 Please note that these are not directly related to the proving performance but they *may* impact it depending on the system, setup, hardware etc.
 
 ### Verifying workers
