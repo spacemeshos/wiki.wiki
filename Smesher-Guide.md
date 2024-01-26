@@ -1310,3 +1310,37 @@ To improve ATX verification speed on **public** nodes you can use the following 
 ```
 
 If you have spare ram on the private nodes then that setting is safe to set there too. Please remember about the requirement of 2GiB extra memory per node though.
+
+
+## Performance fine tuning of a node
+
+Besides [Performance optimisations while running public-private nodes setup] there are few other settings that can be used to fine tune the performance of a node.
+Please note that these are not directly related to the proving performance but they *may* impact it depending on the system, setup, hardware etc.
+
+### Verifying workers
+
+Wherever your node will get new ATX it needs to validate it. This is done by the verifying workers. By default there are half of the CPU cores assigned workers that are used to validate the ATXs. You can set the number of workers by setting the following config:
+
+```yaml
+"smeshing": {
+  "smeshing-verifying-opts": {
+    "smeshing-opts-verifying-min-workers": 1,
+    "smeshing-opts-verifying-workers": 12
+  }
+}
+```
+
+`smeshing-opts-verifying-min-workers` defines the minimal number of workers. Node will automatically scale down to that number WHEN it's proving. When it's not proving it will use up to `smeshing-opts-verifying-workers` workers.
+
+
+### RandomX fast mode
+
+```yaml
+ "smeshing": {
+    "smeshing-verifying-opts": {
+      "smeshing-opts-verifying-powflags": 14
+    }
+  }
+```
+
+Similarly as in the previous section you can set the RadomX mode. RandomX is also used with every incoming ATX. Setting that to `14` from the default `10` makes it significanly faster but in expense of 2GiB extra ram used. In most setups that's not needed but if you have spare ram then it's safe to use.
