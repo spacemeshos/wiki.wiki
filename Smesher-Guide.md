@@ -1332,6 +1332,9 @@ Wherever your node will get new ATX it needs to validate it. This is done by the
 
 `smeshing-opts-verifying-min-workers` defines the minimal number of workers. Node will automatically scale down to that number WHEN it's proving. When it's not proving it will use up to `smeshing-opts-verifying-workers` workers.
 
+In order to minimize system impact, `smeshing-opts-verifying-min-workers` can be configured to `1` and `smeshing-opts-verifying-workers` can also be set to `1`. While these settings ensure the lowest strain on system resources, it is important to note that they will result in slower ATX (Activation Transaction) verification, consequently affecting the synchronization speed.
+
+For those who are actively smeshing on the node, it is advisable to set the `smeshing-opts-verifying-workers` to the same value as `smeshing-opts-proving-workers`. This configuration is optimal for reducing the potential negative performance impact on smeshing for other nodes, particularly if the given node has completed its proof of space-time.
 
 ### RandomX fast mode
 
