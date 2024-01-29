@@ -687,27 +687,59 @@ Adding a PoET with the same phase as the node is currently using simple; stop th
 
 ### Switching phase
 
-If you wish to switch to one or multiple PoETs that operate on a different phase then the default set of PoETs ensure that your node and the PoET(s) you are using have the following configuration parameters set to the same values:
+If you wish to switch to one or multiple PoETs that operate on a different phase then the default set of PoETs ensure
+that your node and the PoET(s) you are using have the following configuration parameters set to the same values:
 
-- `"phase-shift"`: gives the time that a new PoET round starts relative to the beginning of an epoch. For the default set of PoETs this value is 240 hours. Lower values mean that nodes starting to use your PoET have to wait longer before they become eligible to collect rewards, higher values mean that nodes have less time after fetching a PoET proof to publish their ATX to be eligible to collect rewards.
-- `"cycle-gap"`: gives the time between the end of a PoET round and the start of a new one. Larger values give nodes more time to generate a PoST proof - since this has to happen within the cycle gap to not miss an epoch. Smaller values gives the PoET more time to generate its proof and collect more ticks. For the default set of PoETs this value is 12 hours.
+- `"phase-shift"`: gives the time that a new PoET round starts relative to the beginning of an epoch. For the default
+  set of PoETs this value is 240 hours. Lower values mean that nodes starting to use your PoET have to wait longer before
+  they become eligible to collect rewards, higher values mean that nodes have less time after fetching a PoET proof to
+  publish their ATX to be eligible to collect rewards.
+- `"cycle-gap"`: gives the time between the end of a PoET round and the start of a new one. Larger values give nodes
+  more time to generate a PoST proof - since this has to happen within the cycle gap to not miss an epoch. Smaller values
+  gives the PoET more time to generate its proof and collect more ticks. For the default set of PoETs this value is
+  12 hours.
 
-Additionally you should ensure that a custom PoET has the same `"genesis-time"` and `"epoch-duration"` as mainnet (`"2023-07-14T08:00:00Z"` and 336 hours respectively).
+Additionally you should ensure that a custom PoET has the same `"genesis-time"` and `"epoch-duration"` as mainnet
+(`"2023-07-14T08:00:00Z"` and 336 hours respectively).
 
-As last step to switch the phase you have to delete `nipost_challenge.bin` and `nipost_builder_state.bin`. **Be aware**: doing this prevents your node from being able to fetch a PoET proof from all PoETs it previously submitted a challenge to, thereby forfeiting your eligibility to collect rewards in the next (or second next if done after the cycle gap) epoch if the cycle-gap for the new phase already passed.
+For a step by step instruction see [Timing a phase switch](#timing-a-phase-switch).
 
 ### Timing a phase switch
 
-Switching phase bears the risk of missing a PoET round and thereby forfeiting your eligibility to collect rewards in an upcoming epoch. To mitigate this risk you should time your phase switch to the end of the phase you are using at the moment:
+Switching phase bears the risk of missing a PoET round and thereby forfeiting your eligibility to collect rewards in an
+upcoming epoch. To mitigate this risk you should time your phase switch and follow these steps:
 
 1. Wait until the end of the PoET round of the phase you are currently using.
+   If you are using the default PoETs this would be every second Sunday (e.g. Feb 5th, 2024) at 20:00 UTC.
 2. Your node will fetch the PoET proof(s) for all PoETs it successfully registered for.
 3. Wait until your node has finished generating a PoST proof and published an ATX (check logs for `ATX published`).
 4. Stop the node.
-5. Update your configuration and delete the `nipost_challenge.bin` and `nipost_builder_state.bin` files.
-6. Start the node again.
+5. Update your node configuration by replacing the PoET(s) in your `config.json` with the new one(s).
+   Make sure that all PoETs you are using have the same phase and cycle gap and that you also update the
+   `"phase-shift"` and `"cycle-gap"` settings in your config accordingly.
+6. If you do not have sqlite installed on your system, install it now.
+   On Windows you can download it from [here](https://www.sqlite.org/download.html), you will need `sqlite-tools-win-x64`.
+   On Ubuntu you can install it with `sudo apt install sqlite3`.
+   On macOS you can install it via Homebrew with `brew install sqlite3`.
+7. Delete the contents of the tables `poet_registration` and `nipost`:
 
-If the new phase has not started yet your node will register at the new PoET(s) immediately and fetch a PoET proof in time to be eligible to collect rewards in the next epoch. If by the time you restarted your node the new phase has already started your node will register at the new PoET(s) in the next epoch and you will miss one epoch of rewards (the second next epoch).
+    ```bash
+    > sqlite3 <node_config_directory>/node_state.sql
+    sqlite> delete from poet_registration;
+    sqlite> delete from nipost;
+    sqlite> .quit
+    ```
+
+8. Start the node again.
+
+If the new phase has not started yet your node will register at the new PoET(s) immediately and fetch a PoET proof in
+time to be eligible to collect rewards in the next epoch. If by the time you restarted your node the new phase has already
+started your node will register at the new PoET(s) in the next epoch and you will miss one epoch of rewards (the second
+next epoch).
+
+***Note***: Before v1.3.x PoET registration state was stored in a file called `nipost_challenge.bin` and `nipost_builder_state.bin`
+in the node's PoST data directory. If you are using a node version older than v1.3.x you will have to delete these files
+instead of the sqlite tables (steps 6 and 7).
 
 # Proof Generation
 
@@ -1075,6 +1107,7 @@ SELECT DISTINCT HEX(coinbase) FROM atxs WHERE HEX(id)="F353545DB955F5A359F406ACA
 SELECT layer, total_reward FROM rewards WHERE HEX(coinbase)="000000006EE7C594D665EABFD653CF6920C7E24A3B8562C7";
 8090 | 266137048118
 ```
+
 ### Backing up State
 
 It can be helpful to create snapshots or backup versions of a node's state so that data may be restored more quickly in case of corruption or failure (rather than needing to resync from scratch, which is time consuming). This process is very straightforward: just create a copy of the files shown above, i.e., the `state.*` files inside the node's data directory.
@@ -1108,6 +1141,7 @@ Note: by directly copying the state database you bypass the protections in the p
 Miners without local access to a GPU may choose to instead perform GPU initialization remotely using one or multiple (see next section) GPUs. This can be done using the infrastructure of any cloud compute provider that offers a modern GPU platform. Note that cloud providers that specialize in GPUs and other types of high-performance computing will often offer better prices and tooling than general-purpose cloud compute platforms like Azure, AWS, or GCP. While we cannot vouch for any particular provider and have no affiliation with any such provider, in our testing we've had particular luck with [Runpod](https://www.runpod.io/) and have also heard good things about [Coreweave](https://www.coreweave.com/) and [Vast](https://vast.ai/).
 
 As a rule of thumb, you'll want access to an instance that:
+
 - has a modern GPU (e.g., RTX 3090 or 4090; see [Requirements: PoST Initialization](#post-initialization-1))
 - has plenty of storage, around 10% more than you plan to initialize (e.g., if you plan to initialize 1 TiB of PoST storage, we recommend choosing an instance with at least 1.1 TiB)
 - has a very fast Internet connection with plenty of bandwidth
@@ -1267,7 +1301,6 @@ Such a configuration is achieved through the use of the `bootnodes` and `direct`
 
 #### Performance optimisations while running public-private nodes setup
 
-
 ##### Changing k3 parameter
 
 If you're running a public-private nodes setup, you may wish to tweak the following settings to improve the cpu resource usage of your **private** nodes.
@@ -1285,7 +1318,6 @@ By default `k3` parameter is equal to `k2` which is currently 37. Setting it to 
 > [!WARNING]
 > Setting k3 to 0 is safe to use on **only on the private** nodes because the **public** node will verify whole proofs and not just one label as set in the config above. And given that the private nodes are only connected to public nodes then there is no risk involved here. It is strongly **discouraged** to use this setting on **public** nodes.
 
-
 ##### RandomX Fast mode
 
 To improve ATX verification speed on **public** nodes you can use the following setting. It will require roughly additional 2GB of RAM per node used only during ATX verification.
@@ -1300,11 +1332,10 @@ To improve ATX verification speed on **public** nodes you can use the following 
 
 If you have spare ram on the private nodes then that setting is safe to set there too. Please remember about the requirement of 2GiB extra memory per node though.
 
-
 ## Performance fine tuning of a node
 
-Besides [Performance optimisations while running public-private nodes setup](#Performance-optimisations-while-running-public-private-nodes-setup) there are few other settings that can be used to fine tune the performance of a node.
-Please note that these are not directly related to the proving performance but they *may* impact it depending on the system, setup, hardware etc.
+Besides [Performance optimisations while running public-private nodes setup](#performance-optimisations-while-running-public-private-nodes-setup) there are few other settings that can be used to fine tune the performance of a node.
+Please note that these are not directly related to the proving performance but they _may_ impact it depending on the system, setup, hardware etc.
 
 ### Verifying workers
 
