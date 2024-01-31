@@ -1299,11 +1299,27 @@ A miner running [multiple nodes](#multiple-nodes) or [multiple identities](#iden
 
 Such a configuration is achieved through the use of the `bootnodes` and `direct` parameters in the `p2p` config. The process is fully documented in the [go-spacemesh p2p README](https://github.com/spacemeshos/go-spacemesh/blob/develop/p2p/README.md).
 
-#### Performance optimisations while running public-private nodes setup
+#### Performance optimizations while running public-private nodes setup
+
+If you're running a public-private nodes setup, you may wish to tweak the following settings to improve the CPU resource usage of your **private** nodes.
+
+##### Disabling verifying POST on private nodes
+Verification of POST proofs in ATX that come from the network is significantly hard work for the CPU. In a setup where only some nodes are public, it makes no sense to repeat this work on the private nodes if they can trust the public nodes to do the work honestly.
+
+Post verification can be disabled completely on selected nodes by using `--smeshing-opts-verifying-disable` CLI flag or the following config entry:
+```json
+{
+  "smeshing": {
+    "smeshing-verifying-opts": {
+      "smeshing-opts-verifying-disable": true
+    }
+}
+```
+
+> [!WARNING]
+> Using this is safe **only on the private** nodes because the **public** node will verify ATXs for it. Given that the private nodes are only connected to public nodes, there is no risk involved here. It is strongly **discouraged** to use this setting on **public** nodes.
 
 ##### Changing k3 parameter
-
-If you're running a public-private nodes setup, you may wish to tweak the following settings to improve the cpu resource usage of your **private** nodes.
 
 ```yaml
   "post": {
@@ -1311,9 +1327,9 @@ If you're running a public-private nodes setup, you may wish to tweak the follow
   }
 ```
 
-It will significanly lower the CPU requirements while verifying the incoming ATXs.
+It will significantly lower the CPU requirements while verifying the incoming ATXs.
 
-By default `k3` parameter is equal to `k2` which is currently 37. Setting it to lower value than 37 will check less labels in the proofs and therefore speedup the checks. The downside is that it will lower the security of the ATX verification. The lower the value the lower the security. Setting it to 0 will disable the proof labels verification completely. Node will still verify the k2pow with RandomX though.
+By default `k3` parameter is equal to `k2` which is currently 37. Setting it to a lower value than 37 will check fewer labels in the proofs and therefore speed up the checks. The downside is that it will lower the security of the ATX verification. The lower the value the lower the security. Setting it to 0 will disable the proof labels verification completely. The node will still verify the k2pow with RandomX though.
 
 > [!WARNING]
 > Setting k3 to 0 is safe to use on **only on the private** nodes because the **public** node will verify whole proofs and not just one label as set in the config above. And given that the private nodes are only connected to public nodes then there is no risk involved here. It is strongly **discouraged** to use this setting on **public** nodes.
