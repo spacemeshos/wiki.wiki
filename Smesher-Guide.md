@@ -1404,3 +1404,10 @@ If you're 100% certain that your time is correct you can disable the time sync c
     }
 }
 ```
+
+
+### My node uses too much memory and I don't know why
+
+Please add a `"pprof-server": true`, to the config at the main level or add `--pprof-server` to the command line. Restart the node and then visit http://127.0.0.1:6060/debug/pprof/profile?seconds=30 and http://127.0.0.1:6060/debug/pprof/heap in your default browser and download the files. Please share then these files on discord or github issue.
+
+Advanced users can use `go tool pprof http://localhost:6060/debug/pprof/heap` to see what is using the memory.
