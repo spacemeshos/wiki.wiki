@@ -1,4 +1,4 @@
-This guide will show how to validate a downloaded state that you can trust it. It is recommended for advanced users.
+This guide will show how to validate a downloaded state that you can trust it. This guide is intended for advanced users.
 
 ## Prerequisites
 
