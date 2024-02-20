@@ -566,7 +566,30 @@ Platform #0: NVIDIA CUDA
  `-- Device #0: NVIDIA GeForce RTX 2060 SUPER
 ```
 
-**Wanted: Please add information on doing something similar on macOS and Windows.**
+**macOS Overview**
+
+For macOS users, OpenCL is bundled with the system, and the framework is available out of the box on macOS version 10.6 (Snow Leopard) and later. Therefore, explicit installation of OpenCL is generally not required. However, to ensure compatibility and optimal performance with your specific hardware and software setup, you might need to update your macOS.
+
+**Steps**
+
+* Update macOS: Keep your macOS up to date to ensure you have the latest OpenCL framework versions and GPU drivers. You can check for updates in the “Software Update” section of System Preferences.
+* Use clinfo: To verify the OpenCL configuration, you can install `clinfo` using the command `brew install clinfo`. Then, run `clinfo` in the terminal to check the available OpenCL platforms and devices.
+
+**Windows Installation Overview**
+
+Installing OpenCL on Windows requires manual GPU drivers updates, as the operating system does not include these drivers by default. The process is similar across different GPU manufacturers but requires visiting the specific manufacturer’s website to download the appropriate drivers.
+
+**Steps**
+
+* Download Drivers: Navigate to your GPU manufacturer’s website (NVIDIA, AMD, or Intel).
+* Select your GPU model and download the latest drivers that include the OpenCL runtime support.
+* Install the Drivers: Execute the downloaded installer and follow the on-screen instructions to complete the installation. Make sure any options related to OpenCL support are selected if given a choice.
+* Verification
+* After installation, use the `clinfo` command on Windows to check for OpenCL support. This utility will list all OpenCL-compatible devices on your system and provide detailed information, confirming a successful installation.
+
+**Troubleshooting**
+
+Issues with OpenCL can often be resolved by ensuring your GPU drivers are fully up to date. Check your hardware’s compatibility with the version of OpenCL you’re using and look for any software that might conflict with your drivers. For specific problems, the support documentation and forums for NVIDIA, AMD, or Intel may offer solutions.
 
 ## Initialization Speed
 
