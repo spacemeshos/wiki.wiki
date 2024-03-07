@@ -1,3 +1,6 @@
+> [!WARNING]  
+> This page is now outdated please refer to the official docs section about [Integration Guide](https://docs.spacemesh.io/docs/start/integration)
+
 This document explains how to integrate Spacemesh into existing infrastructure, including a block explorer, an exchange, and other types of applications. Note that we are still working on libraries including a [SDK](https://github.com/spacemeshos/spacemesh-sdk) in multiple programming languages including Go, Rust, and JavaScript to make it easier to integrate Spacemesh including talking to a node, address and transaction generation. In the meantime and until these libraries are available, below you'll find all the information you need to write such code yourself and build applications on Spacemesh.
 
 # Node Management​
