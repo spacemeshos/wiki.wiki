@@ -1,3 +1,6 @@
+> [!WARNING]  
+> This page is now outdated please go to [State verification](https://docs.spacemesh.io/docs/start/smesher/verification) in our official docs.
+
 This guide will show how to validate a downloaded state so that you can trust it. This guide is intended for advanced users.
 
 ## Prerequisites
