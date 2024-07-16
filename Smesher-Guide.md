@@ -1,5 +1,5 @@
 > [!WARNING]  
-> This page is now outdated, please visit [Hands-On Guides](https://docs.spacemesh.io/docs/start) instead.
+> This page is now outdated. You can read the latest smeshing guide [here](https://docs.spacemesh.io/docs/start/smeshing/start) instead.
 
 
 This guide is a hands-on, practical guide to smeshing (i.e., mining) on the Spacemesh network. It contains all the information you need to initialize and run one or more smeshers, including local and cloud GPU initialization, serial and parallel init, resource requirements, forecasting rewards, etc. Note that this guide does not cover simple smeshing with a single identity using Smapp, since that process is straightforward and [documented elsewhere](https://youtu.be/xwsg7FzuBE0?si=Eing6i_KY7VSE7W4).
