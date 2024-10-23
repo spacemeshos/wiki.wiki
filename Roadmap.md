@@ -1,5 +1,7 @@
 This roadmap lays out the long-term technical plans for the Spacemesh project. Each phase includes a timeframe, a high-level description, a main area of focus, and a list of target features.
 
+**⚠️ NOTE: This roadmap is an historical document and is not maintained on an ongoing basis. As such, the dates and specific features described below likely differ significantly from the current reality. ⚠️**
+
 # Phase I: Genesis, a.k.a. _Pioneer_
 
 Q3-Q4 2023
